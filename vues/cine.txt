@@ -1,9 +1,9 @@
-200 https://www.allocine.fr/seance/film-1000004528/ Séances du film Hunger Games : Lever de soleil sur la moisson - AlloCiné
-200 https://www.allocine.fr/film/fichefilm_gen_cfilm=1000004528.html Hunger Games : Lever de soleil sur la moisson - Film 2026 - AlloCiné
-200 https://www.allocine.fr/salle/ Salles de cinéma en France - AlloCiné
-200 https://www.allocine.fr/film/aucinema/ Quels sont les films actuellement en salle ? - AlloCiné
-200 https://i.ytimg.com/vi/OrLFoU8AHHM/mqdefault.jpg undefined
 119 films, 66 avec bande-annonce, 79 avec résumé, 347 bandes-annonces
-28950 ms
-119 films, 66 avec bande-annonce, 79 avec résumé, 347 bandes-annonces
-1365 ms
+
+d1 images cassées 0
+a1 images cassées 0
+a4 images cassées 0
+a2 images cassées 0
+a3 images cassées 0
+lecteur : Connectez-vous pour confirmer que vous n'êtes pas un robot Cela nous permet de protéger notre communauté Se connecter En savoir plus | video 0 0
+a5 images cassées 0
