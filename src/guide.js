@@ -1,5 +1,5 @@
 // --- Voyage : recherche, réglages du voyage, hôtels, infos pratiques ---
-const VT=[["vols","Vols et hôtels"],["ia","Sur place"],["pre","Mon carnet"]];
+const VT=[["vols","Vols et hôtels"],...(avecLieux()?[["act","À visiter"]]:[]),["ia","Programme"],["pre","Carnet"]];
 const POPU=["ROM","BCN","LIS","LON","RAK","NYC"];
 const IDEES=[["Week-end en Europe",["ROM","BCN","LIS","AMS","PRG","LON","BUD","DUB"]],["Au soleil cet hiver",["RAK","TFS","SID","DXB","BKK","PTP","FDF","RUN"]],["Plages de rêve",["MRU","MLE","PUJ","CUN","PPT","SEZ","ZNZ","DPS"]],["Grands voyages",["TYO","NYC","YMQ","SYD","SIN","LIM","HAN","IST"]],["Nature et grands espaces",["KEF","CPT","SJO","OSL","FNC","EDI"]]];
 let vt="vols",cvN="",vtN="",rsO=false,IDX=null,LV=[],EXR=null,xbusy=false,xmsg="",MOI=null,mbusy=false,mmsg="",HR=null,hbusy=false,hmsg="",ht="prix",ibusy=false,imsg="",tbusy=false,tmsg="",copie="";
@@ -21,7 +21,7 @@ function champs(T){const A=ag(T),V=pays?geo().p[pays].v:[];
 function blocR(){const T=voy(),v=villeA(),n=ecart(T.du,T.au);
  return`${annonce()}<h2>${esc(v?v[0]:geo().p[pays].n)}</h2><p>${T.as?"Aller simple, d":"D"}epuis ${esc(DEP[T.dep][0])}<br>${dcv(T.du)} au ${dcv(T.au,{year:"numeric"})}, ${n} nuit${n>1?"s":""}<br>${persT(T)}</p>${rsO?champs(T):""}<div class="ba"><button class="${rsO?"b1":""}" data-act="rs">${rsO?"Valider":"Changer les dates"}</button>${rsO?"":trips[pays]?`<button class="sup" data-sup="${pays}">Supprimer ce voyage</button>`:`<button data-act="creer">Enregistrer ce voyage</button>`}</div>`}
 const majR=()=>{const e=$("rs")||$("rx");if(!e||tab!=="voyage")return;const id=document.activeElement?.id;e.innerHTML=pays?blocR():blocX();if(/^[vx]-/.test(id||""))$(id)?.focus({preventScroll:true})};
-const blocT=()=>{const T=trips[pays],ok={vols:T?.vol&&T?.hot,ia:T&&(Object.keys(obj(T.p)).length||Object.entries(T.j).some(([i,t])=>+i<99&&t.trim()))};return VT.map(([k,l])=>`<button data-vt="${k}" ${k===vt?'aria-current="true"':""}>${l}${ok[k]?'<i aria-label="fait"> ✓</i>':""}</button>`).join("")};
+const blocT=()=>{const T=trips[pays],ok={vols:T?.vol&&T?.hot,act:T?.fav?.length,ia:T&&(Object.keys(obj(T.p)).length||Object.entries(T.j).some(([i,t])=>+i<99&&t.trim()))};return VT.map(([k,l])=>`<button data-vt="${k}" ${k===vt?'aria-current="true"':""}>${l}${ok[k]?'<i aria-label="fait"> ✓</i>':""}</button>`).join("")};
 const majT=()=>{const e=$("vt");if(e)e.innerHTML=blocT();for(const[k]of VT){const p=$("p-"+k);if(p)p.hidden=k!==vt}};
 const vaT=t=>{vt=t;majT();const e=$("vt"),y=e.getBoundingClientRect().top;if(y<60)scrollTo({top:scrollY+$("p-"+t).getBoundingClientRect().top-120})};
 // Où partir avec mon budget
