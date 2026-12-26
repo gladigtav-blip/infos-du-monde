@@ -1,59 +1,126 @@
-200 https://datacinesindes.fr/datasets/programmation-cinemas/table text/html;charset=utf-8 null
+filmtitle:string, filmdirector:string, filmcast:string, filmstoryline:string, filmgenre:string, filmcountry:string, showstart:string, showend:string, duree:integer, evenement:string, filmversion:string, filmaudio:string, filmtrailer:string, filmposter:string, showid:string, filmid:string, showurl:string, cineid:integer, cinenom:string, description:string, tag:string, cinecp:string, cineadresse:string, cineville:string, _coords.lat:number, _coords.lon:number, _donnees_imdb.id:integer, _donnees_imdb.imdb_id:string, _geopoint:string, _id:string, _i:integer, _rand:integer
 
-https://www.pathe.fr/robots.txt 200
-# Robots.txt for www.pathe.fr
-# Date : 2025-12-10
+total 40672
 
-# User Agents
-User-agent: *
+200 | * | must-revalidate, public, max-age=300 4289ms, lignes 40672
 
-# Parameters (from tracking or external links).
-Disallow:*utm_
-Disallow:*actId
-Disallow:*mc_cid
-Disallow:*err=
-Disallow:*language=
-Disallow:*idfilm=
-Disallow: /films/*?types=
-Disallow: /films/*?xtor=
-Disallow:*bg_source*
-
-# Legacy URLs.
-Disallow:*/reserver/*
-Disallow:*/film/*
-Disallow:/en/*/*/video/
-Disallow:*/redirect/*
-
-# Current URLs
-Disallow:*/l/*
-Disallow:*/filters/*
-
-Sitemap: https://www.pathe.fr/sitemaps/sitemap.xml
-
-
-https://www.ugc.fr/robots.txt 200
-user-agent: *
-
-Disallow: /*?origin=*
-Sitemap: https://www.ugc.fr/dynamique/sitemaps/frontend/sitemap.xml
-
-Disallow: /dynamique/
-Disallow: /AjaxAction!
-Disallow: /dynamique/pdf/
-Disallow: /js/objs.js
-
-Allow: /dynamique/images/
-Allow: /dynamique/js/
-Allow: /dynamique/sitemaps/frontend/sitemap.xml
-Allow: /dynamique/sitemaps/mobile/sitemap.xml
-Allow: /dynamique/films/ 
-
-
-https://www.cgrcinemas.fr/robots.txt 200
-User-agent: *
-Disallow: /theaters/
-
-Sitemap: https://www.cgrcinemas.fr/sitemap-0.xml
-
-https://www.data.gouv.fr/api/1/datasets/programmation-des-cinemas-independants/ 200
-{"access_audiences": [], "access_type": "open", "access_type_reason": null, "access_type_reason_category": null, "acronym": null, "archived": null, "authorization_request_url": null, "badges": [], "contact_points": [], "created_at": "2025-03-07T11:28:27.346000+00:00", "deleted": null, "description": "Ce jeu de donn\u00e9es regroupe les s\u00e9ances d'une centaine de cin\u00e9mas ind\u00e9pendants en France.\n\nIl est mis \u00e0 jour quotidiennement et est issu des syst\u00e8mes de caisses des cin\u00e9mas.\n", "description_short": null, "doi": null, "extras": {}, "featured": true, "frequency": "daily", "frequency_date": null, "geopf": null, "harvest": null, "id": "67cad85b78bc763f8547d200", "internal": {"created_at_internal": "2025-03-07T11:28:27.346000+00:00", "last_modified_internal": "2026-09-08T10:32:46.588000+00:00"}, "last_modified": "2026-09-08T10:32:46.588000+00:00", "last_update": "2026-12-26T15:15:49.608000+00:00", "license": "lov2", "metrics": {"dataservices": 1, "discussions": 0, "discussions_open": 0, "followers": 0, "followers_by_months": {"2025-01": 0, "2025-02": 0, "2025-03": 0, "2025-04": 0, "2025-05": 0, "2025-06": 0, "2025-07": 0, "2025-08": 0, "2025-09": 0, "2025-10": 0, "2025-11": 0, "2025-12": 0, "2026-01": 0}, "resources_downloads": 1009, "reuses": 0, "reuses_by_months": {"2025-01": 0, "2025-02": 0, "2025-03": 0, "2025-04": 0, "2025-05": 0, "2025-06": 0, "2025-07": 0, "2025-08": 0, "2025-09": 0, "2025-10": 0, "2025-11": 0, "2025-12": 0, "2026-01": 0}, "
+[
+ {
+  "filmtitle": "Le Noël d&rsquo;Ernest et Célestine",
+  "cinecp": "31170",
+  "showstart": "2026-12-26T11:00:00+01:00",
+  "_geopoint": "43.581452,1.345947",
+  "filmversion": "VF",
+  "showend": "2026-12-26T13:00:00+01:00",
+  "_coords.lat": 43.581452,
+  "_i": 1,
+  "cineid": 4431352,
+  "_coords.lon": 1.345947,
+  "showid": "26122026120044313521000041096",
+  "cineadresse": "Impasse du Château",
+  "_rand": 7586,
+  "tag": "CINEMA",
+  "cinenom": "Utopia Tournefeuille",
+  "cineville": "Tournefeuille",
+  "_score": null,
+  "_id": "I43_w7NMpBm4WTZN-5ME7"
+ },
+ {
+  "filmtitle": "Billie, à la croisée des mondes",
+  "filmcountry": "US",
+  "showend": "2026-12-26T16:43:00+01:00",
+  "_coords.lat": 46.066138,
+  "filmdirector": "Jason Hand, Josie Trinidad",
+  "filmtrailer": "https://trailers.imscine.com/ld/bbbc1d2ef825d647d9cbe28e0a88be50a260bcddf416f0e46a04beee53187acfc761acf15ac7bedab4e64e.mp4",
+  "_donnees_imdb.id": 1538497,
+  "cineid": 6339254,
+  "cineadresse": "Quartier du Plain Château",
+  "filmid": "YZMGE",
+  "duree": 103,
+  "filmposter": "https://images.monnaie-services.com/movie_poster/600/FRYZMGE/7LQV3FW0.jpg",
+  "tag": "CINEMA",
+  "cineville": "La Roche-sur-Foron",
+  "filmaudio": "7.1",
+  "cinecp": "74800",
+  "showstart": "2026-12-26T15:00:00+01:00",
+  "filmcast": "Hailee Steinfeld, Rashida Jones, Jodie Foster, Walton Goggins, Henry Winkler",
+  "filmgenre": "Animation, Familial, Aventure, Fantastique, Comédie",
+  "_geopoint": "46.066138,6.314399",
+  "filmversion": "VF",
+  "showurl": "https://www.ticketingcine.com?EMS0002#showmovie?id=YZMGE",
+  "_i": 1,
+  "_coords.lon": 6.314399,
+  "showid": "emsx000200005718",
+  "_rand": 78567,
+  "filmstoryline": "Une adolescente maladroite et sa mère supra-organisée découvrent que ce qui la rend unique pourrait bien provenir de pouvoirs magiques capables non seulement de chambouler leur vie mais aussi le monde secret des sortilèges…",
+  "_donnees_imdb.imdb_id": "tt38077943",
+  "cinenom": "Le Parc",
+  "_score": null,
+  "_id": "fORnHjP9M7lDGoWy5fsYj"
+ },
+ {
+  "filmtitle": "FATHERLAND",
+  "showend": "2026-12-26T15:53:00+0100",
+  "filmcountry": "null",
+  "_coords.lat": 46.156212,
+  "filmtrailer": "https://cinemedia.cine.digital/medias/1/29/29a969f6-cf4d-464c-8ba4-947c81d68762.mp4",
+  "filmdirector": "Paweł Pawlikowski",
+  "_donnees_imdb.id": 1437696,
+  "cineid": 4339852,
+  "cineadresse": "4 rue Saint-Jean-du-Pérot",
+  "filmid": "1074",
+  "duree": 82,
+  "filmposter": "https://cinemedia.cine.digital/medias/1/28/286262a6-bde4-4c59-a584-0bc0b9c06d8f.jpeg",
+  "tag": "CINEMA",
+  "filmaudio": "7.1",
+  "cineville": "La Rochelle",
+  "cinecp": "17000",
+  "showstart": "2026-12-26T14:30:00+0100",
+  "filmcast": "Sandra HÜLLER, Hanns ZISCHLER, August DIEHL",
+  "filmgenre": "Drame",
+  "_geopoint": "46.156212,-1.155865",
+  "filmversion": "VERSION_ORIGINAL",
+  "showurl": "https://larochellelacoursive.cine.boutique/media/1074?showId=11680",
+  "_i": 1,
+  "_coords.lon": -1.155865,
+  "showid": "11680",
+  "_rand": 105755,
+  "filmstoryline": "En 1949, Thomas Mann, lauréat du prix Nobel de littérature, retourne pour la première fois en Allemagne depuis la fin de la guerre, accompagné de sa fille Erika, actrice, écrivain et pilote de rallye. Au volant d'une Buick noire, ils entreprennent un voyage éprouvant dans un pays qu’ils ont fui, seize ans plus tôt, lors de la prise de pouvoir du parti nazi. De Francfort, sous domination américaine, jusqu’à Weimar, contrôlée par les Soviétiques, père et fille traversent une Allemagne en ruines, coupée en deux par la guerre froide.",
+  "_donnees_imdb.imdb_id": "tt37304295",
+  "cinenom": "La Coursive",
+  "_score": null,
+  "_id": "2mkZMfKQKa4OPcAnAURC8"
+ },
+ {
+  "filmtitle": "BILLIE A LA CROISEE DES MONDES",
+  "showend": "2026-12-23T16:53:00+0100",
+  "filmcountry": "null",
+  "_coords.lat": 43.394915,
+  "filmtrailer": "https://cinemedia.cine.digital/medias/1/99/999ba8b3-7ae2-4c4f-a382-a64055c6b46e.mp4",
+  "filmdirector": "Fawn Veerasunthorn, Jason Hand, Josie Trinidad",
+  "_donnees_imdb.id": 1538497,
+  "cineid": 7235561,
+  "cineadresse": "11 rue de la République",
+  "filmid": "1364",
+  "duree": 103,
+  "filmposter": "https://cinemedia.cine.digital/medias/1/aa/aa66ca30-7daa-422b-9ea2-20c3b72929a5.jpeg",
+  "tag": "CINEMA",
+  "filmaudio": "7.1",
+  "cineville": "Le Luc en Provence",
+  "cinecp": "83340",
+  "showstart": "2026-12-23T15:00:00+0100",
+  "filmcast": "Hailee Steinfeld, Rashida Jones, Tracey Ullman",
+  "filmgenre": "Animation, Aventure, Comédie, Famille, Fantastique",
+  "_geopoint": "43.394915,6.312522",
+  "filmversion": "VERSION_LOCAL",
+  "_i": 1,
+  "_coords.lon": 6.312522,
+  "showid": "4715",
+  "_rand": 105909,
+  "filmstoryline": "Adolescente impulsive et anticonformiste, Billie est tout le contraire d’Alice - sa mère - une femme prudente et réfléchie. Lorsque la jeune fille libère accidentellement des pouvoirs magiques qu’elle ignorait, elle se retrouve propulsée bien au-delà de son domicile, vers un royaume magique appelé Hexe où elle est accueillie par Madame Quill – une plume enchantée – et Elias Quire, un journal merveilleux. Au fil d’un périple riche en rebondissements, Billie découvre des mystères familiaux qui pourraient changer à jamais le monde magique des sorcières…",
+  "_donnees_imdb.imdb_id": "tt38077943",
+  "cinenom": "Le Cinéma",
+  "_score": null,
+  "_id": "UtxfT0cuzS5kTn9eQoIZd"
+ }
+]
