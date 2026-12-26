@@ -6,7 +6,7 @@ export const CHAINES = { "UCwXc5G-RAKu9oC2yO4cXmuw": "AlloCiné", "UC_i8X3p8oZNa
   "UChbOoefuXz17nioY3sgvZxQ": "Universal Pictures France", "UCAwwZRQ3NEOMyt8sot2A9Rw": "Le Pacte", "UCCKPoUe4nvn6H-HaoY2UM0g": "STUDIOCANAL France", "UCl01THIfTUqU2lMVgNG7mBQ": "Metropolitan Films", "UCY6zLKMdauZgU8BvqQipKcg": "Wild Bunch", "UCIMVZBs4uegC9eM-CqGSlfA": "UGC Distribution", "UC2bgHTFpnjd6LHGyBtAOYWQ": "Eurozoom", "UCZ-TP7kN2zasu9f_ORRXUfw": "Bac Films", "UCT4EwnjIB8Iclg0TbsdD53w": "ARP Sélection", "UCjT5jwozFGn0UmXfR1jrpxA": "Gebeka Films", "UC7Gi9iRBplAbLvAHSBB7dQA": "Dulac Distribution", "UCXmtohIiPCcbW0OJsEYYMpg": "The Jokers", "UCLuGnNY8cOokcqJgPQPt1dA": "Condor", "UCX5R-_DaidMIv3Hmp_FY5CQ": "Origin Films" };
 const AVANT = 63, APRES = 330, MOIS = ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"];
 const UA = { "user-agent": "InfosDuMonde/1.0 (page de cinéma)" };
-const lit = async u => { const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error("HTTP " + r.status + " " + u.slice(0, 80)); return r; };
+const lit = async (u, n = 2) => { const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(30000) }); if (n && (r.status === 429 || r.status === 503)) { await new Promise(z => setTimeout(z, Math.min(+r.headers.get("retry-after") || 5, 20) * 1000)); return lit(u, n - 1); } if (!r.ok) throw new Error("HTTP " + r.status + " " + u.slice(0, 80)); return r; };
 const wiki = async p => (await lit("https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&" + new URLSearchParams(p))).json();
 const paquets = (L, n) => Array.from({ length: Math.ceil(L.length / n) }, (_, i) => L.slice(i * n, i * n + n));
 export const plus = (d, n) => new Date(Date.parse(d + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
@@ -76,55 +76,54 @@ export function trouve(titre, BAS, d) {
   return L.sort((a, b) => (VERS(b.v) !== "VOST") - (VERS(a.v) !== "VOST") || /teaser/i.test(a.v) - /teaser/i.test(b.v) || b.j.localeCompare(a.j))[0];
 }
 
-async function films(J, avant) {
+const nu = t => t.replace(/ \((?:film|téléfilm)[^)]*\)$/, "");
+const phrase = t => t === t.toUpperCase() ? t[0] + t.slice(1).toLowerCase() : t;
+
+async function films(J, avant, noms) {
   const an = +J.slice(0, 4), ans = [...new Set([+plus(J, -AVANT).slice(0, 4), an, an + 1])], de = plus(J, -AVANT), a = plus(J, APRES), M = new Map(), cle = f => f.w || f.t;
   for (const y of ans) try { const w = (await wiki({ action: "parse", prop: "wikitext", redirects: 1, page: y + " au cinéma" })).parse?.wikitext; for (const f of sorties(w || "", y)) if (f.d >= de && f.d <= a) M.set(cle(f), f); } catch (e) { console.log("Page", y, e.message); }
   if (M.size < 15) throw new Error("Trop peu de films lus : " + M.size);
   // Films annoncés : la page de l'année suivante est souvent vide, on part de la catégorie.
   const cat = new Set(); for (const y of [an, an + 1]) { let suite = {}; for (let i = 0; i < 4 && suite; i++) { const r = await wiki({ action: "query", list: "categorymembers", cmnamespace: 0, cmlimit: 500, cmtitle: "Catégorie:Film dont la sortie est prévue en " + y, ...suite }); for (const x of r.query?.categorymembers || []) cat.add(x.title); suite = r.continue; } }
-  const pages = [...new Set([...[...M.values()].map(f => f.w).filter(Boolean), ...cat])].slice(0, 900), T = new Map(), vers = new Map();
+  const connus = new Set([...[...M.values()].map(f => norm(f.t)), ...[...cat].map(t => norm(nu(t)))]), essais = noms.filter(t => !connus.has(norm(t))).slice(0, 60).flatMap(t => [phrase(t), `${phrase(t)} (film, ${an + 1})`]);
+  const pages = [...new Set([...[...M.values()].map(f => f.w).filter(Boolean), ...cat, ...essais])].slice(0, 1000), T = new Map(), vers = new Map();
   for (const l of paquets(pages, 40)) { const r = await wiki({ action: "query", prop: "revisions", rvprop: "content", rvslots: "main", redirects: 1, titles: l.join("|") }); for (const x of [...(r.query?.normalized || []), ...(r.query?.redirects || [])]) vers.set(x.from, x.to); for (const p of r.query?.pages || []) if (p.revisions) T.set(p.title, p.revisions[0].slots.main.content); }
   const reel = t => { for (let i = 0; i < 3 && vers.has(t); i++) t = vers.get(t); return t; };
-  for (const t of cat) { if (M.has(t)) continue; const w = T.get(reel(t)), f = w && fiche(w); if (f?.d >= J && f.d <= a && !/Infobox (?:Série|Saison)/i.test(w)) M.set(t, { t: t.replace(/ \((?:film|téléfilm)[^)]*\)$/, ""), w: t, r: f.r, a: f.a, p: f.p, d: f.d }); }
+  for (const t of cat) { if (M.has(t)) continue; const w = T.get(reel(t)), f = w && fiche(w); if (f?.d >= J && f.d <= a && !/Infobox (?:Série|Saison)/i.test(w)) M.set(t, { t: nu(t), w: t, r: f.r, a: f.a, p: f.p, d: f.d }); }
   const F = [...M.values()], ids = new Map();
   for (const l of paquets(F.map(f => f.w && reel(f.w)).filter(t => T.has(t)), 45)) try { const r = await (await lit("https://www.wikidata.org/w/api.php?" + new URLSearchParams({ action: "wbgetentities", format: "json", sites: "frwiki", props: "claims|sitelinks", sitefilter: "frwiki", titles: l.join("|") }))).json(); for (const e of Object.values(r.entities || {})) { const v = p => e.claims?.[p]?.[0]?.mainsnak?.datavalue?.value; if (e.sitelinks?.frwiki) ids.set(e.sitelinks.frwiki.title, { al: v("P1265"), yt: v("P1651") }); } } catch (e) { console.log("Wikidata", e.message); }
   for (const f of F) { const t = f.w && reel(f.w), w = T.get(t); if (w) { const x = fiche(w); f.g = x.g; f.m = x.m; f.s = x.s; f.a ||= x.a; f.r ||= x.r; if (!f.p?.length) f.p = x.p; f.w = t; } else f.w = ""; const i = ids.get(t); if (/^\d+$/.test(i?.al)) f.al = i.al; if (/^[\w-]{11}$/.test(i?.yt)) f.yt = i.yt; }
+  // Fiches des films connus par leur bande-annonce, mais sans date de sortie en France sur Wikipédia.
+  const vues = new Set(noms.map(norm)), pagesF = {}; for (const [t, w] of T) { const k = norm(nu(t)); if (vues.has(k) && !F.some(f => f.w === t) && /Infobox Cinéma/i.test(w) && new RegExp(`\\b(?:${an}|${an + 1})\\b`).test(w.slice(0, 5000))) { const { d, ...x } = fiche(w); pagesF[k] = { ...x, t: nu(t), w: t }; } }
   let box = avant?.box || null; for (const y of [an, an - 1]) try { const w = (await wiki({ action: "parse", prop: "wikitext", redirects: 1, page: "Box-office France " + y })).parse?.wikitext, b = w && boxoffice(w); if (b?.l.length > 4) { box = { an: y, ...b }; break; } } catch (e) { console.log("Box-office", y, e.message); }
-  return { films: F.sort((x, y) => x.d.localeCompare(y.d) || x.t.localeCompare(y.t, "fr")), box };
-}
-
-// Cherche la page de Wikipédia des films connus seulement par leur bande-annonce ; chaque réponse est gardée jusqu'à la relecture suivante.
-async function ajoute(N, pages, J) {
-  let n = 0; for (const f of N) {
-    const k = norm(f.t); if (!(k in pages) && n++ < 60) try {
-      const r = await wiki({ action: "query", generator: "search", gsrsearch: f.t.replace(/[":]/g, " ") + " film", gsrlimit: 4, prop: "revisions", rvprop: "content", rvslots: "main" }); pages[k] = 0;
-      for (const p of (r.query?.pages || []).sort((a, b) => a.index - b.index)) { const w = p.revisions?.[0].slots.main.content || "", t = p.title.replace(/ \((?:film|téléfilm)[^)]*\)$/, ""); if (norm(t) !== k || !/Infobox Cinéma/i.test(w) || !new RegExp(`\\b(${J.slice(0, 4)}|${+J.slice(0, 4) + 1})\\b`).test(w.slice(0, 4000))) continue; const { d, ...x } = fiche(w); pages[k] = { ...x, t, w: p.title, ...(d >= J ? { d } : {}) }; break; }
-    } catch (e) { console.log("Recherche", f.t, e.message); }
-    if (pages[k]) { const d = f.d; Object.assign(f, pages[k]); if (d.length > 4) f.d = d; }
-  }
+  return { films: F.sort((x, y) => x.d.localeCompare(y.d) || x.t.localeCompare(y.t, "fr")), box, pages: pagesF };
 }
 
 export async function cinema(avant, graine = []) {
   const J = jourP(Date.now()), at = new Date().toISOString(); let base = avant;
-  // Les films changent peu : ils sont relus toutes les cinq heures, les bandes-annonces à chaque passage.
-  if (!avant?.films?.length || Date.now() - Date.parse(avant.lu) > 5 * 36e5) try { base = { ...await films(J, avant), lu: at, pages: {} }; } catch (e) { console.log("Films :", e.message); if (!avant?.films?.length) throw e; }
   const V = new Map([...graine, ...(avant?.ba || [])].map(v => [v.id, v]));
   await Promise.all(Object.entries(CHAINES).flatMap(([id, n]) => ["playlist_id=UULF" + id.slice(2), "channel_id=" + id].map(async q => { try { for (const v of flux(await (await lit("https://www.youtube.com/feeds/videos.xml?" + q)).text(), n)) V.set(v.id, v); } catch (e) { console.log("YouTube", n, e.message); } })));
   const ba = [...V.values()].filter(v => v.j > plus(J, -720)).sort((a, b) => b.j.localeCompare(a.j)).slice(0, 900);
-  const L = base.films.map(({ b, ...f }) => { const v = trouve(f.t, ba, f.d); return v ? { ...f, b: { id: v.id, v: VERS(v.v), c: v.c } } : f.yt ? { ...f, b: { id: f.yt, v: "", c: "" } } : f; });
+  // Les films changent peu : ils sont relus toutes les cinq heures, les bandes-annonces à chaque passage.
+  if (!avant?.films?.length || Date.now() - Date.parse(avant.lu) > 5 * 36e5) try { base = { ...await films(J, avant, [...new Set(ba.filter(v => v.j > plus(J, -240)).map(v => nomBA(v.v)))].filter(t => t && t.length < 70)), lu: at }; } catch (e) { console.log("Films :", e.message); if (!avant?.films?.length) throw e; }
+  const L = base.films.filter(f => !f.n).map(({ b, ...f }) => { const v = trouve(f.t, ba, f.d); return v ? { ...f, b: { id: v.id, v: VERS(v.v), c: v.c } } : f.yt ? { ...f, b: { id: f.yt, v: "", c: "" } } : f; });
   // Une bande-annonce peut annoncer un film absent de Wikipédia, avec sa date ou son année dans le titre.
-  const vus = new Set(L.map(f => norm(f.t))), pages = { ...(base.pages || {}) }, N = [];
+  const vus = new Set(L.map(f => norm(f.t))), N = [];
   for (const v of ba) {
     const t = nomBA(v.v), x = v.v.match(/au cin[ée]ma (?:le )?(\d{1,2}(?:er)? [a-zéû]+)( \d{4})?|le (\d{1,2}(?:er)? [a-zéû]+)( \d{4})? au cin[ée]ma/i), y = v.v.match(/\((20\d\d)\)/)?.[1];
     if (!t || t.length > 70 || vus.has(norm(t)) || L.some(f => f.b?.id === v.id)) continue;
     let d = ""; if (x) { const j = x[1] || x[3], a = +(x[2] || x[4] || 0); d = a ? date(j, a) : [0, 1].map(i => date(j, +v.j.slice(0, 4) + i)).find(z => z && z >= v.j && new Date(z).getUTCDay() === 3) || ""; }
     if (!d && y && y > J.slice(0, 4) && v.j > plus(J, -200)) d = y;
     if (!d || d.length > 4 && (d < plus(J, -AVANT) || d > plus(J, APRES))) continue;
-    vus.add(norm(t)); N.push({ t: t === t.toUpperCase() ? t[0] + t.slice(1).toLowerCase() : t, d, w: "", p: [], r: "", a: "" });
+    vus.add(norm(t)); N.push({ n: 1, t: phrase(t), d, w: "", p: [], r: "", a: "", ...base.pages?.[norm(t)] });
   }
-  await ajoute(N, pages, J);
   for (const f of N) if (!L.some(x => f.w && x.w === f.w || norm(x.t) === norm(f.t))) { const v = trouve(f.t, ba, f.d.length > 4 ? f.d : plus(J, 300)); if (v) L.push({ ...f, b: { id: v.id, v: VERS(v.v), c: v.c } }); }
-  return { maj: at, lu: base.lu, films: L.sort((x, y) => (x.d + "-99").localeCompare(y.d + "-99")), box: base.box, pages, ba: ba.map(v => ({ ...v, n: nomBA(v.v), l: VERS(v.v) })) };
+  // Certaines vidéos ne peuvent être lues que sur YouTube (e: 0), d'autres ont disparu ou ne sont pas des bandes-annonces.
+  const etat = new Map([...V.values(), ...(avant?.films || []).map(f => f.b).filter(Boolean)].filter(v => v.e != null).map(v => [v.id, v])), voir = [...new Set([...L.map(f => f.b?.id), ...ba.slice(0, 80).map(v => v.id)])].filter(i => i && !etat.has(i)).slice(0, 150), mortes = new Set();
+  for (const l of paquets(voir, 15)) await Promise.all(l.map(async id => { try { const r = await fetch("https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=" + id, { headers: UA, signal: AbortSignal.timeout(15000) }), o = r.ok ? await r.json() : {}; if (r.ok || r.status === 401 || r.status === 403) etat.set(id, { e: r.ok ? 1 : 0, v: o.title, c: o.author_name }); else if (r.status === 404 || r.status === 400) mortes.add(id); } catch {} }));
+  for (const f of L) if (f.b) { const x = etat.get(f.b.id); if (x?.w && !f.b.c) { f.b = x; continue; } if (mortes.has(f.b.id) || !f.b.c && !BA.test(x?.v || "")) { delete f.b; continue; } if (!f.b.c) f.b = { id: f.b.id, v: /VOST/i.test(x.v) ? "VOST" : /\bVF\b|bande[\s-]*annonce/i.test(x.v) ? "VF" : "VO", c: x.c || "YouTube", w: 1 }; if (x) f.b.e = x.e; }
+  for (const v of ba) if (etat.has(v.id)) v.e = etat.get(v.id).e;
+  return { maj: at, lu: base.lu, films: L.sort((x, y) => (x.d + "-99").localeCompare(y.d + "-99")), box: base.box, pages: base.pages, ba: ba.filter(v => !mortes.has(v.id)).map(v => ({ ...v, n: nomBA(v.v), l: VERS(v.v) })) };
 }
 
 if (process.argv[1]?.endsWith("cinema.mjs")) {
