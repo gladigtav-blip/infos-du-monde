@@ -271,7 +271,7 @@ function bourseFr(S){const act=S.length?`<div class="list">${(bf==="res"?S.slice
  return ongletsB()+x+news}
 // --- Sport : un onglet général et un onglet par discipline, avec les compétitions à venir ---
 const SPORTS={foot:["Football",/\bfoot(?!ball americain)|ligue 1|ligue 2|ligue des champions|premier league|liga\b|\bpsg\b|mondial 20|\bfifa\b|\buefa\b/],rugby:["Rugby",/rugby|top 14|xv de france|six nations|\bxv\b/],tennis:["Tennis",/tennis|\batp\b|\bwta\b|roland-garros|wimbledon|open d.australie/],basket:["Basket",/basket|\bnba\b|euroligue|wembanyama/],hand:["Handball",/hand(ball)?\b/],cyclisme:["Cyclisme",/cycli|tour de france|cyclo-cross|peloton/],auto:["Auto et moto",/formule 1|\bf1\b|motogp|rallye|dakar|24 heures|grand prix/],hiver:["Sports d'hiver",/\bski|biathlon|patinage|hockey|snowboard|saut a ski|combine nordique/],athle:["Athlétisme",/athletisme|marathon|decathlon|sprint/],autres:["Autres sports",/./]};
-let ssp="";
+let ssp="",sv="act";
 const sportDe=x=>{const s=norm(x.titre+" "+x.resume);return Object.keys(SPORTS).find(k=>SPORTS[k][1].test(s))};
 const DATE=/^\d{4}-\d\d-\d\d$/;
 const mots=e=>[...new Set(norm(e.nom).match(/[a-z]{3,}/g)||[])].filter(m=>!/^(ligue|coupe|monde|top|premier|premiere|league|championnats?|tour|formule|des|les|journee|hommes|femmes|ski|alpin|nations|grand|prix)$/.test(m));
@@ -284,15 +284,16 @@ const tvHtml=e=>{const x=tvDe(e);return x?`<span class="tv"><svg viewBox="0 0 18
 function evt(e,nom,cp){const ti=cp&&e.nom.startsWith(cp+" : ")?e.nom.slice(cp.length+3).replace(/^./,x=>x.toUpperCase()):e.nom;const J=auj(),n=Math.round((Date.parse(e.d)-Date.parse(J))/864e5),mo=d=>dl(d,{month:"short"}),deux=e.f&&e.f!==e.d,fin=deux?(e.f.slice(0,7)===e.d.slice(0,7)?"au "+ +e.f.slice(8):"au "+ +e.f.slice(8)+" "+mo(e.f)):"";
  return `<div class="ev"><time datetime="${e.d}">${dl(e.d,{weekday:"short"})}<b>${+e.d.slice(8)}</b>${mo(e.d)}</time><p><b>${esc(ti)}</b><small>${[nom?SPORTS[e.s][0]:"",esc(e.lieu),fin?"jusqu'"+fin:"",url(e.u)?lien(e.u,e.src):""].filter(Boolean).join(", ")}</small>${tvHtml(e)}</p><em>${n<0?"en cours":n===0?"aujourd'hui":n===1?"demain":n<15?"dans "+n+" jours":""}${e.h?`<br>${e.h.replace(":"," h ")}`:""}</em></div>`}
 function pageSport(S){const A=agenda(),J=auj(),fr=sc==="france",K=Object.keys(SPORTS).filter(k=>A.some(e=>e.s===k)||S.some(x=>sportDe(x)===k)||k===ssp),j=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
- const nav=ssp?`<button class="rt" data-sp="" style="--k:${COL.sport}">‹ Sport : informations générales</button><div class="sp" id="sp" role="group" aria-label="Sport" style="--k:${COL.sport}">${K.map(k=>`<button data-sp="${k}" aria-pressed="${k===ssp}">${SPORTS[k][0]}</button>`).join("")}</div>`:"";
- // Second temps : la liste des sports, sous les informations générales.
- const choix=`<h2>Choisir un sport</h2><div class="gs">${K.map(k=>{const n=A.filter(e=>e.s===k).length;return`<button data-sp="${k}">${SPORTS[k][0]}<small>${n} rendez-vous</small></button>`}).join("")}</div>`;
- const bloc=(t,L,n)=>L.length?`<h2>${t}</h2><div class="ag" style="--k:${COL.sport}">${L.slice(0,8).map(e=>evt(e,n)).join("")}${L.length>8?`<details><summary>Voir les ${L.length-8} suivants</summary>${L.slice(8).map(e=>evt(e,n)).join("")}</details>`:""}</div>`:"",N=ssp?S.filter(x=>sportDe(x)===ssp):S;
- const infos=N.length?`<h2>Les informations du jour</h2><div class="list">${N.map(art).join("")}</div>`:`<h2>Les informations du jour</h2><p class="note">${q?"Aucune information ne correspond à cette recherche.":"Aucune information du jour trouvée pour l'instant. Touchez Actualiser pour chercher."}</p>`;
+ const ong=`<nav class="vt bf" aria-label="Rubriques du sport">${[["act","Actualité"],["sp","Sports"]].map(([k,n])=>`<button data-sv="${k}"${sv===k?' aria-current="true"':""}>${n}</button>`).join("")}</nav>`,nav=ssp?`<button class="rt" data-sp="" style="--k:${COL.sport}">‹ Tous les sports</button><div class="sp" id="sp" role="group" aria-label="Sport" style="--k:${COL.sport}">${K.map(k=>`<button data-sp="${k}" aria-pressed="${k===ssp}">${SPORTS[k][0]}</button>`).join("")}</div>`:"";
+ // Rubrique « Sports » : la liste des sports, puis la fiche de chacun.
+ const choix=`<h2>Choisir un sport</h2><p class="note">Touchez un sport pour voir ses compétitions : classements, calendrier et chaînes.</p><div class="gs">${K.map(k=>{const n=A.filter(e=>e.s===k).length;return`<button data-sp="${k}">${SPORTS[k][0]}<small>${n} rendez-vous</small></button>`}).join("")}</div>`;
+ const bloc=(t,L,n)=>L.length?`<h2>${t}</h2><div class="ag" style="--k:${COL.sport}">${L.slice(0,8).map(e=>evt(e,n)).join("")}${L.length>8?`<details><summary>Voir les ${L.length-8} suivants</summary>${L.slice(8).map(e=>evt(e,n)).join("")}</details>`:""}</div>`:"",N=sv==="sp"&&ssp?S.filter(x=>sportDe(x)===ssp):S;
+ const ti=sv==="sp"&&ssp?`${SPORTS[ssp][0]} : l'actualité du jour`:"L'actualité du jour",infos=N.length?`<h2>${ti}</h2><div class="list">${N.map(art).join("")}</div>`:`<h2>${ti}</h2><p class="note">${q?"Aucune information ne correspond à cette recherche.":"Aucune information du jour trouvée pour l'instant. Touchez Actualiser pour chercher."}</p>`;
  const fait=ssp&&live[sc+"-agenda"]?.[ssp]?.fait||DATA.agendaFait,note=`<p class="note" style="margin-top:12px">Heures de Paris. Calendrier relevé le ${dl(fait,{day:"numeric",month:"long",year:"numeric"})} : les dates et les heures peuvent changer. Chaînes en France, relevées le ${dl(DATA.tv.date,{day:"numeric",month:"long"})}, surtout sur ${lien(DATA.tv.u,DATA.tv.src)} : vérifiez le programme le jour même. « Gratuit » veut dire diffusé en clair, au moins en partie. Sans chaîne indiquée, la diffusion n'est pas confirmée.</p>`;
- if(!ssp){const pr=A.filter(e=>e.d>=J&&e.d<=j(10)),vus=new Set(pr);return infos+choix+bloc("En ce moment",A.filter(e=>e.d<J),1)+bloc("Les 10 prochains jours",pr,1)+bloc("Les grands rendez-vous à venir",A.filter(e=>e.g&&e.d>J&&!vus.has(e)),1)+(A.length?note:"")}
+ if(sv==="act")return ong+infos;
+ if(!ssp){const pr=A.filter(e=>e.d>=J&&e.d<=j(10)),vus=new Set(pr);return ong+choix+bloc("En ce moment",A.filter(e=>e.d<J),1)+bloc("Les 10 prochains jours",pr,1)+bloc("Les grands rendez-vous à venir",A.filter(e=>e.g&&e.d>J&&!vus.has(e)),1)+(A.length?note:"")}
 const C=compets(ssp,A.filter(e=>e.s===ssp));
- return nav+`<h2>${SPORTS[ssp][0]}, par compétition</h2>`+(C.length?`${C.map((c,i)=>carte(c,i)).join("")}${note}`:`<p class="note">${q?"Aucune compétition ne correspond à cette recherche.":"Aucune compétition trouvée pour l'instant. Touchez Actualiser pour chercher."}</p>`)+infos}
+ return ong+nav+`<h2>${SPORTS[ssp][0]}, par compétition</h2>`+(C.length?`${C.map((c,i)=>carte(c,i)).join("")}${note}`:`<p class="note">${q?"Aucune compétition ne correspond à cette recherche.":"Aucune compétition trouvée pour l'instant. Touchez Actualiser pour chercher."}</p>`)+infos}
 // Compétition d'un événement : celle qui est indiquée, sinon le début du nom (« Ligue 1 : … »).
 const compDe=e=>e.c||(/ : /.test(e.nom)?e.nom.split(" : ")[0].replace(/,.*$/,""):"Autres rendez-vous");
 const ck=n=>norm(n).replace(/[^a-z0-9]/g,"");
@@ -306,7 +307,7 @@ function tableau(c,n){const T=(L,o)=>`<table class="cl"><thead><tr><th scope="co
  return T(c.l.slice(0,n),0)+(c.l.length>n?`<details><summary>Voir la suite du classement</summary>${T(c.l.slice(n),n)}</details>`:"")+`<p class="note">Au ${esc(day(c.date))}${c.etat?", "+esc(c.etat):""}. Source : ${lien(c.u,c.src)}.</p>`}
 function carte(c,i){const k=sc+ssp+ck(c.nom),o=ouv[k]??(i===0||!!q),n=c.ev.find(e=>e.d>=auj())||c.ev[0],t=c.cl[0],fin=c.ev.length>1&&c.ev.find(e=>/finale/i.test(e.nom)&&!/\d+e de finale|quart|demi/i.test(e.nom));
  const res=[t?`${c.cl.length>1&&t.titre?t.titre+" : ":"En tête : "}${esc(t.l[0][0])}`:"",n?(n.d<=auj()?"en cours":"prochain rendez-vous le "+dl(n.d,{day:"numeric",month:"long"}).replace(/^1 /,"1er ")):""].filter(Boolean).join(", ");
- return `<details class="cp" data-cp="${esc(k)}" ${o?"open":""} style="--k:${COL.sport}"><summary>${esc(c.nom)}<small>${res.replace(/^./,x=>x.toUpperCase())}</small></summary>${c.cl.map(x=>tableau(x,c.cl.length>1?5:6)).join("")}${c.ev.length?`<h3>À venir</h3><div class="ag">${c.ev.slice(0,6).map(e=>evt(e,0,c.nom)).join("")}${c.ev.length>6?`<details><summary>Voir les ${c.ev.length-6} suivants</summary>${c.ev.slice(6).map(e=>evt(e,0,c.nom)).join("")}</details>`:""}</div>${fin&&c.ev.indexOf(fin)>5?`<p class="note">Finale : ${jl(fin.d)}, ${esc(fin.lieu)}.</p>`:""}`:""}</details>`}
+ return `<details class="cp" data-cp="${esc(k)}" ${o?"open":""} style="--k:${COL.sport}"><summary>${esc(c.nom)}<small>${res.replace(/^./,x=>x.toUpperCase())}</small></summary>${c.cl.map(x=>tableau(x,c.cl.length>1?5:6)).join("")}${c.ev.length?`<h3>Calendrier et chaînes</h3><div class="ag">${c.ev.slice(0,6).map(e=>evt(e,0,c.nom)).join("")}${c.ev.length>6?`<details><summary>Voir les ${c.ev.length-6} suivants</summary>${c.ev.slice(6).map(e=>evt(e,0,c.nom)).join("")}</details>`:""}</div>${fin&&c.ev.indexOf(fin)>5?`<p class="note">Finale : ${jl(fin.d)}, ${esc(fin.lieu)}.</p>`:""}`:""}</details>`}
 async function chercheAgenda(s,k,J,d,hm){
  const o=live[s+"-agenda"]||{};if(o[k]?.fait===J)return; // une recherche par jour et par sport suffit
  const r=await sample.json(`Nous sommes le ${d}, il est ${hm}. Cherche sur le web le calendrier officiel des prochaines compétitions de ${k==="autres"?"natation, judo, volley, golf, boxe, voile et autres sports":SPORTS[k][0]} ${s==="france"?"en France, ou avec une équipe de France ou un club français":"dans le monde"}, du ${J} à dans douze mois.
@@ -379,7 +380,7 @@ document.addEventListener("click",e=>{const b=e.target.closest?.("[data-bv]");if
 let theme=()=>{if(G){garde3d();draw()}};
 new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});matchMedia("(prefers-color-scheme:dark)").addEventListener("change",theme);
 let moved=true,der="tout";
-function to(h){const m=/^(france|monde)(?:-(.+))?$/.exec(h||""),t0=m?m[2]||"tout":h,vp=/^voyage-([A-Z]{2})$/.exec(t0),t=vp?"voyage":t0;if(m)sc=m[1];else sc=load("sc","france")==="monde"?"monde":"france";save("sc",sc);if(t!==tab){moved=true;ssp=""}msg="";if(t==="meteo"&&!m)sc="france";tab=t==="voyage"||all().includes(t)?t:"tout";pays=tab==="voyage"&&vp&&vrai(vp[1])?vp[1]:"";if(tab!=="voyage"&&tab!=="sport")der=tab;sel="";draw();plan()}
+function to(h){const m=/^(france|monde)(?:-(.+))?$/.exec(h||""),t0=m?m[2]||"tout":h,vp=/^voyage-([A-Z]{2})$/.exec(t0),t=vp?"voyage":t0;if(m)sc=m[1];else sc=load("sc","france")==="monde"?"monde":"france";save("sc",sc);if(t!==tab){moved=true;ssp="";sv="act"}msg="";if(t==="meteo"&&!m)sc="france";tab=t==="voyage"||all().includes(t)?t:"tout";pays=tab==="voyage"&&vp&&vrai(vp[1])?vp[1]:"";if(tab!=="voyage"&&tab!=="sport")der=tab;sel="";draw();plan()}
 function go(s,t){const h=/^voyage/.test(t)?t:s+(t==="tout"?"":"-"+t);if(location.hash.slice(1)===h)to(h);else location.hash=h;scrollTo(0,0)}
 let attente=0;
 function plan(ms=1200){clearTimeout(attente);attente=setTimeout(()=>{
@@ -396,7 +397,7 @@ async function refresh(t){
   if(!sample||!(await sample.limits()).webSearch)throw{code:"none"};
   const now=new Date(),J=auj(),d=now.toLocaleDateString("fr-FR",{dateStyle:"full"}),hm=now.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),b=t==="bourse";
   if(t==="meteo"){if(!await chercheMeteo(J,d,hm))msg="Pas de prévisions plus complètes trouvées pour aujourd'hui.";stop=false;busy="";draw();plan();return}
-  const spo=t==="sport"&&SPORTS[ssp]?ssp:"";if(spo)await chercheAgenda(s,spo,J,d,hm).catch(e=>{if(e?.code)throw e});
+  const spo=t==="sport"&&sv==="sp"&&SPORTS[ssp]?ssp:"";if(spo)await chercheAgenda(s,spo,J,d,hm).catch(e=>{if(e?.code)throw e});
   const deja=(tout?all():[t]).flatMap(k=>get(k,s).items.map(x=>x.titre)).slice(0,40);
   const r=await sample.json(`Nous sommes le ${d}, il est ${hm}. Cherche sur le web les informations ${ici?"françaises (qui se passent en France ou concernent la France)":"mondiales"} publiées AUJOURD'HUI, ${J}, ${tout?`sur ces thèmes : ${Object.keys(NOM).filter(k=>k!=="meteo").map(k=>NOM[k]).join(", ")}. Donne jusqu'à 12 informations, en couvrant le plus de thèmes possible`:`sur le thème « ${name(t)}${spo&&spo!=="autres"?" : "+SPORTS[spo][0]:""} ». Donne jusqu'à 8 informations importantes`}${ici?"":", de régions du monde différentes"}, les plus récentes d'abord, publiées par des médias ou organismes reconnus.
 Règle absolue : garde seulement les articles dont la date de publication est ${J}, visible dans les résultats de recherche ou dans l'adresse. Si la date est absente, douteuse ou différente, écarte l'article. Une liste courte ou vide est une bonne réponse.
@@ -418,7 +419,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(d.cat)go(sc,d.cat!=="infos"?d.cat:tab==="voyage"||tab==="sport"?der:"tout");
  else if(d.sc)go(d.sc,tab);
  else if(d.tab){ssp="";go(sc,d.tab)}
- else if(d.go){sel=d.go;if(tab==="bourse"&&sc==="france")bf="act";draw();$(sel)?.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+ else if(d.go){sel=d.go;if(tab==="bourse"&&sc==="france")bf="act";if(tab==="sport")sv="act";draw();$(sel)?.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+ else if(d.sv){if(d.sv==="sp"&&sv==="sp")ssp="";sv=d.sv;draw();const n=document.querySelector(".bf");if(n&&n.getBoundingClientRect().top<0)n.scrollIntoView();document.querySelector(`[data-sv="${sv}"]`)?.focus({preventScroll:true})}
  else if(d.sp!==undefined){ssp=d.sp;msg="";draw();const h=$("out").getBoundingClientRect().top;if(h<0)scrollBy(0,h-120)}
  else if(d.jour!==undefined){jsel=d.jour;msg="";draw()}
  else if(d.mom){mom=+d.mom;msg="";draw()}
