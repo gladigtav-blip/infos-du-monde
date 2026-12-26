@@ -1,0 +1,14 @@
+name: Essai des graphiques
+on: { push: { branches: [essai], paths: [".github/**", "scripts/**", "src/**"] } }
+permissions: { contents: write }
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/construire.mjs && (node scripts/actualites.mjs | tail -1 | cut -c1-60)
+      - run: npm i --no-save playwright-core@1.56 >/dev/null && node scripts/essai.cjs
+      - run: |
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git add -f vues && git commit -qm "Vues d'essai" && git push -q origin HEAD:essai
