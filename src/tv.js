@@ -8,8 +8,8 @@ module.exports={date:'2026-12-26',src:'Comparevite',u:'https://comparevite.com/s
 ['basket','all-star game du basket francais',''],['basket','betclic','DAZN'],['basket','nba','beIN SPORTS, Prime Video'],
 ['hand','masculin|mondial','beIN SPORTS'],
 ['cyclisme','tour de france|paris-nice|paris-roubaix|liege|fleche wallonne|auvergne|championnats du monde','France Télévisions',1],['cyclisme',"tour d.italie|tour d.espagne|san remo|flandres|lombardie|strade|amstel|tirreno|catalogne|pays basque",'Eurosport'],
-['auto','formule 1|motogp','Canal+'],['auto','24 heures du mans',"L'Équipe, Eurosport",1],
+['auto','formule 1','Canal+'],['moto','motogp','Canal+'],['auto','24 heures du mans',"L'Équipe, Eurosport",1],
 ['hiver','biathlon',"L'Équipe, Eurosport",1],
 ['hiver','championnats du monde de ski',''],['hiver','ski alpin','Eurosport, HBO Max'],
-['autres',"masters d.augusta",'Canal+']
+['golf','majeurs|pga tour','Canal+'],['hockey','nhl','beIN SPORTS'],['mma','ufc','RMC Sport'],['usfoot','super bowl',"L'Équipe, beIN SPORTS",1],['usfoot','play-offs|finales de conference','beIN SPORTS'],['usfoot','nfl','']
 ].map(x=>[x[0],x[1],x[2],x[3]||0])};

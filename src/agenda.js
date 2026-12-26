@@ -43,9 +43,9 @@ foot|2027-06-19|2027-07-17|Coupe d'Afrique des nations|Kenya, Tanzanie et Ougand
 foot|2027-06-24|2027-07-25|Coupe du monde féminine|Brésil||fm|1
 auto|2027-01-09|2027-01-23|Rallye Dakar|Portugal et Maroc||fm|1
 auto|2027-01-24|2027-02-06|Africa Eco Race|de Tanger au Lac Rose||m
-auto|2027-04-08|2027-04-11|24 Heures Motos|Le Mans||fm
+moto|2027-04-08|2027-04-11|24 Heures Motos|Le Mans||fm
 auto|2027-06-09|2027-06-13|24 Heures du Mans|Le Mans||fm|1
-auto|2027-09-16|2027-09-19|Bol d'Or|circuit Paul-Ricard, Var||f
+moto|2027-09-16|2027-09-19|Bol d'Or|circuit Paul-Ricard, Var||f
 rugby|2027-04-10|2027-05-15|Tournoi des Six Nations féminin|Europe||fm
 rugby|2027-10-01|2027-11-13|Coupe du monde de rugby|Australie||fm|1
 cyclisme|2027-07-30|2027-08-07|Tour de France Femmes|France||fm|1
@@ -106,12 +106,12 @@ athle|2027-04-25||Marathon de Londres|Londres||m
 athle|2027-09-26||Marathon de Berlin|Berlin||m
 athle|2027-11-07||Marathon de New York|New York||m
 hiver|2027-02-24|2027-03-03|Championnats du monde de ski nordique|Suède||fm|1
-autres|2027-04-08|2027-04-11|Golf : Masters d'Augusta|États-Unis||m
-autres|2027-06-26|2027-07-18|Championnats du monde de natation|Budapest, Hongrie||fm|1
-autres|2027-07-08|2027-07-11|Golf : Evian Championship|Évian||f
-autres|2027-08-20|2027-09-05|Volley : Coupe du monde féminine|États-Unis et Canada||m|1
-autres|2027-09-10|2027-09-26|Volley : Coupe du monde masculine|Pologne||fm|1
-autres|2027-12-03|2027-12-05|Judo : Grand Chelem de Tokyo|Japon||m
+golf|2027-04-08|2027-04-11|Tournois majeurs : Masters d'Augusta|États-Unis||m
+natation|2027-06-26|2027-07-18|Championnats du monde : toutes les épreuves aquatiques|Budapest, Hongrie||fm|1
+golf|2027-07-08|2027-07-11|Tournois majeurs : Evian Championship (femmes)|Évian||f
+volley|2027-08-20|2027-09-05|Coupe du monde féminine|États-Unis et Canada||m|1
+volley|2027-09-10|2027-09-26|Coupe du monde masculine|Pologne||fm|1
+judo|2027-12-03|2027-12-05|Grand Chelem : Tokyo|Japon||m
 auto|2027-03-12|2027-03-14|Formule 1 : Bahreïn|Sakhir||fm|1
 auto|2027-03-19|2027-03-21|Formule 1 : Arabie saoudite|Djeddah||m
 auto|2027-04-02|2027-04-04|Formule 1 : Australie|Melbourne||m
@@ -200,6 +200,129 @@ hand|2027-01-14||Mondial : France - Koweït|Stuttgart, Allemagne|20:30|fm
 hand|2027-01-16||Mondial : France - Brésil|Stuttgart, Allemagne|18:00|fm
 hand|2027-01-18||Mondial : France - Argentine|Stuttgart, Allemagne|20:30|fm
 hand|2027-01-31||Mondial : finale|Cologne, Allemagne||m
+# Le Repaire des motards https://www.lerepairedesmotards.com/actualites/2026/calendrier-grands-prix-motogp-2027.php
+moto|2027-03-05|2027-03-07|MotoGP : Thaïlande|Buriram||fm
+moto|2027-03-12|2027-03-14|MotoGP : Qatar|Losail||m
+moto|2027-04-02|2027-04-04|MotoGP : Brésil|Goiânia||m
+moto|2027-04-09|2027-04-11|MotoGP : Argentine|Buenos Aires||m
+moto|2027-04-23|2027-04-25|MotoGP : États-Unis|Austin||m
+moto|2027-05-07|2027-05-09|MotoGP : Espagne|Jerez||m
+moto|2027-05-14|2027-05-16|MotoGP : France|Le Mans||fm|1
+moto|2027-05-28|2027-05-30|MotoGP : Italie|Mugello||m
+moto|2027-06-11|2027-06-13|MotoGP : Catalogne|Barcelone||m
+moto|2027-06-25|2027-06-27|MotoGP : Pays-Bas|Assen||m
+moto|2027-07-09|2027-07-11|MotoGP : Allemagne|Sachsenring||m
+moto|2027-07-16|2027-07-18|MotoGP : Tchéquie|Brno||m
+moto|2027-08-13|2027-08-15|MotoGP : Grande-Bretagne|Silverstone||m
+moto|2027-08-27|2027-08-29|MotoGP : Autriche|Spielberg||m
+moto|2027-09-10|2027-09-12|MotoGP : Saint-Marin|Misano, Italie||m
+moto|2027-09-17|2027-09-19|MotoGP : Aragon|Alcañiz, Espagne||m
+moto|2027-10-01|2027-10-03|MotoGP : Portugal|Portimão||m
+moto|2027-10-15|2027-10-17|MotoGP : Japon|Motegi||m
+moto|2027-10-22|2027-10-24|MotoGP : Malaisie|Sepang||m
+moto|2027-10-29|2027-10-31|MotoGP : Indonésie|Mandalika||m
+moto|2027-11-12|2027-11-14|MotoGP : Australie|Adélaïde||m
+moto|2027-11-26|2027-11-28|MotoGP : Valence|Cheste, Espagne||m
+# Radio Sports https://radiosports.fr/calendrier-sportif-2027-les-evenements-a-ne-pas-manquer.html
+moto|2027-05-30||Motocross (MXGP) : Grand Prix de France|Saint-Jean-d'Angély||f
+autres|2027-06-16|2027-06-27|Jeux européens|Istanbul, Turquie||fm|1
+autres|2027-03-07|2027-03-19|Championnats du monde de para ski alpin|Tignes||f
+# Topend Sports https://www.topendsports.com/events/calendar-2027.htm
+hockey|2026-12-26|2027-01-05|Championnat du monde juniors|Edmonton et Red Deer, Canada||m
+hockey|2026-12-31||NHL : Winter Classic|Salt Lake City, États-Unis||m
+hockey|2027-05-13|2027-05-30|Championnat du monde|Allemagne||fm|1
+natation|2027-07-10|2027-07-18|Championnats du monde : épreuves de natation|Budapest, Hongrie||fm|1
+judo|2027-06-07|2027-06-14|Championnats du monde|Astana, Kazakhstan||fm|1
+badminton|2027-03-04|2027-03-14|Circuit mondial : All England|Birmingham, Angleterre||fm
+badminton|2027-04-21|2027-05-02|Sudirman Cup (équipes mixtes)|Pékin, Chine||m
+badminton|2027-07-14|2027-07-25|Championnats du monde|Mississauga, Canada||fm|1
+badminton|2027-12-01|2027-12-05|Circuit mondial : finales|lieu à confirmer||m
+escrime|2027-07-20|2027-07-28|Championnats du monde|Tachkent, Ouzbékistan||fm|1
+volley|2027-07-21|2027-07-25|Ligue des nations : phase finale femmes|lieu à confirmer||m
+volley|2027-07-28|2027-08-01|Ligue des nations : phase finale hommes|lieu à confirmer||m
+volley|2027-08-13|2027-08-22|Championnats du monde de beach-volley|Pays-Bas||fm
+combat|2027-09-11|2027-09-19|Championnats du monde de lutte|Las Vegas, États-Unis||fm
+combat|2027-11-11|2027-11-14|Championnats du monde de karaté|Milan et Bergame, Italie||fm
+usfoot|2027-01-16|2027-01-19|NFL : premier tour des play-offs|États-Unis||m
+usfoot|2027-01-23|2027-01-24|NFL : quarts de finale des play-offs|États-Unis||m
+usfoot|2027-01-31||NFL : finales de conférence|États-Unis||m
+usfoot|2027-02-15||NFL : Super Bowl, nuit du 14 au 15 février|Los Angeles, États-Unis|00:30|fm|1
+usfoot|2027-01-25||Championnat universitaire : finale|Las Vegas, États-Unis||m
+usfoot|2027-04-29|2027-05-01|NFL : Draft|Washington, États-Unis||m
+baseball|2027-03-24|2027-03-25|MLB : début de la saison|États-Unis et Canada||m
+baseball|2027-07-13||MLB : All-Star Game|Chicago, États-Unis||m
+triathlon|2027-09-08|2027-09-12|Championnats du monde : finales|Hambourg, Allemagne||fm|1
+triathlon|2027-10-09||Ironman : championnat du monde|Hawaï, États-Unis||m
+eau|2027-04-11||Aviron : Oxford - Cambridge|Londres, Angleterre||m
+eau|2027-08-23|2027-08-29|Aviron : championnats du monde|Lucerne, Suisse||fm|1
+eau|2027-09-07|2027-09-12|Canoë-kayak : championnats du monde de slalom|La Seu d'Urgell, Espagne||fm
+voile|2027-01-15|2027-01-23|Championnats du monde : première partie|Fortaleza, Brésil||m
+voile|2027-07-10|2027-07-18|Coupe de l'America|Naples, Italie||fm|1
+voile|2027-07-22|2027-08-01|Championnats du monde : deuxième partie|Gdynia, Pologne||m
+voile|2027-07-24||Fastnet Race : départ|de Cowes, Angleterre, à Cherbourg||fm
+voile|2027-12-26||Sydney-Hobart : départ|Sydney, Australie||m
+equitation|2027-04-22|2027-04-25|Concours complet : Kentucky|Lexington, États-Unis||m
+equitation|2027-05-05|2027-05-09|Concours complet : Badminton|Gloucestershire, Angleterre||m
+squash|2027-03-27|2027-04-04|Championnats du monde de squash|Londres, Angleterre||fm
+adresse|2026-12-11|2027-01-03|Fléchettes : championnat du monde|Londres, Angleterre||m
+adresse|2027-01-10|2027-01-17|Snooker : Masters|Londres, Angleterre||m
+adresse|2027-04-17|2027-05-03|Snooker : championnat du monde|Sheffield, Angleterre||m|1
+adresse|2027-05-27||Fléchettes : finale de la Premier League|Londres, Angleterre||m
+adresse|2027-07-17|2027-07-25|Fléchettes : World Matchplay|Blackpool, Angleterre||m
+adresse|2027-09-20|2027-09-27|Tir à l'arc : championnats du monde|Medellín, Colombie||fm
+cricket|2027-06-09|2027-06-13|Finale du championnat du monde de test|Londres, Angleterre||m
+cricket|2027-06-18|2027-08-02|The Ashes : Angleterre - Australie|Angleterre||m
+cricket|2027-10-02|2027-11-21|Coupe du monde masculine|Afrique du Sud, Zimbabwe et Namibie||m|1
+golf|2027-09-17|2027-09-19|Ryder Cup|Adare Manor, Irlande||fm|1
+# All Sport DB https://allsportdb.com/Competitions/Judo-Grand-Slam-356?year=2027
+judo|2027-02-05|2027-02-07|Grand Chelem : Paris|Accor Arena, Paris||fm|1
+judo|2027-02-19|2027-02-21|Grand Chelem : Bakou|Azerbaïdjan||m
+judo|2027-03-05|2027-03-07|Grand Chelem : Tachkent|Ouzbékistan||m
+judo|2027-03-26|2027-03-28|Grand Chelem : Tbilissi|Géorgie||m
+judo|2027-04-30|2027-05-02|Grand Chelem : Douchanbé|Tadjikistan||m
+judo|2027-06-25|2027-06-27|Grand Chelem : Oulan-Bator|Mongolie||m
+judo|2027-08-27|2027-08-29|Grand Chelem : Lausanne|Suisse||m
+judo|2027-10-01|2027-10-03|Grand Chelem : Budapest|Hongrie||m
+# All Sport DB https://allsportdb.com/Events/2027-BWF-Badminton-World-Tour-French-Open-20457
+badminton|2027-10-05|2027-10-10|Circuit mondial : Internationaux de France|région parisienne||f
+# maCommune.info https://www.macommune.info/besancon-accueillera-les-championnats-de-france-elite-de-badminton-en-fevrier-2027/
+badminton|2027-02-19|2027-02-21|Championnats de France élite|Besançon||f
+# Fédération française de natation https://www.ffnatation.fr/actualites/actu-reseau/match-3-nations-et-giant-open-2027-les-selections-francaises
+natation|2027-03-12|2027-03-14|Match des 3 Nations|Manchester, Angleterre||f
+natation|2027-03-19|2027-03-21|Giant Open|Paris||f
+# Flashscore https://www.flashscore.fr/actualites/la-france-accueillera-la-coupe-du-monde-de-tennis-de-table-en-2027-et-2028/4MKL0yJ7/
+ping|2027-03-29|2027-04-04|Coupe du monde|Montpellier||fm|1
+# Wikipédia https://en.wikipedia.org/wiki/2027_in_sports
+ping|2027-05-22|2027-05-30|Championnats du monde|Kazakhstan||fm|1
+badminton|2027-01-06|2027-01-10|Championnat d'Europe par équipes mixtes|Tallinn, Estonie||fm
+hockey|2027-02-20||NHL : match en plein air (Stadium Series)|États-Unis||m
+eau|2027-08-11|2027-08-15|Canoë-kayak : championnats du monde de vitesse|Hongrie||fm
+# All Sport DB https://allsportdb.com/Events/2027-European-Artistic-Gymnastics-Championships-19558
+gym|2027-04-27|2027-05-02|Championnats d'Europe de gymnastique artistique|Erevan, Arménie||fm|1
+# UFCalendar https://www.ufcalendar.com/fr/blog/ufc-schedule-2027
+mma|2027-01-16||UFC Dallas : Yair Rodriguez - Steve Garcia|Dallas, nuit du 16 au 17||m
+mma|2027-01-23||UFC Las Vegas : Gabriel Bonfim - Sean Brady|Las Vegas, nuit du 23 au 24||m
+mma|2027-01-30||UFC 336 : Joshua Van - Manel Kape|Toronto, nuit du 30 au 31||m
+mma|2027-02-06||UFC Sydney : Quillan Salkilld - Benoît Saint Denis|Sydney, nuit du 6 au 7||fm|1
+mma|2027-02-13||UFC Cleveland : Joe Pyfer - Bo Nickal|Cleveland, nuit du 13 au 14||m
+mma|2027-02-20||UFC 337 : Sean Strickland - Nassourdine Imavov|Orlando, nuit du 20 au 21||fm|1
+mma|2027-02-27||UFC Las Vegas : affiche à confirmer|Las Vegas||m
+mma|2027-03-06||UFC Las Vegas : affiche à confirmer|Las Vegas||m
+mma|2027-03-20||UFC Londres : affiche à confirmer|Londres||m
+# BVM Sports https://bvmsports.com/2026/12/17/2027-boxing-schedule-garcia-lopez-dubois-parker-lead-year/
+boxe|2027-01-30||Poids lourds (WBO) : Daniel Dubois - Joseph Parker|date provisoire||m|1
+boxe|2027-02-06||Poids welters (WBC) : Ryan Garcia - Teofimo Lopez|date provisoire||m|1
+boxe|2027-02-27||Super-welters : Jaron Ennis - Josh Kelly|date provisoire||m
+boxe|2027-03-09||Super-coqs : Naoya Inoue - Bruce Carrington|date provisoire||m
+# Today's Golfer https://www.todays-golfer.com/news-and-events/tour-news/2027-pga-tour-schedule/
+golf|2027-01-21|2027-01-24|PGA Tour : The American Express|Californie, États-Unis||m
+golf|2027-01-27|2027-01-30|PGA Tour : The Sentry|Torrey Pines, États-Unis||m
+golf|2027-02-04|2027-02-07|PGA Tour : Pebble Beach|Californie, États-Unis||m
+golf|2027-03-11|2027-03-14|PGA Tour : The Players Championship|Floride, États-Unis||m
+golf|2027-05-20|2027-05-23|Tournois majeurs : Championnat de la PGA|Frisco, États-Unis||m
+golf|2027-06-17|2027-06-20|Tournois majeurs : US Open|Pebble Beach, États-Unis||m
+golf|2027-07-15|2027-07-18|Tournois majeurs : The Open|St Andrews, Écosse||fm|1
+golf|2027-08-26|2027-08-29|PGA Tour : finale (Tour Championship)|Atlanta, États-Unis||m
 `;
 // Compétitions des événements dont le nom ne commence pas par « Compétition : ».
 const REG=[['foot',/Finale de la Ligue des champions/,'Ligue des champions'],['foot',/championnat d'Espagne/,"Championnat d'Espagne"],['foot',/championnat d'Italie/,"Championnat d'Italie"],['foot',/championnat d'Allemagne/,"Championnat d'Allemagne"],['foot',/^Coupe d'Afrique|^Coupe du monde/,'Grands tournois des sélections'],
@@ -208,7 +331,7 @@ const REG=[['foot',/Finale de la Ligue des champions/,'Ligue des champions'],['f
 ['basket',/All-Star Game du basket français/,'Betclic Élite'],['basket',/NBA/,'NBA'],['basket',/./,'Équipes nationales'],
 ['hand',/Mondial|masculin/,'Championnat du monde masculin'],['hand',/féminin/,'Championnat du monde féminin'],
 ['cyclisme',/Tour de France|Tour d'Italie|Tour d'Espagne/,'Grands tours'],['cyclisme',/Championnats/,'Championnats du monde'],['cyclisme',/^Tour (?!des Flandres|de Lombardie)|Paris-Nice|Tirreno/,'Courses par étapes'],['cyclisme',/./,'Classiques'],
-['auto',/championnat du monde\)/,'Rallye (WRC)'],['auto',/Dakar|Africa/,'Rallye-raid'],['auto',/24 Heures|Bol/,'Endurance'],
+['auto',/championnat du monde\)/,'Rallye (WRC)'],['auto',/Dakar|Africa/,'Rallye-raid'],['auto',/24 Heures/,'Endurance'],['moto',/24 Heures|Bol/,'Endurance'],['mma',/UFC/,'UFC'],['golf',/Ryder/,'Ryder Cup'],['voile',/America/,"Coupe de l'America"],['badminton',/de France élite/,'En France'],['ping',/^(?!.* : )/,'Grands championnats'],['badminton',/^(?!.* : )/,'Grands championnats'],['squash',/^(?!.* : )/,'Grands championnats'],['judo',/^(?!.* : )/,'Grands championnats'],['escrime',/^(?!.* : )/,'Grands championnats'],['combat',/^(?!.* : )/,'Grands championnats'],['gym',/^(?!.* : )/,'Grands championnats'],['cricket',/^(?!.* : )/,'Grands championnats'],['boxe',/./,'Championnats du monde'],['natation',/Giant|3 Nations/,'Courses de la saison'],['hockey',/juniors/,'Championnats du monde'],['hockey',/^Championnat du monde/,'Championnats du monde'],['volley',/^Coupe du monde/,'Coupe du monde'],['volley',/beach/,'Beach-volley'],
 ['hiver',/ski alpin/,'Ski alpin'],['hiver',/biathlon/,'Biathlon'],['hiver',/nordique/,'Ski nordique'],
 ['athle',/Marathon/,'Marathons'],['athle',/salle/,'Saison en salle'],['athle',/./,'Grands championnats']];
 let src='',u='';const ev=[];
