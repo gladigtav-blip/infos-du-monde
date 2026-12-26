@@ -77,7 +77,7 @@ export function trouve(titre, BAS, d) {
 }
 
 const nu = t => t.replace(/ \((?:film|téléfilm)[^)]*\)$/, "");
-const phrase = t => t === t.toUpperCase() ? t[0] + t.slice(1).toLowerCase() : t;
+const crie = t => (t.match(/\p{Lu}/gu) || []).length > 2 * (t.match(/\p{Ll}/gu) || []).length, phrase = t => crie(t) ? t[0] + t.slice(1).toLowerCase() : t;
 
 async function films(J, avant, noms) {
   const an = +J.slice(0, 4), ans = [...new Set([+plus(J, -AVANT).slice(0, 4), an, an + 1])], de = plus(J, -AVANT), a = plus(J, APRES), M = new Map(), cle = f => f.w || f.t;
@@ -108,20 +108,20 @@ export async function cinema(avant, graine = []) {
   if (!avant?.films?.length || Date.now() - Date.parse(avant.lu) > 5 * 36e5) try { base = { ...await films(J, avant, [...new Set(ba.filter(v => v.j > plus(J, -240)).map(v => nomBA(v.v)))].filter(t => t && t.length < 70)), lu: at }; } catch (e) { console.log("Films :", e.message); if (!avant?.films?.length) throw e; }
   const L = base.films.filter(f => !f.n).map(({ b, ...f }) => { const v = trouve(f.t, ba, f.d); return v ? { ...f, b: { id: v.id, v: VERS(v.v), c: v.c } } : f.yt ? { ...f, b: { id: f.yt, v: "", c: "" } } : f; });
   // Une bande-annonce peut annoncer un film absent de Wikipédia, avec sa date ou son année dans le titre.
-  const vus = new Set(L.map(f => norm(f.t))), N = [];
+  const vus = new Set(L.map(f => norm(f.t))), N = new Map(), propre = new Map(ba.map(v => nomBA(v.v)).filter(t => t && !crie(t)).map(t => [norm(t), t]));
   for (const v of ba) {
     const t = nomBA(v.v), x = v.v.match(/au cin[ée]ma (?:le )?(\d{1,2}(?:er)? [a-zéû]+)( \d{4})?|le (\d{1,2}(?:er)? [a-zéû]+)( \d{4})? au cin[ée]ma/i), y = v.v.match(/\((20\d\d)\)/)?.[1];
     if (!t || t.length > 70 || vus.has(norm(t)) || L.some(f => f.b?.id === v.id)) continue;
     let d = ""; if (x) { const j = x[1] || x[3], a = +(x[2] || x[4] || 0); d = a ? date(j, a) : [0, 1].map(i => date(j, +v.j.slice(0, 4) + i)).find(z => z && z >= v.j && new Date(z).getUTCDay() === 3) || ""; }
     if (!d && y && y > J.slice(0, 4) && v.j > plus(J, -200)) d = y;
     if (!d || d.length > 4 && (d < plus(J, -AVANT) || d > plus(J, APRES))) continue;
-    vus.add(norm(t)); N.push({ n: 1, t: phrase(t), d, w: "", p: [], r: "", a: "", ...base.pages?.[norm(t)] });
+    const k = norm(t); if ((N.get(k)?.d.length || 0) < d.length) N.set(k, { n: 1, t: propre.get(k) || phrase(t), d, w: "", p: [], r: "", a: "", ...base.pages?.[k] });
   }
-  for (const f of N) if (!L.some(x => f.w && x.w === f.w || norm(x.t) === norm(f.t))) { const v = trouve(f.t, ba, f.d.length > 4 ? f.d : plus(J, 300)); if (v) L.push({ ...f, b: { id: v.id, v: VERS(v.v), c: v.c } }); }
+  for (const f of N.values()) if (!L.some(x => f.w && x.w === f.w || norm(x.t) === norm(f.t))) { const v = trouve(f.t, ba, f.d.length > 4 ? f.d : plus(J, 300)); if (v) L.push({ ...f, b: { id: v.id, v: VERS(v.v), c: v.c } }); }
   // Certaines vidéos ne peuvent être lues que sur YouTube (e: 0), d'autres ont disparu ou ne sont pas des bandes-annonces.
   const etat = new Map([...V.values(), ...(avant?.films || []).map(f => f.b).filter(Boolean)].filter(v => v.e != null).map(v => [v.id, v])), voir = [...new Set([...L.map(f => f.b?.id), ...ba.slice(0, 80).map(v => v.id)])].filter(i => i && !etat.has(i)).slice(0, 150), mortes = new Set();
   for (const l of paquets(voir, 15)) await Promise.all(l.map(async id => { try { const r = await fetch("https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=" + id, { headers: UA, signal: AbortSignal.timeout(15000) }), o = r.ok ? await r.json() : {}; if (r.ok || r.status === 401 || r.status === 403) etat.set(id, { e: r.ok ? 1 : 0, v: o.title, c: o.author_name }); else if (r.status === 404 || r.status === 400) mortes.add(id); } catch {} }));
-  for (const f of L) if (f.b) { const x = etat.get(f.b.id); if (x?.w && !f.b.c) { f.b = x; continue; } if (mortes.has(f.b.id) || !f.b.c && !BA.test(x?.v || "")) { delete f.b; continue; } if (!f.b.c) f.b = { id: f.b.id, v: /VOST/i.test(x.v) ? "VOST" : /\bVF\b|bande[\s-]*annonce/i.test(x.v) ? "VF" : "VO", c: x.c || "YouTube", w: 1 }; if (x) f.b.e = x.e; }
+  for (const f of L) if (f.b) { const x = etat.get(f.b.id); if (x?.w && !f.b.c) { f.b = x; continue; } if (mortes.has(f.b.id) || !f.b.c && !BA.test(x?.v || "")) { delete f.b; continue; } if (!f.b.c) f.b = { id: f.b.id, v: /VOST/i.test(x.v) ? "VOST" : /\bVF\b|bande[\s-]*annonce/i.test(x.v) ? "VF" : f.p?.includes("France") ? "" : "VO", c: x.c || "YouTube", w: 1 }; if (x) f.b.e = x.e; }
   for (const v of ba) if (etat.has(v.id)) v.e = etat.get(v.id).e;
   return { maj: at, lu: base.lu, films: L.sort((x, y) => (x.d + "-99").localeCompare(y.d + "-99")), box: base.box, pages: base.pages, ba: ba.filter(v => !mortes.has(v.id)).map(v => ({ ...v, n: nomBA(v.v), l: VERS(v.v) })) };
 }

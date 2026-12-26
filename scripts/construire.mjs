@@ -5,10 +5,11 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 const site = process.argv[2] !== "claude", src = new URL("../src/", import.meta.url), lit = f => readFileSync(new URL(f, src), "utf8"), req = createRequire(src);
 const json = x => JSON.stringify(x).replace(/</g, "\\u003c");
-const V = { VOYAGE: lit("voyage.js").trim(), COMPAR: lit("compar.js").trim(), IA: lit("ia.js").trim(), GUIDE: lit("guide.js").trim(), GEO: lit("geo.json").replace(/</g, "\\u003c"), LAND: lit("land.txt"), FR: lit("fr.json"), CAC: json(req("./cac.js")), DATA: json(req("./data.js")), SITE: String(site), SITEJS: site ? lit("site.js").trim() : "" };
+const cine = () => { try { const c = JSON.parse(readFileSync(new URL("../site/data/cine.json", import.meta.url), "utf8")); return json({ lu: c.lu, films: c.films, box: c.box, ba: c.ba.slice(0, 150) }); } catch { return "null"; } };
+const V = { CINEMA: lit("cinema.js").trim().replace("@@CINE@@", () => site ? "null" : cine()), VOYAGE: lit("voyage.js").trim(), COMPAR: lit("compar.js").trim(), IA: lit("ia.js").trim(), GUIDE: lit("guide.js").trim(), GEO: lit("geo.json").replace(/</g, "\\u003c"), LAND: lit("land.txt"), FR: lit("fr.json"), CAC: json(req("./cac.js")), DATA: json(req("./data.js")), SITE: String(site), SITEJS: site ? lit("site.js").trim() : "" };
 let h = lit("tpl.html").replace(/@@([A-Z]+)@@/g, (m, k) => { if (!(k in V)) throw new Error("Morceau inconnu : " + k); return V[k]; });
 if (site) {
-  const desc = "Les actualités du jour en France et dans le monde, la météo, la bourse, le sport et un guide pour préparer ses voyages.";
+  const desc = "Les actualités du jour en France et dans le monde, la météo, la bourse, le sport, le cinéma et un guide pour préparer ses voyages.";
   h = h.replace(/<meta name="claude:search"[^>]*>/, `<meta name="description" content="${desc}">
 <meta property="og:title" content="Infos du monde"><meta property="og:description" content="${desc}"><meta property="og:type" content="website">
 <meta name="theme-color" content="#ffffff"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">`)
