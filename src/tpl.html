@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Infos du monde</title>
-<meta name="claude:search" content="Application d'informations mondiales pensée pour le téléphone. La catégorie Informations contient deux onglets, France et Monde, avec chacun les mêmes thèmes (la météo est réservée à la France) : bourse, actualité, informatique, économie, sciences, santé, sport, climat et culture, avec une carte colorée et, pour la bourse, une carte des grandes bourses et des graphiques en 3D, avec la source et la date de chaque information. Seules les informations du jour sont affichées ; elles se renouvellent par une recherche automatique et une catégorie Voyage propose une carte du monde interactive, une recherche de destination, un comparateur de vols et d'hôtels, des infos pratiques, un planificateur et un mode IA qui crée le programme du voyage. Aussi appelée agrégateur d'actualités.">
+<meta name="claude:search" content="Application d'informations mondiales pensée pour le téléphone. Trois catégories : Informations, Sport et Voyage. Informations contient deux onglets, France et Monde, avec chacun les mêmes thèmes (la météo est réservée à la France) : bourse, actualité, informatique, économie, sciences, santé, sport, climat et culture, avec une carte colorée et, pour la bourse, une carte des grandes bourses et des graphiques en 3D, avec la source et la date de chaque information. Seules les informations du jour sont affichées ; elles se renouvellent par une recherche automatique et une catégorie Voyage propose une carte du monde interactive, une recherche de destination, un comparateur de vols et d'hôtels, des infos pratiques, un planificateur et un mode IA qui crée le programme du voyage. Aussi appelée agrégateur d'actualités.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
 <style>
@@ -50,8 +50,8 @@ form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;max-width:52
 form button{background:var(--ink);color:var(--bg)}
 .empty{padding:22px 0;max-width:60ch}
 nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
-#sc{display:grid;grid-template-columns:1fr 1fr;max-width:1100px;margin:auto}
-#sc button{min-height:54px;border:0;border-bottom:4px solid transparent;background:none;font-size:20px;font-weight:800;color:var(--soft)}
+#sc{display:grid;grid-template-columns:1.35fr 1fr 1fr;max-width:1100px;margin:auto}
+#sc button{min-height:54px;border:0;padding:0 4px;border-bottom:4px solid transparent;background:none;font-size:clamp(17px,4.7vw,20px);font-weight:800;color:var(--soft)}
 #sc [aria-current]{color:var(--ink);border-color:var(--ink)}
 #nav{display:flex;gap:4px;max-width:1100px;margin:auto;overflow-x:auto;scrollbar-width:none;padding:6px 10px}
 #nav button{flex:none;min-height:44px;border:0;border-radius:22px;background:none;padding:0 13px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:7px}
@@ -175,11 +175,11 @@ function idx(x){const n=/^\s*[-−–]/.test(x.var),u=url(x.url),s=`${esc(x.lieu
 function draw(){
  const plus=tab==="voyage",own=tab.startsWith("t-");
  document.body.dataset.t=plus||NOM[tab]?tab:own?"autre":"tout";
- $("sc").innerHTML=[["infos","Informations"],["voyage","Voyage"]].map(([c,n])=>`<button data-cat="${c}" ${(c==="voyage")===plus?'aria-current="page"':""}>${n}</button>`).join("");
- $("fr").hidden=$("nav").hidden=plus;$("sc").parentNode.classList.toggle("niv",!plus);
+ $("sc").innerHTML=[["infos","Informations"],["sport","Sport"],["voyage","Voyage"]].map(([c,n])=>`<button data-cat="${c}" ${c===(plus?"voyage":tab==="sport"?"sport":"infos")?'aria-current="page"':""}>${n}</button>`).join("");
+ $("fr").hidden=plus;$("nav").hidden=plus||tab==="sport";$("sc").parentNode.classList.toggle("niv",!plus);
  $("fr").innerHTML=Object.keys(LIEU).map(s=>`<button data-sc="${s}" ${s===sc?'aria-current="true"':""}>${LIEU[s]}</button>`).join("");
  const sx=$("nav").scrollLeft;
- $("nav").innerHTML=[["tout","Tout"],...all().map(t=>[t,name(t)])].map(([t,n])=>`<button data-tab="${esc(t)}" ${t===tab?'aria-current="page"':""} style="--k:${t==="tout"?"var(--ink)":col(t)}"><i></i>${esc(n)}</button>`).join("");
+ $("nav").innerHTML=[["tout","Tout"],...all().filter(t=>t!=="sport").map(t=>[t,name(t)])].map(([t,n])=>`<button data-tab="${esc(t)}" ${t===tab?'aria-current="page"':""} style="--k:${t==="tout"?"var(--ink)":col(t)}"><i></i>${esc(n)}</button>`).join("");
  $("nav").scrollLeft=sx;const cu=$("nav").querySelector("[aria-current]");if(moved&&cu)$("nav").scrollLeft=cu.offsetLeft-$("nav").offsetLeft-($("nav").clientWidth-cu.offsetWidth)/2;moved=false;
  $("map").hidden=plus;$("map").style.display=plus?"none":"";
  if(plus){$("jj").hidden=$("mom").hidden=$("go").hidden=true;$("tools").style.display="none";$("maj").textContent=pays&&geo().p[pays]?geo().p[pays].n:"Voyage : vols, hôtels, programme et préparatifs";$("msg").textContent=pays?(geo().p[pays].v.length?geo().p[pays].v.length>1?"Touchez une ville pour la choisir.":"":""):"Ou touchez un pays sur la carte.";garde3d();fin3d();drawVoyage();return}
@@ -379,7 +379,7 @@ document.addEventListener("click",e=>{const b=e.target.closest?.("[data-bv]");if
 let theme=()=>{if(G){garde3d();draw()}};
 new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});matchMedia("(prefers-color-scheme:dark)").addEventListener("change",theme);
 let moved=true,der="tout";
-function to(h){const m=/^(france|monde)(?:-(.+))?$/.exec(h||""),t0=m?m[2]||"tout":h,vp=/^voyage-([A-Z]{2})$/.exec(t0),t=vp?"voyage":t0;if(m)sc=m[1];else sc=load("sc","france")==="monde"?"monde":"france";save("sc",sc);if(t!==tab){moved=true;ssp=""}msg="";if(t==="meteo"&&!m)sc="france";tab=t==="voyage"||all().includes(t)?t:"tout";pays=tab==="voyage"&&vp&&vrai(vp[1])?vp[1]:"";if(tab!=="voyage")der=tab;sel="";draw();plan()}
+function to(h){const m=/^(france|monde)(?:-(.+))?$/.exec(h||""),t0=m?m[2]||"tout":h,vp=/^voyage-([A-Z]{2})$/.exec(t0),t=vp?"voyage":t0;if(m)sc=m[1];else sc=load("sc","france")==="monde"?"monde":"france";save("sc",sc);if(t!==tab){moved=true;ssp=""}msg="";if(t==="meteo"&&!m)sc="france";tab=t==="voyage"||all().includes(t)?t:"tout";pays=tab==="voyage"&&vp&&vrai(vp[1])?vp[1]:"";if(tab!=="voyage"&&tab!=="sport")der=tab;sel="";draw();plan()}
 function go(s,t){const h=/^voyage/.test(t)?t:s+(t==="tout"?"":"-"+t);if(location.hash.slice(1)===h)to(h);else location.hash=h;scrollTo(0,0)}
 let attente=0;
 function plan(ms=1200){clearTimeout(attente);attente=setTimeout(()=>{
@@ -415,7 +415,7 @@ Réponds uniquement avec ce JSON : {"items":[{"titre":"","resume":"une ou deux p
 }
 setInterval(()=>plan(0),60e3);document.addEventListener("visibilitychange",()=>plan());
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;if(tab==="voyage"&&clicVoyage(d,b)){if(d.lx)e.preventDefault();return}
- if(d.cat)go(sc,d.cat==="voyage"?"voyage":tab==="voyage"?der:"tout");
+ if(d.cat)go(sc,d.cat!=="infos"?d.cat:tab==="voyage"||tab==="sport"?der:"tout");
  else if(d.sc)go(d.sc,tab);
  else if(d.tab){ssp="";go(sc,d.tab)}
  else if(d.go){sel=d.go;if(tab==="bourse"&&sc==="france")bf="act";draw();$(sel)?.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
