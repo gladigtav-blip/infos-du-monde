@@ -2,7 +2,8 @@
 import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { norm, texte, jourP } from "./actualites.mjs";
 
-export const CHAINES = { "UCwXc5G-RAKu9oC2yO4cXmuw": "AlloCiné", "UC_i8X3p8oZNaik8X513Zn1Q": "FilmsActu", "UCZ0o1IeuSSceEixZbSATWtw": "Warner Bros. France", "UC2I1RkNIDzTCAWB8M7BbAQw": "Sony Pictures France", "UCgBl5P2pybImwvroU8fK2Zw": "Paramount Pictures France", "UCKnyzIyfL5Zj7cHhcC6bTyg": "Gaumont", "UCmLpWGO9eyDugKPxLSYW3kQ": "20th Century Studios FR", "UCWeGmNiIrrqcDYdLh9sjVDg": "Marvel FR", "UCGVrjz7s7ui-c4BHZ155Ylg": "Pathé", "UCV1bnw3keR-u71KOZh2ak8Q": "Ad Vitam", "UCf9ebFD0v4xJNTshVXZOycw": "Apollo Films" };
+export const CHAINES = { "UCwXc5G-RAKu9oC2yO4cXmuw": "AlloCiné", "UC_i8X3p8oZNaik8X513Zn1Q": "FilmsActu", "UCZ0o1IeuSSceEixZbSATWtw": "Warner Bros. France", "UC2I1RkNIDzTCAWB8M7BbAQw": "Sony Pictures France", "UCgBl5P2pybImwvroU8fK2Zw": "Paramount Pictures France", "UCKnyzIyfL5Zj7cHhcC6bTyg": "Gaumont", "UCmLpWGO9eyDugKPxLSYW3kQ": "20th Century Studios FR", "UCWeGmNiIrrqcDYdLh9sjVDg": "Marvel FR", "UCGVrjz7s7ui-c4BHZ155Ylg": "Pathé", "UCV1bnw3keR-u71KOZh2ak8Q": "Ad Vitam", "UCf9ebFD0v4xJNTshVXZOycw": "Apollo Films",
+  "UChbOoefuXz17nioY3sgvZxQ": "Universal Pictures France", "UCAwwZRQ3NEOMyt8sot2A9Rw": "Le Pacte", "UCCKPoUe4nvn6H-HaoY2UM0g": "STUDIOCANAL France", "UCl01THIfTUqU2lMVgNG7mBQ": "Metropolitan Films", "UCY6zLKMdauZgU8BvqQipKcg": "Wild Bunch", "UCIMVZBs4uegC9eM-CqGSlfA": "UGC Distribution", "UC2bgHTFpnjd6LHGyBtAOYWQ": "Eurozoom", "UCZ-TP7kN2zasu9f_ORRXUfw": "Bac Films", "UCT4EwnjIB8Iclg0TbsdD53w": "ARP Sélection", "UCjT5jwozFGn0UmXfR1jrpxA": "Gebeka Films", "UC7Gi9iRBplAbLvAHSBB7dQA": "Dulac Distribution", "UCXmtohIiPCcbW0OJsEYYMpg": "The Jokers", "UCLuGnNY8cOokcqJgPQPt1dA": "Condor", "UCX5R-_DaidMIv3Hmp_FY5CQ": "Origin Films" };
 const AVANT = 63, APRES = 330, MOIS = ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"];
 const UA = { "user-agent": "InfosDuMonde/1.0 (page de cinéma)" };
 const lit = async u => { const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(30000) }); if (!r.ok) throw new Error("HTTP " + r.status + " " + u.slice(0, 80)); return r; };
@@ -18,12 +19,12 @@ export function date(s, an) {
 // Texte lisible à partir du code d'une page de Wikipédia.
 export function clair(s) {
   s = String(s ?? "").replace(/<!--[\s\S]*?-->/g, "").replace(/<ref[^>]*\/>/g, "").replace(/<ref[\s\S]*?<\/ref>/g, "").replace(/<br\s*\/?>/gi, ", ");
-  s = s.replace(/\{\{(?:lang|langue)\|[\w-]+\|(?:texte=)?([^{}|]*)[^{}]*\}\}/gi, "$1").replace(/\{\{(?:citation|guil|incise|nobr|nombre|unité|date-?\+?|1er|n°)\|([^{}|]*)(?:\|([^{}|]*))?[^{}]*\}\}/gi, "$1 $2").replace(/\{\{1er\}\}/g, "1er").replace(/\{\{(\w{1,3})e\}\}/g, "$1e");
+  s = s.replace(/\{\{(?:lang|langue)\|[\w-]+\|(?:texte=)?([^{}|]*)[^{}]*\}\}/gi, "$1").replace(/\{\{(?:citation|guil|incise|nobr|nombre|unité|date-?\+?|1er|n°)\|([^{}|]*)(?:\|([^{}|]*))?[^{}]*\}\}/gi, "$1 $2").replace(/\{\{1er\}\}/g, "1er").replace(/\{\{(\w{1,3})e\}\}/g, "$1e").replace(/\{\{(s2?-?|-s-?)\|([IVX]+)[^{}]*\}\}/gi, (_, k, n) => n + "e" + (/^s-?$/i.test(k) ? " siècle" : ""));
   for (let i = 0; i < 4; i++) s = s.replace(/\{\{[^{}]*\}\}/g, "");
   s = s.replace(/\[\[(?:Fichier|File|Image):[^\]]*\]\]/gi, "").replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, "$1").replace(/\[https?:\S+ ?([^\]]*)\]/g, "$1");
   return texte(s.replace(/'{2,}/g, "")).replace(/\s+([,.)])/g, "$1").replace(/(?:, )+/g, ", ").replace(/^[,\s*]+|[,\s*]+$/g, "");
 }
-const PAYSC = { USA: "États-Unis", FRA: "France", GBR: "Royaume-Uni" };
+const PAYSC = { USA: "États-Unis", FRA: "France", GBR: "Royaume-Uni", BEL: "Belgique", DEU: "Allemagne", ITA: "Italie", ESP: "Espagne", CAN: "Canada", JPN: "Japon", CHE: "Suisse", RDC: "RD Congo" };
 const paysD = s => [...new Set([...s.matchAll(/\{\{drapeau\|([^}|]+)/gi)].map(m => PAYSC[m[1].trim()] || m[1].trim()))];
 const lienW = s => { const m = s.match(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/); return m ? [m[1].trim(), (m[2] || m[1]).trim()] : null; };
 
@@ -46,9 +47,9 @@ export function fiche(w) {
   const f = {}, g = liste(champ(w, "genre"), 3), du = champ(w, "durée|duree");
   if (g && g.length < 70) f.g = g[0].toUpperCase() + g.slice(1).toLowerCase();
   const m = du.match(/dur[ée]e\|(\d+)\|(\d+)/i) || du.match(/(\d+)\s*h\s*(\d*)/), n = m ? +m[1] * 60 + +(m[2] || 0) : +(clair(du).match(/(\d{2,3})\s*min/) || du.match(/\b(\d{2,3})\b/) || [])[1]; if (n > 39 && n < 400) f.m = n;
-  f.r = liste(champ(w, "réalisation|réalisateur|realisateur"), 3); f.a = liste(champ(w, "acteur|acteurs"), 3); f.p = liste(champ(w, "pays"), 4).split(", ").filter(x => x && x.length < 25);
+  f.r = liste(champ(w, "réalisation|réalisateur|realisateur"), 3); f.a = liste(champ(w, "acteur|acteurs"), 3); f.p = liste(champ(w, "pays"), 4).split(", ").filter(x => x && x.length < 25).map(x => PAYSC[x] || x);
   const s = w.match(/\n==\s*(?:Synopsis|Résumé|Résumé et accroche|Synopsis et détails|Intrigue|Argument)[^=\n]*==\s*\n([\s\S]*?)(?=\n==[^=]|$)/i);
-  if (s) { const T = clair(s[1].replace(/\n===[^\n]*/g, "\n").split(/\n\s*\n/).map(x => x.trim()).find(x => clair(x).length > 60) || ""); let c = ""; for (const p of T.match(/[^.!?…]+(?:[.!?…]+["» ]*|$)/g) || []) { if (c && (c + p).length > 330) break; c += p; } if (c.length > 40) f.s = c.length > 480 ? c.slice(0, 470).replace(/\s+\S*$/, "") + "…" : c.trim(); }
+  if (s) { const T = clair(s[1].replace(/(^|\n)===[^\n]*/g, "\n").replace(/\n[*:]+ */g, " ").split(/\n\s*\n/).map(x => x.trim()).find(x => clair(x).length > 60) || ""); let c = ""; for (const p of T.match(/[^.!?…]+(?:[.!?…]+["» ]*|$)/g) || []) { if (c && (c + p).length > 330) break; c += p; } if (c.length > 40) f.s = c.length > 480 ? c.slice(0, 470).replace(/\s+\S*$/, "") + "…" : c.trim(); }
   for (const l of w.split("\n")) { const x = /^\s*[*:|]/.test(l) && l.match(/(?:\bFrance\b|FRA-d)[^\n]{0,60}?(?:\{\{date[^|}]*\|([^}]*)\}\}|(\d{1,2}(?:er)? \[?\[?[a-zéû]+\]?\]? \[?\[?20\d\d))/i); if (x && !/festival|mostra|berlinale|avant-première|\bVOD\b|netflix|prime video/i.test(l)) { const d = date((x[1] || x[2]).replace(/[[\]]/g, "")); if (d) { f.d = d; break; } } }
   return f;
 }
@@ -61,11 +62,11 @@ export function boxoffice(w) {
 }
 
 // --- Bandes-annonces ---
-const BA = /bande[\s-]*annonce|trailer|teaser/i, NON = /toutes les bandes|making|r[ée]action|jeu vid[ée]o|gameplay|saison \d|s[ée]rie\b|netflix|prime video|disney\+|\bVOD\b|parodie|spot|#short|suisse/i;
+const BA = /bande[\s-]*annonce|trailer|teaser/i, NON = /toutes les bandes|making|r[ée]action|jeu[\s-]vid[ée]o|gameplay|saison \d|s[ée]rie\b|netflix|prime video|disney\+|\bVOD\b|parodie|spot|#short|suisse|official trailer/i;
 export function flux(x, ch) {
   return x.split("<entry>").slice(1).map(e => ({ id: (e.match(/<yt:videoId>([\w-]{11})</) || [])[1], v: texte((e.match(/<title>([\s\S]*?)<\/title>/) || [])[1]), j: (e.match(/<published>([\d-]{10})/) || [])[1], c: ch })).filter(v => v.id && v.j && BA.test(v.v) && !NON.test(v.v));
 }
-export const nomBA = v => v.split(/\s*[|⎮[(]|\s[-–]\s*(?=(?:nouvelle |derni[èe]re |ultime |premi[èe]re )?(?:bande|trailer|teaser|official|officiel))|\s*(?:nouvelle |derni[èe]re |ultime |premi[èe]re )?(?:bande[\s-]*annonce|teaser|trailer)/i)[0].replace(/[\s:–-]+$/, "").trim();
+export const nomBA = v => v.replace(/^([^a-zà-ÿ]{4,}) de [A-ZÀ-Ü][a-zà-ÿ].*$/, "$1").split(/\s*[|⎮[(]|\sI\s+(?=bande|teaser)|\s[-–]\s*(?=(?:nouvelle |derni[èe]re |ultime |premi[èe]re )?(?:bande|trailer|teaser|official|officiel))|\s*(?:nouvelle |derni[èe]re |ultime |premi[èe]re )?(?:bande[\s-]*annonce|teaser|trailer)/i)[0].replace(/[\s:–-]+$/, "").trim();
 const VERS = v => /VOST|\bVO\b/i.test(v) ? "VOST" : /\bVF\b/i.test(v) ? "VF" : "";
 export function trouve(titre, BAS, d) {
   const n = norm(titre), L = BAS.filter(v => {
@@ -92,18 +93,38 @@ async function films(J, avant) {
   return { films: F.sort((x, y) => x.d.localeCompare(y.d) || x.t.localeCompare(y.t, "fr")), box };
 }
 
+// Cherche la page de Wikipédia des films connus seulement par leur bande-annonce ; chaque réponse est gardée jusqu'à la relecture suivante.
+async function ajoute(N, pages, J) {
+  let n = 0; for (const f of N) {
+    const k = norm(f.t); if (!(k in pages) && n++ < 60) try {
+      const r = await wiki({ action: "query", generator: "search", gsrsearch: f.t.replace(/[":]/g, " ") + " film", gsrlimit: 4, prop: "revisions", rvprop: "content", rvslots: "main" }); pages[k] = 0;
+      for (const p of (r.query?.pages || []).sort((a, b) => a.index - b.index)) { const w = p.revisions?.[0].slots.main.content || "", t = p.title.replace(/ \((?:film|téléfilm)[^)]*\)$/, ""); if (norm(t) !== k || !/Infobox Cinéma/i.test(w) || !new RegExp(`\\b(${J.slice(0, 4)}|${+J.slice(0, 4) + 1})\\b`).test(w.slice(0, 4000))) continue; const { d, ...x } = fiche(w); pages[k] = { ...x, t, w: p.title, ...(d >= J ? { d } : {}) }; break; }
+    } catch (e) { console.log("Recherche", f.t, e.message); }
+    if (pages[k]) { const d = f.d; Object.assign(f, pages[k]); if (d.length > 4) f.d = d; }
+  }
+}
+
 export async function cinema(avant, graine = []) {
   const J = jourP(Date.now()), at = new Date().toISOString(); let base = avant;
   // Les films changent peu : ils sont relus toutes les cinq heures, les bandes-annonces à chaque passage.
-  if (!avant?.films?.length || Date.now() - Date.parse(avant.lu) > 5 * 36e5) try { base = { ...await films(J, avant), lu: at }; } catch (e) { console.log("Films :", e.message); if (!avant?.films?.length) throw e; }
+  if (!avant?.films?.length || Date.now() - Date.parse(avant.lu) > 5 * 36e5) try { base = { ...await films(J, avant), lu: at, pages: {} }; } catch (e) { console.log("Films :", e.message); if (!avant?.films?.length) throw e; }
   const V = new Map([...graine, ...(avant?.ba || [])].map(v => [v.id, v]));
   await Promise.all(Object.entries(CHAINES).flatMap(([id, n]) => ["playlist_id=UULF" + id.slice(2), "channel_id=" + id].map(async q => { try { for (const v of flux(await (await lit("https://www.youtube.com/feeds/videos.xml?" + q)).text(), n)) V.set(v.id, v); } catch (e) { console.log("YouTube", n, e.message); } })));
   const ba = [...V.values()].filter(v => v.j > plus(J, -720)).sort((a, b) => b.j.localeCompare(a.j)).slice(0, 900);
   const L = base.films.map(({ b, ...f }) => { const v = trouve(f.t, ba, f.d); return v ? { ...f, b: { id: v.id, v: VERS(v.v), c: v.c } } : f.yt ? { ...f, b: { id: f.yt, v: "", c: "" } } : f; });
-  // Une bande-annonce peut annoncer un film absent de Wikipédia, avec sa date dans le titre.
-  const vus = new Set(L.map(f => norm(f.t)));
-  for (const v of ba) { const m = v.v.match(/au cin[ée]ma (?:le )?(\d{1,2}(?:er)? [a-zéû]+(?: \d{4})?)|le (\d{1,2}(?:er)? [a-zéû]+(?: \d{4})?) au cin[ée]ma/i), d = m && date(m[1] || m[2], +v.j.slice(0, 4) + (date(m[1] || m[2], v.j.slice(0, 4)) < v.j ? 1 : 0)), t = nomBA(v.v); if (!d || d < plus(J, -AVANT) || d > plus(J, APRES) || !t || t.length > 70 || vus.has(norm(t)) || L.some(f => f.b?.id === v.id)) continue; vus.add(norm(t)); L.push({ t: t === t.toUpperCase() ? t[0] + t.slice(1).toLowerCase() : t, d, w: "", p: [], r: "", a: "", b: { id: v.id, v: VERS(v.v), c: v.c } }); }
-  return { maj: at, lu: base.lu, films: L.sort((x, y) => x.d.localeCompare(y.d)), box: base.box, ba };
+  // Une bande-annonce peut annoncer un film absent de Wikipédia, avec sa date ou son année dans le titre.
+  const vus = new Set(L.map(f => norm(f.t))), pages = { ...(base.pages || {}) }, N = [];
+  for (const v of ba) {
+    const t = nomBA(v.v), x = v.v.match(/au cin[ée]ma (?:le )?(\d{1,2}(?:er)? [a-zéû]+)( \d{4})?|le (\d{1,2}(?:er)? [a-zéû]+)( \d{4})? au cin[ée]ma/i), y = v.v.match(/\((20\d\d)\)/)?.[1];
+    if (!t || t.length > 70 || vus.has(norm(t)) || L.some(f => f.b?.id === v.id)) continue;
+    let d = ""; if (x) { const j = x[1] || x[3], a = +(x[2] || x[4] || 0); d = a ? date(j, a) : [0, 1].map(i => date(j, +v.j.slice(0, 4) + i)).find(z => z && z >= v.j && new Date(z).getUTCDay() === 3) || ""; }
+    if (!d && y && y > J.slice(0, 4) && v.j > plus(J, -200)) d = y;
+    if (!d || d.length > 4 && (d < plus(J, -AVANT) || d > plus(J, APRES))) continue;
+    vus.add(norm(t)); N.push({ t: t === t.toUpperCase() ? t[0] + t.slice(1).toLowerCase() : t, d, w: "", p: [], r: "", a: "" });
+  }
+  await ajoute(N, pages, J);
+  for (const f of N) if (!L.some(x => f.w && x.w === f.w || norm(x.t) === norm(f.t))) { const v = trouve(f.t, ba, f.d.length > 4 ? f.d : plus(J, 300)); if (v) L.push({ ...f, b: { id: v.id, v: VERS(v.v), c: v.c } }); }
+  return { maj: at, lu: base.lu, films: L.sort((x, y) => (x.d + "-99").localeCompare(y.d + "-99")), box: base.box, pages, ba: ba.map(v => ({ ...v, n: nomBA(v.v), l: VERS(v.v) })) };
 }
 
 if (process.argv[1]?.endsWith("cinema.mjs")) {

@@ -1,18 +1,7 @@
-// Une seule fois : point de départ des bandes-annonces (pages publiques des chaînes) et essai du relevé.
-const fs = require("fs"), { execSync } = require("child_process");
-const H = ["allocine", "FilmsActu", "warnerbrosfr", "SonyPicturesFr", "ParamountPicturesFrance", "Gaumont", "20thCenturyStudiosFR", "MarvelFR", "Pathe", "AdVitamDistribution", "ApolloFilms", "UniversalFR", "UniversalPicturesFr", "DisneyStudiosFR", "WaltDisneyStudiosFrance", "StudiocanalFR", "studiocanal", "SND_Films", "SNDFilmsOfficiel", "MetropolitanFilms", "MetropolitanFilmsFR", "MetropolitanFilmExportOfficiel", "PathéFilms", "LePacteDistribution", "LePacteFilms", "HautetCourt", "PyramideDistribution", "PyramideFilms", "LesFilmsduLosange", "Jour2Fete", "WildBunchFrance", "WildBunchDistribution", "TandemFilms", "BacFilms", "UGCDistribution", "KMBOFilms", "PanDistribution", "ARPSelection", "GebekaFilms", "Eurozoom", "TheJokersFilms", "CondorDistribution", "NourFilms", "DulacDistribution", "OriginFilms", "PixarFR", "UniversalPicturesFR", "LOstinFilms", "NewStoryDistribution", "ZinemaFR", "AppleTVFrance"];
-const out = [], B = [];
-const lit = async u => { const r = await fetch(u, { headers: { "user-agent": "Mozilla/5.0 (X11; Linux x86_64) InfosDuMonde/1.0", cookie: "SOCS=CAI", "accept-language": "fr-FR,fr" }, signal: AbortSignal.timeout(30000) }); return [r.status, await r.text()]; };
-const U = { minute: 0, heure: 0, jour: 1, semaine: 7, mois: 30, an: 365, hour: 0, day: 1, week: 7, month: 30, year: 365 };
-const quand = s => { const m = String(s).match(/(\d+)\s+(minute|heure|jour|semaine|mois|an|hour|day|week|month|year)/); return m ? new Date(Date.now() - m[1] * U[m[2]] * 864e5).toISOString().slice(0, 10) : ""; };
-(async () => {
-  for (let i = 0; i < H.length; i += 8) await Promise.all(H.slice(i, i + 8).map(async h => { try {
-    const [s, t] = await lit("https://www.youtube.com/@" + encodeURIComponent(h) + "/videos"), id = (t.match(/"externalId":"(UC[\w-]{22})"/) || [])[1], nom = (t.match(/<meta property="og:title" content="([^"]*)/) || [])[1]; let n = 0, ex = "";
-    const d = t.match(/var ytInitialData = (\{[\s\S]*?\});<\/script>/); if (d) { const va = o => { if (!o || typeof o !== "object") return; let v = null; if (o.videoRenderer) { const r = o.videoRenderer; v = [r.videoId, r.title?.runs?.[0]?.text, r.publishedTimeText?.simpleText]; } else if (o.lockupViewModel) { const r = o.lockupViewModel, j = JSON.stringify(r.metadata || {}); v = [r.contentId, r.metadata?.lockupMetadataViewModel?.title?.content, (j.match(/(\d+ (?:minutes?|heures?|jours?|semaines?|mois|ans?|hours?|days?|weeks?|months?|years?)\b)/) || [])[1]]; } if (v && v[0] && v[1]) { n++; ex ||= v.join(" / "); B.push({ id: v[0], v: v[1], j: quand(v[2]), c: nom }); return; } for (const k in o) va(o[k]); }; va(JSON.parse(d[1])); }
-    out.push(`@${h} ${s} ${id || "-"} ${nom || ""} ${n} | ${ex}`);
-  } catch (e) { out.push("@" + h + " ERR " + e.message); } }));
-  fs.mkdirSync("vues", { recursive: true }); const m = await import(process.cwd() + "/scripts/cinema.mjs");
-  const g = B.filter(v => v.j && /bande[\s-]*annonce|trailer|teaser/i.test(v.v) && !/toutes les bandes|making|gameplay|saison \d|s[ée]rie\b|netflix|prime video|disney\+|\bVOD\b|spot|suisse/i.test(v.v)); fs.writeFileSync("vues/bandes.json", JSON.stringify(g)); fs.writeFileSync("src/bandes.json", JSON.stringify(g));
-  try { out.push(execSync("node scripts/cinema.mjs 2>&1", { timeout: 200000 }).toString()); fs.copyFileSync("site/data/cine.json", "vues/cine.json"); } catch (e) { out.push("CINEMA " + e.message + (e.stdout || "")); }
-  fs.writeFileSync("vues/cine.txt", out.join("\n"));
-})();
+const fs=require("fs"),{execSync}=require("child_process"),out=[];
+(async()=>{fs.mkdirSync("vues",{recursive:true});
+for(const u of["https://www.allocine.fr/seance/film-1000004528/","https://www.allocine.fr/film/fichefilm_gen_cfilm=1000004528.html","https://www.allocine.fr/salle/","https://www.allocine.fr/film/aucinema/","https://i.ytimg.com/vi/OrLFoU8AHHM/mqdefault.jpg"])try{const r=await fetch(u,{headers:{"user-agent":"Mozilla/5.0 (X11; Linux x86_64) Chrome/130"}}),t=await r.text();out.push(r.status+" "+r.url+" "+(t.match(/<title>([^<]*)/)||[])[1])}catch(e){out.push(u+e.message)}
+for(let i=0;i<2;i++){try{const t=Date.now();out.push(execSync("node scripts/cinema.mjs 2>&1",{timeout:200000,env:{...process.env}}).toString()+(Date.now()-t)+" ms")}catch(e){out.push(e.message+(e.stdout||""))}break}
+fs.copyFileSync("site/data/cine.json","vues/cine.json");fs.copyFileSync("site/data/infos.json","vues/infos.json");
+const L=JSON.parse(fs.readFileSync("site/data/cine.json")).films.filter(f=>f.b);let ko=[];for(let i=0;i<L.length;i+=10)await Promise.all(L.slice(i,i+10).map(async f=>{const r=await fetch("https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v="+f.b.id),j=r.ok&&await r.json();if(!r.ok||!f.b.c)ko.push(f.t+" "+r.status+" "+(j.title||"")+" / "+(j.author_name||""))}));out.push(...ko);
+fs.writeFileSync("vues/cine.txt",out.join("\n"))})();
