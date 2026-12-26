@@ -3,42 +3,7 @@
 200 https://www.allocine.fr/salle/ Salles de cinéma en France - AlloCiné
 200 https://www.allocine.fr/film/aucinema/ Quels sont les films actuellement en salle ? - AlloCiné
 200 https://i.ytimg.com/vi/OrLFoU8AHHM/mqdefault.jpg undefined
-Recherche De l'autre côté du monde HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche Ip man : kung fu legend HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche Polterguys HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche The legend of zelda HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche Portrait of delusion HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche L'exorciste : martyrs HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche Le clan des fairbank HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche Pas si seuls HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche KAAMELOTT : DEUXIÈME VOLET - Partie 2 HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche Artificial HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche Fantômas : le nouveau monde HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche Josephine HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche Les profs 3 HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche L'adoption HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche Le seigneur des anneaux : la traque de gollum HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche Closer 3 : l'un sans l'autre HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche Dragons 2 HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche Sonic 4 - Le Film HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche 7h40 ce matin-là HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche River HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche Musk HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche The comeback king HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche Cocomelon : le film HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche Somnambule HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche K-Pop : Les Débuts HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche Le Royaume d'Orïsha HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche En haut de la pile HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche Maudits français HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-Recherche Werwulf : la bête maudite HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
-119 films, 67 avec bande-annonce, 75 avec résumé, 347 bandes-annonces
-3939 ms
-Godzilla Minus Zero 200 GODZILLA MINUS ZERO Official Teaser Trailer 2 (2026) / ONE Media
-Billie : À la croisée des mondes 200 Hexed | Teaser Trailer / Walt Disney Animation Studios
-Paper Tiger 200 PAPER TIGER Trailer Teaser (2026) Scarlett Johansson, Adam Driver / ONE Media Coverage
-Astérix : Le Royaume de Nubie 200 Astérix – Le Royaume de Nubie (2026) - Teaser HD / Digital Ciné
-Violent Night 2 200 Violent Night 2 | Official Trailer / Universal Pictures
-Moonwalk 200 Storm - The Moonwalk Anthem - 8K Official Video | AR Rahman | Prabhudeva | Manoj NS | Moonwalk Movie / Behindwoods TV
-The comeback king 401  / 
-Musk 401  / 
+119 films, 66 avec bande-annonce, 79 avec résumé, 347 bandes-annonces
+28950 ms
+119 films, 66 avec bande-annonce, 79 avec résumé, 347 bandes-annonces
+1365 ms
