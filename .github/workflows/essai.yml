@@ -1,10 +1,19 @@
-name: Essai des bons plans
+name: Essai offres et lieux
 on: { push: { branches: [essai], paths: [".github/**", "scripts/**"] } }
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
-  essai:
+  offres:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
-      - run: node scripts/offres.mjs
+      - run: node scripts/offres.mjs && echo "JSON $(cat site/data/offres.json)"
+  lieux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/lieux.mjs
+      - run: |
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git add -f vues/lieux.json && git commit -qm "Lieux à visiter" && git push -q origin HEAD:essai
