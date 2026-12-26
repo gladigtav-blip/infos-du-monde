@@ -11,7 +11,7 @@ if (site) {
   const desc = "Les actualités du jour en France et dans le monde, la météo, la bourse, le sport et un guide pour préparer ses voyages.";
   h = h.replace(/<meta name="claude:search"[^>]*>/, `<meta name="description" content="${desc}">
 <meta property="og:title" content="Infos du monde"><meta property="og:description" content="${desc}"><meta property="og:type" content="website">
-<meta name="theme-color" content="#0a4bd6"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">`)
+<meta name="theme-color" content="#ffffff"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">`)
     .replace(/<link rel="stylesheet" href="https:\/\/fonts[^>]*>/, `<style>@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2212}@font-face{font-family:Figtree;src:url(figtree-ext.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-2BA,U+1E00-1E9F}#cours[hidden]{display:none}#cours .b2{border-color:var(--line)}#cours{margin-bottom:26px}.tvw{min-height:560px;margin:12px 0}</style>`)
     .replace(/<script src="https:\/\/cdnjs[^>]*><\/script>\s*/, "");
 }
