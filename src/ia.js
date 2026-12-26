@@ -22,7 +22,8 @@ function litJours(r,ok){const o={},S=(x,n)=>typeof x==="string"?x.trim().slice(0
 const consigne=(T,k)=>{const p=geo().p[k],N=nbJ(T);return`Voyage à ${T.lieu} (${p.n}), du ${dl(T.du,{dateStyle:"full"})} au ${dl(T.au,{dateStyle:"full"})}, soit ${N} jours, ${persT(T)}${ag(T).length?" ("+ag(T).map(a=>a+" an"+(a>1?"s":"")).join(", ")+")":""}${ip.avec?", "+ip.avec.toLowerCase():""}.
 Envies : ${ip.e.join(", ")||"un peu de tout"}. Rythme : ${RYT[ip.r].toLowerCase()}. Budget : ${BGT[ip.b].toLowerCase()}.${ip.voeu.trim()?`
 Autres souhaits : ${ip.voeu.trim()}`:""}${T.vol?.o?`
-Vol retenu : arrivée le ${T.vol.o.f.replace("T"," à ").slice(0,18)}${T.vol.r?`, départ du retour le ${T.vol.r.d.replace("T"," à ").slice(0,18)}`:""}.`:""}${T.hot?`
+Vol retenu : arrivée le ${T.vol.o.f.replace("T"," à ").slice(0,18)}${T.vol.r?`, départ du retour le ${T.vol.r.d.replace("T"," à ").slice(0,18)}`:""}.`:""}${favs().length&&pays===k?`
+Lieux que le voyageur veut voir, à placer dans le programme : ${favs().slice(0,15).join(", ")}.`:""}${T.hot?`
 Hébergement retenu : ${T.hot.n}.`:""}
 Règles : lieux réels et connus, regroupés par quartier pour limiter les trajets, adaptés à la saison et au jour de la semaine, sans répéter un lieu d'un jour à l'autre. Tiens compte de l'arrivée le premier jour et du retour le dernier jour. N'invente ni prix, ni horaires, ni noms de restaurants dont tu n'es pas sûr. Si l'endroit est petit, propose des excursions proches. Écris en français simple, une ou deux phrases par moment.`};
 const FORMJ=`{"jours":[{"jour":1,"titre":"thème du jour en quelques mots","matin":"","apresmidi":"","soir":"","lieux":["nom exact d'un lieu à voir sur une carte"]}]`;

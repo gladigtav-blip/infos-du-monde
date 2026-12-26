@@ -83,16 +83,16 @@ ${pli("budget","Mon budget",`<div class="bu">${Object.entries(BUD).map(([k,l])=>
 const total=T=>{const s=Object.keys(BUD).reduce((a,k)=>a+(+T.b[k]||0),0);return s?`Total <b>${eur(s)}</b>${np(T)>1?`, soit ${eur(s/np(T))} par personne`:""}`:"Indiquez vos dépenses prévues pour tout le groupe."};
 function pageVoyage(){if(!pays)return accueil();
  return`<section class="rs" id="rs">${blocR()}</section><div class="vt" id="vt" role="group" aria-label="Étapes du voyage"></div>
-<section id="p-vols"><div id="cmp">${blocC()}</div><div id="bil">${blocBillets()}</div><div id="p-hot">${blocH()}</div></section><section id="p-ia" hidden><div id="ia">${blocIA()}</div><div id="p-inf">${blocInf()}</div></section><section id="p-pre" hidden><div id="pla">${blocPlan()}</div></section>`}
-function drawVoyage(){volOk();$("carte").hidden=false;const C=carteV(),n=C.taille();if(vfait===pays)return;const pre=vfait===null||n;vfait=pays;rsO=false;plis={};vmsg="";cmsg=hmsg=mmsg=xmsg=imsg=tmsg=iaMsg=copie="";cv=cvN;vt=vtN||"vols";cvN=vtN="";mcp();$("out").innerHTML=pageVoyage();if(pays)majT();C.maj(pre&&!pays)}
+<section id="p-vols"><div id="cmp">${blocC()}</div><div id="bil">${blocBillets()}</div><div id="p-hot">${blocH()}</div></section><section id="p-ia" hidden><div id="act">${blocAct()}</div><div id="ia">${blocIA()}</div><div id="p-inf">${blocInf()}</div></section><section id="p-pre" hidden><div id="pla">${blocPlan()}</div></section>`}
+function drawVoyage(){volOk();$("carte").hidden=false;const C=carteV(),n=C.taille();if(vfait===pays)return;const pre=vfait===null||n;vfait=pays;rsO=false;plis={};vmsg="";cmsg=hmsg=mmsg=xmsg=imsg=tmsg=iaMsg=copie="";cv=cvN;vt=vtN||"vols";cvN=vtN="";mcp();$("out").innerHTML=pageVoyage();if(pays){majT();monteAct()}C.maj(pre&&!pays)}
 const majB=()=>{const e=$("bil");if(tab==="voyage"&&pays&&e)e.innerHTML=blocBillets()},majP=()=>{const e=$("pla");if(tab==="voyage"&&pays&&e)e.innerHTML=blocPlan()};
 function creer(ville){if(ote?.[0]===pays)ote=null;trips[pays]={...vol,ages:[...ag(vol)],ville:ville||villeA()?.[1]||"",b:{},l:PREP.map(x=>[x,0]),j:{},p:{}};garde()}
-function ville(c){cv=c;delete iaL[pays];const T=trips[pays];if(T){T.ville=c;if(!Object.keys(obj(T.p)).length)delete T.lieu;garde()}change();majF();CT.maj()}
+function ville(c){cv=c;delete iaL[pays];const T=trips[pays];if(T){T.ville=c;if(!Object.keys(obj(T.p)).length)delete T.lieu;garde()}change();majF();acS="";majAct();CT.maj()}
 // Après l'ajout, la suppression ou le retour d'un voyage.
 const majTout=()=>{if(pays){majR();majT();majC();majH();majI();majP()}CT.maj()};
 function retire(k){if(!trips[k])return;ote=[k,trips[k]];delete trips[k];garde();majTout();document.querySelector('[data-act="remet"]')?.focus({preventScroll:true})}
 function clicVoyage(d,b){
- if(clicG(d)||clicC(d)||clicIA(d))return true;copie="";
+ if(clicAct(d)||clicG(d)||clicC(d)||clicIA(d))return true;copie="";
  if(d.pays)go(sc,"voyage-"+d.pays);
  else if(d.z)CT.va(CT.zoom(+d.z));
  else if(d.vi)ville(d.vi);

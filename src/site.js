@@ -3,6 +3,12 @@ if(SITE){
 const plusVieux=(t,m)=>!t||Date.now()-Date.parse(t)>m*6e4;
 // Une demande restée sans réponse (téléphone mis en veille, réseau coupé) est abandonnée après 15 secondes.
 const js=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15e3);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(t)}};
+// Calendriers et classements relevés par le site : ils prennent la place des anciens, sport par sport.
+async function lisSport(){const r=await js("data/sports.json?"+Math.floor(Date.now()/6e4));if(!r?.s)throw new Error("format");for(const z in LIEU){const o=live[z+"-agenda"]||{};for(const k in r.s)if(Object.hasOwn(SPORTS,k)){const d=r.s[k],P=x=>(Array.isArray(x)?x:[]).filter(e=>e?.z?.includes(z[0])&&url(e.u));o[k]={fait:String(d.fait).slice(0,10),ev:P(d.ev).filter(e=>DATE.test(e.d)&&e.nom),cl:P(d.cl).filter(c=>c.l?.length&&c.col),couv:d.couv||[]}}live[z+"-agenda"]=o}}
+// Offres et lieux à visiter : de petits fichiers lus à l'ouverture de la page qui en a besoin.
+let offT=0;lisOffres=async()=>{if(Date.now()-offT<18e5)return;offT=Date.now();try{const r=await js("data/offres.json?"+Math.floor(offT/6e4));if(Array.isArray(r?.o)){offres=r;majO();if(acQ)majA()}}catch{offT=Date.now()-174e4}};
+lisLieux=k=>js(`data/lieux/${k}.json`);
+const sansErr=p=>p.catch(()=>{});
 async function lisInfos(){const r=await js("data/infos.json?"+Math.floor(Date.now()/6e4));if(!r?.live||!r.maj)throw new Error("format");for(const s in LIEU)for(const t of["tout",...Object.keys(NOM)])if(t!=="meteo")live[s+"-"+t]={at:r.maj,items:(r.live[s+"-"+t]?.items||[]).filter(x=>x&&x.titre&&url(x.url)).map(x=>({...x,resume:x.resume||""})),idx:[]}}
 async function lisCine(){const r=await js("data/cine.json?"+Math.floor(Date.now()/6e4));if(!r?.films?.length||!r.ba)throw new Error("format");cine=r;cinE="";cinT=Date.now()}
 // Le relevé des films n'est chargé qu'à l'ouverture de l'onglet Cinéma, puis au plus une fois par heure.
@@ -21,7 +27,7 @@ async function lisMeteo(){const N=Object.keys(VILLE),r=[].concat(await js(OM+"&h
 // Quand la personne touche « Actualiser », la page dit toujours ce qui a été trouvé.
 const heure=t=>new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"});let vuT=0;
 refresh=async function(t,main){if(busy)return;const k=busy=sc+"-"+t,avant=new Set(stories().map(x=>x.url)),debut=Date.now();essai[k]=debut;msg="";vuA="";draw();
- try{await(t==="meteo"?lisMeteo():t==="cinema"?Promise.all([lisInfos(),lisCine(),lisSeances(true)]):lisInfos());save("live",live);stop=false;
+ try{await(t==="meteo"?lisMeteo():t==="cinema"?Promise.all([lisInfos(),lisCine(),lisSeances(true)]):t==="accueil"?Promise.all([lisInfos(),...[lisMeteo(),lisCine(),lisSport(),lisSeances(true)].map(sansErr)]):estS(t)?Promise.all([lisInfos(),sansErr(lisSport())]):lisInfos());save("live",live);stop=false;
   if(main){await new Promise(r=>setTimeout(r,Math.max(0,600-Date.now()+debut)));vuA=k;clearTimeout(vuT);vuT=setTimeout(()=>{vuA="";draw()},4e3);
    if(sc+"-"+tab===k){const n=stories().filter(x=>!avant.has(x.url)).length;msg=t==="meteo"?`Prévisions vérifiées à ${heure(Date.now())}.`:n?`${n} nouvelle${n>1?"s":""} information${n>1?"s":""} ajoutée${n>1?"s":""}.`:`Rien de nouveau pour le moment. Les médias ont été consultés à ${heure(live[k]?.at||Date.now())}, et le seront encore automatiquement dans l'heure.`}}}catch{msg=navigator.onLine===false?"Vous êtes hors connexion. Les dernières informations reçues restent affichées.":"Les informations n'ont pas pu être actualisées. Vous pouvez réessayer."}
  busy="";draw();plan()};
@@ -36,7 +42,7 @@ function villeB(on){if(zcB!==bv)ib=0;zcB=bv;const L=TVB[bv];$("zcm").innerHTML=p
 setInterval(()=>{if(!zc.hidden&&sc==="monde"&&$("zcm")&&!load("cours",false))villeB(false)},6e4);
 const ACCORD=`<div class="acc"><p class="note">Les cours sont affichés par TradingView, un service extérieur qui peut déposer des cookies. Votre choix est gardé sur cet appareil.</p><div class="chips"><button id="coursb">Afficher les cours</button></div></div>`,MERCI=`<p class="note">Cours fournis par TradingView, parfois avec un léger retard.</p>`;
 const liensB=L=>`<div class="ba">${L.map(([n,u])=>`<a class="b2" href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`).join("")}</div>`;
-let ent="LVMH";const code=n=>"EURONEXT:"+Object.values(SECT).find(e=>e[n])[n];
+let ent="LVMH";choisitEnt=n=>{ent=n;zcF=""};const code=n=>"EURONEXT:"+Object.values(SECT).find(e=>e[n])[n];
 // ESE et ETZ : les premiers cours, avant la division des parts, faussent la courbe complète. On ouvre donc sur 5 ans.
 const courbe=(el,s,n,h)=>widget(el,"symbol-overview",{lineColor:"#2f6bff",topColor:"rgba(47,107,255,.3)",bottomColor:"rgba(47,107,255,0)",symbols:[[n,s+(/:(ESE|ETZ)$/.test(s)?"|60M":"|ALL")]],height:h,chartOnly:false,scalePosition:"right",scaleMode:"Normal",dateRanges:["1d|5","1w|30","1m|60","3m|1D","12m|1D","60m|1W","all|1M"]});
 const courbeE=w=>courbe(w,etfC[sc],Object.values(ETF[sc]).flat().find(x=>x[1]===etfC[sc])[0],380);
@@ -69,4 +75,9 @@ async function lisVille(){const L=lieuH();if(!L)return;const k=L.join();if(mv[k]
 infMeteo=function(){const L=lieuH(),M=L&&mv[L.join()],p=geo().p[pays];if(L&&!M)lisVille();if(p.e&&tauxJ!==auj()&&!tauxV){tauxV=true;lisTaux().then(majF).catch(()=>{})}
  return L?`<h2>Météo à ${esc(L[0])}</h2>${M?.l?.length?(l=>{const lo=Math.min(...l.map(x=>x[1])),hi=Math.max(...l.map(x=>x[2]),lo+1),k=100/(hi-lo);return l.map(x=>`<div class="sj" title="${CIEL[x[3]][0]}"><b>${jc(x[0])}</b><span role="img" aria-label="${CIEL[x[3]][0]}">${ico(x[3])}</span><span>${x[1]}°</span><div><i style="left:${(x[1]-lo)*k}%;right:${(hi-x[2])*k}%"></i></div><span>${x[2]}°</span><small>${x[4]==null?"":x[4].toLocaleString("fr-FR")+" mm"}</small></div>`).join("")+`<p class="note" style="margin-top:8px">Prévisions des 7 prochains jours. Source : ${lien(OMU,OMS)}.</p>`})(M.l):`<p class="note">${M?"Les prévisions n'ont pas pu être chargées.":"Chargement des prévisions…"}</p>`}`:""};
 infPap=()=>`<p class="note">Vérifiez toujours ces informations sur les sites officiels avant de réserver.</p>${bout([["Conseils aux voyageurs (France Diplomatie)","https://www.diplomatie.gouv.fr/fr/conseils-aux-voyageurs/"],["Santé et vaccins (Institut Pasteur)","https://www.pasteur.fr/fr/centre-medical/preparer-son-voyage"]])}`;
+// Icône sur le téléphone : le navigateur propose l'installation, sinon la page explique le geste.
+let invite=null,insO=false;addEventListener("beforeinstallprompt",e=>{e.preventDefault();invite=e;majA()});addEventListener("appinstalled",()=>{invite=null;save("icone",1);majA()});
+blocInstall=()=>{if(matchMedia("(display-mode:standalone)").matches||navigator.standalone||load("icone",0))return"";const A=navigator.userAgent,ios=/iPhone|iPad/.test(A)||/Mac/.test(A)&&navigator.maxTouchPoints>1,and=/Android/.test(A);
+ return`<section class="inst"><h2>Mettre l'icône sur ${ios||and?"mon téléphone":"mon appareil"}</h2><p>Infos du monde s'ouvrira en plein écran, comme une application.</p>${invite?"":insO?`<p>${ios?"Touchez le bouton Partager du navigateur, puis « Sur l'écran d'accueil », puis « Ajouter ».":and?"Ouvrez le menu du navigateur, puis touchez « Ajouter à l'écran d'accueil » ou « Installer l'application ».":"Sur votre téléphone, ouvrez ce site puis le menu du navigateur, et choisissez « Ajouter à l'écran d'accueil »."}</p>`:""}<div class="chips">${invite||!insO?'<button data-ins="1">'+(invite?"Installer l'icône":"Comment faire ?")+"</button>":""}<button data-ins="0">Ne plus afficher</button></div></section>`};
+$("out").addEventListener("click",async e=>{const b=e.target.closest("[data-ins]");if(!b)return;if(b.dataset.ins==="0")save("icone",1);else if(invite){const i=invite;invite=null;i.prompt();await i.userChoice.catch(()=>{})}else insO=true;majA()});
 }
