@@ -6,7 +6,11 @@ const js=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15e3
 async function lisInfos(){const r=await js("data/infos.json?"+Math.floor(Date.now()/6e4));if(!r?.live||!r.maj)throw new Error("format");for(const s in LIEU)for(const t of["tout",...Object.keys(NOM)])if(t!=="meteo")live[s+"-"+t]={at:r.maj,items:(r.live[s+"-"+t]?.items||[]).filter(x=>x&&x.titre&&url(x.url)).map(x=>({...x,resume:x.resume||""})),idx:[]}}
 async function lisCine(){const r=await js("data/cine.json?"+Math.floor(Date.now()/6e4));if(!r?.films?.length||!r.ba)throw new Error("format");cine=r;cinE="";cinT=Date.now()}
 // Le relevé des films n'est chargé qu'à l'ouverture de l'onglet Cinéma, puis au plus une fois par heure.
-let cinT=0;const pageCinema0=pageCinema;pageCinema=function(S){if(!busy&&Date.now()-cinT>36e5){cinT=Date.now();lisCine().catch(()=>{if(!cine){cinT=0;cinE="La liste des films n'a pas pu être chargée. Touchez Actualiser pour réessayer."}}).then(()=>{if(tab==="cinema")draw()})}return pageCinema0(S)};
+let cinT=0;const pageCinema0=pageCinema;pageCinema=function(S){if(rubC==="seances"||mesC.length)setTimeout(lisSeances);if(!busy&&Date.now()-cinT>36e5){cinT=Date.now();lisCine().catch(()=>{if(!cine){cinT=0;cinE="La liste des films n'a pas pu être chargée. Touchez Actualiser pour réessayer."}}).then(()=>{if(tab==="cinema")draw()})}return pageCinema0(S)};
+// Séances : la liste des cinémas, puis un petit fichier par cinéma choisi, relus au plus toutes les 30 minutes.
+let seaT={};lisSeances=async force=>{const K=["cinemas",...mesC.map(c=>c.id)].filter(k=>force||Date.now()-(seaT[k]||0)>18e5);if(!K.length)return;K.forEach(k=>seaT[k]=Date.now());
+ await Promise.all(K.map(async k=>{try{const r=await js(`data/seances/${k}.json?`+Math.floor(Date.now()/6e4));if(k==="cinemas"){if(Array.isArray(r.c)){cinemas=r.c;cinEs=""}}else if(Array.isArray(r.f))horC[k]=r}catch{seaT[k]=Date.now()-174e4;if(k==="cinemas"){if(!cinemas)cinEs="x"}else horC[k]??={f:[],ko:1}}}));
+ if(tab==="cinema"&&rubC==="seances"){const a=document.activeElement,s=a?.id==="cinq"?a.selectionStart:null;draw();if(s!=null&&$("cinq")){$("cinq").focus({preventScroll:true});$("cinq").setSelectionRange?.(s,s)}}};
 const wmo=c=>c<2?"soleil":c===2?"eclaircies":c===3?"couvert":c<50?"brume":c<70||c>=80&&c<83?"pluie":c<80||c<87?"neige":"orage";
 const OM="https://api.open-meteo.com/v1/forecast?timezone=Europe%2FParis&forecast_days=8&daily=temperature_2m_min,temperature_2m_max,weather_code,precipitation_sum",OMS="Open-Meteo",OMU="https://open-meteo.com/";
 const jours=(d,z=1)=>d.time.map((t,i)=>[t,Math.round(d.temperature_2m_min[i]),Math.round(d.temperature_2m_max[i]),wmo(d.weather_code[i]),d.precipitation_sum[i]==null?null:Math.round(d.precipitation_sum[i]*10)/10]).slice(z).filter(x=>x.slice(1,3).every(isFinite));
@@ -17,7 +21,7 @@ async function lisMeteo(){const N=Object.keys(VILLE),r=[].concat(await js(OM+"&h
 // Quand la personne touche « Actualiser », la page dit toujours ce qui a été trouvé.
 const heure=t=>new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"});let vuT=0;
 refresh=async function(t,main){if(busy)return;const k=busy=sc+"-"+t,avant=new Set(stories().map(x=>x.url)),debut=Date.now();essai[k]=debut;msg="";vuA="";draw();
- try{await(t==="meteo"?lisMeteo():t==="cinema"?Promise.all([lisInfos(),lisCine()]):lisInfos());save("live",live);stop=false;
+ try{await(t==="meteo"?lisMeteo():t==="cinema"?Promise.all([lisInfos(),lisCine(),lisSeances(true)]):lisInfos());save("live",live);stop=false;
   if(main){await new Promise(r=>setTimeout(r,Math.max(0,600-Date.now()+debut)));vuA=k;clearTimeout(vuT);vuT=setTimeout(()=>{vuA="";draw()},4e3);
    if(sc+"-"+tab===k){const n=stories().filter(x=>!avant.has(x.url)).length;msg=t==="meteo"?`Prévisions vérifiées à ${heure(Date.now())}.`:n?`${n} nouvelle${n>1?"s":""} information${n>1?"s":""} ajoutée${n>1?"s":""}.`:`Rien de nouveau pour le moment. Les médias ont été consultés à ${heure(live[k]?.at||Date.now())}, et le seront encore automatiquement dans l'heure.`}}}catch{msg=navigator.onLine===false?"Vous êtes hors connexion. Les dernières informations reçues restent affichées.":"Les informations n'ont pas pu être actualisées. Vous pouvez réessayer."}
  busy="";draw();plan()};
