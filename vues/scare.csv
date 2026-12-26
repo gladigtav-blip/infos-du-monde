@@ -1,0 +1,670 @@
+<!DOCTYPE html><html  lang="fr"><head><style nonce="ua51AipquimNMZHcqSLQvm1f">@layer vuetify-core,vuetify-components,vuetify-overrides,vuetify-utilities,vuetify-final;</style><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Programmation des cinémas indépendants</title><script nonce="ua51AipquimNMZHcqSLQvm1f" type="importmap">{"imports":{"#entry":"/_nuxt/BcixXEJL.js"}}</script><style nonce="ua51AipquimNMZHcqSLQvm1f" id="vuetify-theme-stylesheet">@layer vuetify-core, vuetify-components, vuetify-overrides, vuetify-utilities, vuetify-final;
+@layer vuetify-utilities {
+  @layer theme-base {
+  :root {
+    color-scheme: light;
+  }
+  :root {
+    --v-theme-background: 250,250,250;
+    --v-theme-background-overlay-multiplier: 1;
+    --v-theme-surface: 255,255,255;
+    --v-theme-surface-overlay-multiplier: 1;
+    --v-theme-surface-bright: 255,255,255;
+    --v-theme-surface-bright-overlay-multiplier: 1;
+    --v-theme-surface-light: 238,238,238;
+    --v-theme-surface-light-overlay-multiplier: 1;
+    --v-theme-surface-variant: 66,66,66;
+    --v-theme-surface-variant-overlay-multiplier: 2;
+    --v-theme-on-surface-variant: 238,238,238;
+    --v-theme-primary: 210,25,29;
+    --v-theme-primary-overlay-multiplier: 2;
+    --v-theme-primary-darken-1: 31,85,146;
+    --v-theme-primary-darken-1-overlay-multiplier: 2;
+    --v-theme-secondary: 129,212,250;
+    --v-theme-secondary-overlay-multiplier: 1;
+    --v-theme-secondary-darken-1: 1,135,134;
+    --v-theme-secondary-darken-1-overlay-multiplier: 1;
+    --v-theme-error: 213,0,0;
+    --v-theme-error-overlay-multiplier: 2;
+    --v-theme-info: 255,204,128;
+    --v-theme-info-overlay-multiplier: 1;
+    --v-theme-success: 185,246,202;
+    --v-theme-success-overlay-multiplier: 1;
+    --v-theme-warning: 191,54,10;
+    --v-theme-warning-overlay-multiplier: 2;
+    --v-theme-on-background: 66,66,66;
+    --v-theme-on-surface: 66,66,66;
+    --v-theme-surface-inverse: 66,66,66;
+    --v-theme-surface-inverse-overlay-multiplier: 2;
+    --v-theme-on-surface-inverse: 255,255,255;
+    --v-theme-on-primary: 255,255,255;
+    --v-theme-text-primary: 201,24,28;
+    --v-theme-text-primary-overlay-multiplier: 2;
+    --v-theme-on-secondary: 0,0,0;
+    --v-theme-text-secondary: 7,117,168;
+    --v-theme-text-secondary-overlay-multiplier: 2;
+    --v-theme-accent: 41,98,255;
+    --v-theme-accent-overlay-multiplier: 2;
+    --v-theme-on-accent: 255,255,255;
+    --v-theme-text-accent: 21,83,255;
+    --v-theme-text-accent-overlay-multiplier: 2;
+    --v-theme-on-info: 0,0,0;
+    --v-theme-text-info: 191,67,0;
+    --v-theme-text-info-overlay-multiplier: 2;
+    --v-theme-on-warning: 255,255,255;
+    --v-theme-text-warning: 139,37,0;
+    --v-theme-text-warning-overlay-multiplier: 2;
+    --v-theme-on-error: 255,255,255;
+    --v-theme-text-error: 183,28,28;
+    --v-theme-text-error-overlay-multiplier: 2;
+    --v-theme-on-success: 0,0,0;
+    --v-theme-text-success: 46,125,50;
+    --v-theme-text-success-overlay-multiplier: 2;
+    --v-theme-admin: 183,28,28;
+    --v-theme-admin-overlay-multiplier: 2;
+    --v-theme-on-admin: 255,255,255;
+    --v-theme-text-admin: 183,28,28;
+    --v-theme-text-admin-overlay-multiplier: 2;
+    --v-theme-on-surface-bright: 0,0,0;
+    --v-theme-on-surface-light: 0,0,0;
+    --v-theme-on-primary-darken-1: 255,255,255;
+    --v-theme-on-secondary-darken-1: 255,255,255;
+    --v-theme-on-text-primary: 255,255,255;
+    --v-theme-on-text-secondary: 255,255,255;
+    --v-theme-on-text-accent: 255,255,255;
+    --v-theme-on-text-info: 255,255,255;
+    --v-theme-on-text-warning: 255,255,255;
+    --v-theme-on-text-error: 255,255,255;
+    --v-theme-on-text-success: 255,255,255;
+    --v-theme-on-text-admin: 255,255,255;
+    --v-border-color: 0, 0, 0;
+    --v-border-opacity: 0.12;
+    --v-shadow-color: 0, 0, 0;
+    --v-high-emphasis-opacity: 1;
+    --v-medium-emphasis-opacity: 0.87;
+    --v-disabled-opacity: 0.38;
+    --v-idle-opacity: 0.04;
+    --v-hover-opacity: 0.04;
+    --v-focus-opacity: 0.12;
+    --v-selected-opacity: 0.08;
+    --v-activated-opacity: 0.12;
+    --v-pressed-opacity: 0.12;
+    --v-dragged-opacity: 0.08;
+    --v-theme-kbd: 238, 238, 238;
+    --v-theme-on-kbd: 0, 0, 0;
+    --v-theme-code: 245, 245, 245;
+    --v-theme-on-code: 0, 0, 0;
+    --v-theme-on-dark: 255, 255, 255;
+    --v-theme-on-light: 0, 0, 0;
+    --v-elevation-overlay-color: black;
+    --v-elevation-overlay-opacity-step: 2%;
+    --v-highlight-opacity: 8%;
+  }
+  .v-theme--light {
+    color-scheme: light;
+    --v-theme-background: 255,255,255;
+    --v-theme-background-overlay-multiplier: 1;
+    --v-theme-surface: 255,255,255;
+    --v-theme-surface-overlay-multiplier: 1;
+    --v-theme-surface-bright: 255,255,255;
+    --v-theme-surface-bright-overlay-multiplier: 1;
+    --v-theme-surface-light: 238,238,238;
+    --v-theme-surface-light-overlay-multiplier: 1;
+    --v-theme-surface-variant: 66,66,66;
+    --v-theme-surface-variant-overlay-multiplier: 2;
+    --v-theme-on-surface-variant: 238,238,238;
+    --v-theme-primary: 24,103,192;
+    --v-theme-primary-overlay-multiplier: 2;
+    --v-theme-primary-darken-1: 31,85,146;
+    --v-theme-primary-darken-1-overlay-multiplier: 2;
+    --v-theme-secondary: 72,169,166;
+    --v-theme-secondary-overlay-multiplier: 1;
+    --v-theme-secondary-darken-1: 1,135,134;
+    --v-theme-secondary-darken-1-overlay-multiplier: 1;
+    --v-theme-error: 176,0,32;
+    --v-theme-error-overlay-multiplier: 2;
+    --v-theme-info: 33,150,243;
+    --v-theme-info-overlay-multiplier: 1;
+    --v-theme-success: 76,175,80;
+    --v-theme-success-overlay-multiplier: 1;
+    --v-theme-warning: 251,140,0;
+    --v-theme-warning-overlay-multiplier: 1;
+    --v-theme-on-background: 0,0,0;
+    --v-theme-on-surface: 0,0,0;
+    --v-theme-on-surface-bright: 0,0,0;
+    --v-theme-on-surface-light: 0,0,0;
+    --v-theme-on-primary: 255,255,255;
+    --v-theme-on-primary-darken-1: 255,255,255;
+    --v-theme-on-secondary: 255,255,255;
+    --v-theme-on-secondary-darken-1: 255,255,255;
+    --v-theme-on-error: 255,255,255;
+    --v-theme-on-info: 255,255,255;
+    --v-theme-on-success: 255,255,255;
+    --v-theme-on-warning: 255,255,255;
+    --v-border-color: 0, 0, 0;
+    --v-border-opacity: 0.12;
+    --v-shadow-color: 0, 0, 0;
+    --v-high-emphasis-opacity: 0.87;
+    --v-medium-emphasis-opacity: 0.6;
+    --v-disabled-opacity: 0.38;
+    --v-idle-opacity: 0.04;
+    --v-hover-opacity: 0.04;
+    --v-focus-opacity: 0.12;
+    --v-selected-opacity: 0.08;
+    --v-activated-opacity: 0.12;
+    --v-pressed-opacity: 0.12;
+    --v-dragged-opacity: 0.08;
+    --v-theme-kbd: 238, 238, 238;
+    --v-theme-on-kbd: 0, 0, 0;
+    --v-theme-code: 245, 245, 245;
+    --v-theme-on-code: 0, 0, 0;
+    --v-theme-on-dark: 255, 255, 255;
+    --v-theme-on-light: 0, 0, 0;
+    --v-elevation-overlay-color: black;
+    --v-elevation-overlay-opacity-step: 2%;
+    --v-highlight-opacity: 8%;
+  }
+  .v-theme--dark {
+    color-scheme: dark;
+    --v-theme-background: 18,18,18;
+    --v-theme-background-overlay-multiplier: 1;
+    --v-theme-surface: 33,33,33;
+    --v-theme-surface-overlay-multiplier: 1;
+    --v-theme-surface-bright: 204,191,214;
+    --v-theme-surface-bright-overlay-multiplier: 2;
+    --v-theme-surface-light: 66,66,66;
+    --v-theme-surface-light-overlay-multiplier: 1;
+    --v-theme-surface-variant: 200,200,200;
+    --v-theme-surface-variant-overlay-multiplier: 2;
+    --v-theme-on-surface-variant: 0,0,0;
+    --v-theme-primary: 33,150,243;
+    --v-theme-primary-overlay-multiplier: 2;
+    --v-theme-primary-darken-1: 39,124,193;
+    --v-theme-primary-darken-1-overlay-multiplier: 2;
+    --v-theme-secondary: 84,182,178;
+    --v-theme-secondary-overlay-multiplier: 2;
+    --v-theme-secondary-darken-1: 72,169,166;
+    --v-theme-secondary-darken-1-overlay-multiplier: 2;
+    --v-theme-error: 207,102,121;
+    --v-theme-error-overlay-multiplier: 2;
+    --v-theme-info: 33,150,243;
+    --v-theme-info-overlay-multiplier: 2;
+    --v-theme-success: 76,175,80;
+    --v-theme-success-overlay-multiplier: 2;
+    --v-theme-warning: 251,140,0;
+    --v-theme-warning-overlay-multiplier: 2;
+    --v-theme-on-background: 255,255,255;
+    --v-theme-on-surface: 255,255,255;
+    --v-theme-on-surface-bright: 0,0,0;
+    --v-theme-on-surface-light: 255,255,255;
+    --v-theme-on-primary: 255,255,255;
+    --v-theme-on-primary-darken-1: 255,255,255;
+    --v-theme-on-secondary: 255,255,255;
+    --v-theme-on-secondary-darken-1: 255,255,255;
+    --v-theme-on-error: 255,255,255;
+    --v-theme-on-info: 255,255,255;
+    --v-theme-on-success: 255,255,255;
+    --v-theme-on-warning: 255,255,255;
+    --v-border-color: 255, 255, 255;
+    --v-border-opacity: 0.12;
+    --v-shadow-color: 0, 0, 0;
+    --v-high-emphasis-opacity: 1;
+    --v-medium-emphasis-opacity: 0.7;
+    --v-disabled-opacity: 0.5;
+    --v-idle-opacity: 0.1;
+    --v-hover-opacity: 0.04;
+    --v-focus-opacity: 0.12;
+    --v-selected-opacity: 0.08;
+    --v-activated-opacity: 0.12;
+    --v-pressed-opacity: 0.16;
+    --v-dragged-opacity: 0.08;
+    --v-theme-kbd: 66, 66, 66;
+    --v-theme-on-kbd: 255, 255, 255;
+    --v-theme-code: 52, 52, 52;
+    --v-theme-on-code: 204, 204, 204;
+    --v-theme-on-dark: 255, 255, 255;
+    --v-theme-on-light: 0, 0, 0;
+    --v-elevation-overlay-color: white;
+    --v-elevation-overlay-opacity-step: 2%;
+    --v-highlight-opacity: 20%;
+  }
+  .v-theme--default {
+    color-scheme: light;
+    --v-theme-background: 250,250,250;
+    --v-theme-background-overlay-multiplier: 1;
+    --v-theme-surface: 255,255,255;
+    --v-theme-surface-overlay-multiplier: 1;
+    --v-theme-surface-bright: 255,255,255;
+    --v-theme-surface-bright-overlay-multiplier: 1;
+    --v-theme-surface-light: 238,238,238;
+    --v-theme-surface-light-overlay-multiplier: 1;
+    --v-theme-surface-variant: 66,66,66;
+    --v-theme-surface-variant-overlay-multiplier: 2;
+    --v-theme-on-surface-variant: 238,238,238;
+    --v-theme-primary: 210,25,29;
+    --v-theme-primary-overlay-multiplier: 2;
+    --v-theme-primary-darken-1: 31,85,146;
+    --v-theme-primary-darken-1-overlay-multiplier: 2;
+    --v-theme-secondary: 129,212,250;
+    --v-theme-secondary-overlay-multiplier: 1;
+    --v-theme-secondary-darken-1: 1,135,134;
+    --v-theme-secondary-darken-1-overlay-multiplier: 1;
+    --v-theme-error: 213,0,0;
+    --v-theme-error-overlay-multiplier: 2;
+    --v-theme-info: 255,204,128;
+    --v-theme-info-overlay-multiplier: 1;
+    --v-theme-success: 185,246,202;
+    --v-theme-success-overlay-multiplier: 1;
+    --v-theme-warning: 191,54,10;
+    --v-theme-warning-overlay-multiplier: 2;
+    --v-theme-on-background: 66,66,66;
+    --v-theme-on-surface: 66,66,66;
+    --v-theme-surface-inverse: 66,66,66;
+    --v-theme-surface-inverse-overlay-multiplier: 2;
+    --v-theme-on-surface-inverse: 255,255,255;
+    --v-theme-on-primary: 255,255,255;
+    --v-theme-text-primary: 201,24,28;
+    --v-theme-text-primary-overlay-multiplier: 2;
+    --v-theme-on-secondary: 0,0,0;
+    --v-theme-text-secondary: 7,117,168;
+    --v-theme-text-secondary-overlay-multiplier: 2;
+    --v-theme-accent: 41,98,255;
+    --v-theme-accent-overlay-multiplier: 2;
+    --v-theme-on-accent: 255,255,255;
+    --v-theme-text-accent: 21,83,255;
+    --v-theme-text-accent-overlay-multiplier: 2;
+    --v-theme-on-info: 0,0,0;
+    --v-theme-text-info: 191,67,0;
+    --v-theme-text-info-overlay-multiplier: 2;
+    --v-theme-on-warning: 255,255,255;
+    --v-theme-text-warning: 139,37,0;
+    --v-theme-text-warning-overlay-multiplier: 2;
+    --v-theme-on-error: 255,255,255;
+    --v-theme-text-error: 183,28,28;
+    --v-theme-text-error-overlay-multiplier: 2;
+    --v-theme-on-success: 0,0,0;
+    --v-theme-text-success: 46,125,50;
+    --v-theme-text-success-overlay-multiplier: 2;
+    --v-theme-admin: 183,28,28;
+    --v-theme-admin-overlay-multiplier: 2;
+    --v-theme-on-admin: 255,255,255;
+    --v-theme-text-admin: 183,28,28;
+    --v-theme-text-admin-overlay-multiplier: 2;
+    --v-theme-on-surface-bright: 0,0,0;
+    --v-theme-on-surface-light: 0,0,0;
+    --v-theme-on-primary-darken-1: 255,255,255;
+    --v-theme-on-secondary-darken-1: 255,255,255;
+    --v-theme-on-text-primary: 255,255,255;
+    --v-theme-on-text-secondary: 255,255,255;
+    --v-theme-on-text-accent: 255,255,255;
+    --v-theme-on-text-info: 255,255,255;
+    --v-theme-on-text-warning: 255,255,255;
+    --v-theme-on-text-error: 255,255,255;
+    --v-theme-on-text-success: 255,255,255;
+    --v-theme-on-text-admin: 255,255,255;
+    --v-border-color: 0, 0, 0;
+    --v-border-opacity: 0.12;
+    --v-shadow-color: 0, 0, 0;
+    --v-high-emphasis-opacity: 1;
+    --v-medium-emphasis-opacity: 0.87;
+    --v-disabled-opacity: 0.38;
+    --v-idle-opacity: 0.04;
+    --v-hover-opacity: 0.04;
+    --v-focus-opacity: 0.12;
+    --v-selected-opacity: 0.08;
+    --v-activated-opacity: 0.12;
+    --v-pressed-opacity: 0.12;
+    --v-dragged-opacity: 0.08;
+    --v-theme-kbd: 238, 238, 238;
+    --v-theme-on-kbd: 0, 0, 0;
+    --v-theme-code: 245, 245, 245;
+    --v-theme-on-code: 0, 0, 0;
+    --v-theme-on-dark: 255, 255, 255;
+    --v-theme-on-light: 0, 0, 0;
+    --v-elevation-overlay-color: black;
+    --v-elevation-overlay-opacity-step: 2%;
+    --v-highlight-opacity: 8%;
+  }
+  }
+  @layer theme-background {
+    .bg-background {
+      --v-theme-overlay-multiplier: var(--v-theme-background-overlay-multiplier);
+      background-color: rgb(var(--v-theme-background));
+      color: rgb(var(--v-theme-on-background));
+    }
+    .bg-surface {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface));
+      color: rgb(var(--v-theme-on-surface));
+    }
+    .bg-surface-bright {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-bright-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-bright));
+      color: rgb(var(--v-theme-on-surface-bright));
+    }
+    .bg-surface-light {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-light-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-light));
+      color: rgb(var(--v-theme-on-surface-light));
+    }
+    .bg-surface-variant {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-variant-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-variant));
+      color: rgb(var(--v-theme-on-surface-variant));
+    }
+    .bg-primary {
+      --v-theme-overlay-multiplier: var(--v-theme-primary-overlay-multiplier);
+      background-color: rgb(var(--v-theme-primary));
+      color: rgb(var(--v-theme-on-primary));
+    }
+    .bg-primary-darken-1 {
+      --v-theme-overlay-multiplier: var(--v-theme-primary-darken-1-overlay-multiplier);
+      background-color: rgb(var(--v-theme-primary-darken-1));
+      color: rgb(var(--v-theme-on-primary-darken-1));
+    }
+    .bg-secondary {
+      --v-theme-overlay-multiplier: var(--v-theme-secondary-overlay-multiplier);
+      background-color: rgb(var(--v-theme-secondary));
+      color: rgb(var(--v-theme-on-secondary));
+    }
+    .bg-secondary-darken-1 {
+      --v-theme-overlay-multiplier: var(--v-theme-secondary-darken-1-overlay-multiplier);
+      background-color: rgb(var(--v-theme-secondary-darken-1));
+      color: rgb(var(--v-theme-on-secondary-darken-1));
+    }
+    .bg-error {
+      --v-theme-overlay-multiplier: var(--v-theme-error-overlay-multiplier);
+      background-color: rgb(var(--v-theme-error));
+      color: rgb(var(--v-theme-on-error));
+    }
+    .bg-info {
+      --v-theme-overlay-multiplier: var(--v-theme-info-overlay-multiplier);
+      background-color: rgb(var(--v-theme-info));
+      color: rgb(var(--v-theme-on-info));
+    }
+    .bg-success {
+      --v-theme-overlay-multiplier: var(--v-theme-success-overlay-multiplier);
+      background-color: rgb(var(--v-theme-success));
+      color: rgb(var(--v-theme-on-success));
+    }
+    .bg-warning {
+      --v-theme-overlay-multiplier: var(--v-theme-warning-overlay-multiplier);
+      background-color: rgb(var(--v-theme-warning));
+      color: rgb(var(--v-theme-on-warning));
+    }
+    .bg-surface-inverse {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-inverse-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-inverse));
+      color: rgb(var(--v-theme-on-surface-inverse));
+    }
+    .bg-text-primary {
+      --v-theme-overlay-multiplier: var(--v-theme-text-primary-overlay-multiplier);
+      background-color: rgb(var(--v-theme-text-primary));
+      color: rgb(var(--v-theme-on-text-primary));
+    }
+    .bg-text-secondary {
+      --v-theme-overlay-multiplier: var(--v-theme-text-secondary-overlay-multiplier);
+      background-color: rgb(var(--v-theme-text-secondary));
+      color: rgb(var(--v-theme-on-text-secondary));
+    }
+    .bg-accent {
+      --v-theme-overlay-multiplier: var(--v-theme-accent-overlay-multiplier);
+      background-color: rgb(var(--v-theme-accent));
+      color: rgb(var(--v-theme-on-accent));
+    }
+    .bg-text-accent {
+      --v-theme-overlay-multiplier: var(--v-theme-text-accent-overlay-multiplier);
+      background-color: rgb(var(--v-theme-text-accent));
+      color: rgb(var(--v-theme-on-text-accent));
+    }
+    .bg-text-info {
+      --v-theme-overlay-multiplier: var(--v-theme-text-info-overlay-multiplier);
+      background-color: rgb(var(--v-theme-text-info));
+      color: rgb(var(--v-theme-on-text-info));
+    }
+    .bg-text-warning {
+      --v-theme-overlay-multiplier: var(--v-theme-text-warning-overlay-multiplier);
+      background-color: rgb(var(--v-theme-text-warning));
+      color: rgb(var(--v-theme-on-text-warning));
+    }
+    .bg-text-error {
+      --v-theme-overlay-multiplier: var(--v-theme-text-error-overlay-multiplier);
+      background-color: rgb(var(--v-theme-text-error));
+      color: rgb(var(--v-theme-on-text-error));
+    }
+    .bg-text-success {
+      --v-theme-overlay-multiplier: var(--v-theme-text-success-overlay-multiplier);
+      background-color: rgb(var(--v-theme-text-success));
+      color: rgb(var(--v-theme-on-text-success));
+    }
+    .bg-admin {
+      --v-theme-overlay-multiplier: var(--v-theme-admin-overlay-multiplier);
+      background-color: rgb(var(--v-theme-admin));
+      color: rgb(var(--v-theme-on-admin));
+    }
+    .bg-text-admin {
+      --v-theme-overlay-multiplier: var(--v-theme-text-admin-overlay-multiplier);
+      background-color: rgb(var(--v-theme-text-admin));
+      color: rgb(var(--v-theme-on-text-admin));
+    }
+  }
+  @layer theme-foreground {
+    .text-background {
+      color: rgb(var(--v-theme-background));
+    }
+    .border-background {
+      --v-border-color: var(--v-theme-background);
+    }
+    .text-surface {
+      color: rgb(var(--v-theme-surface));
+    }
+    .border-surface {
+      --v-border-color: var(--v-theme-surface);
+    }
+    .text-surface-bright {
+      color: rgb(var(--v-theme-surface-bright));
+    }
+    .border-surface-bright {
+      --v-border-color: var(--v-theme-surface-bright);
+    }
+    .text-surface-light {
+      color: rgb(var(--v-theme-surface-light));
+    }
+    .border-surface-light {
+      --v-border-color: var(--v-theme-surface-light);
+    }
+    .text-surface-variant {
+      color: rgb(var(--v-theme-surface-variant));
+    }
+    .border-surface-variant {
+      --v-border-color: var(--v-theme-surface-variant);
+    }
+    .on-surface-variant {
+      color: rgb(var(--v-theme-on-surface-variant));
+    }
+    .text-primary {
+      color: rgb(var(--v-theme-primary));
+    }
+    .border-primary {
+      --v-border-color: var(--v-theme-primary);
+    }
+    .text-primary-darken-1 {
+      color: rgb(var(--v-theme-primary-darken-1));
+    }
+    .border-primary-darken-1 {
+      --v-border-color: var(--v-theme-primary-darken-1);
+    }
+    .text-secondary {
+      color: rgb(var(--v-theme-secondary));
+    }
+    .border-secondary {
+      --v-border-color: var(--v-theme-secondary);
+    }
+    .text-secondary-darken-1 {
+      color: rgb(var(--v-theme-secondary-darken-1));
+    }
+    .border-secondary-darken-1 {
+      --v-border-color: var(--v-theme-secondary-darken-1);
+    }
+    .text-error {
+      color: rgb(var(--v-theme-error));
+    }
+    .border-error {
+      --v-border-color: var(--v-theme-error);
+    }
+    .text-info {
+      color: rgb(var(--v-theme-info));
+    }
+    .border-info {
+      --v-border-color: var(--v-theme-info);
+    }
+    .text-success {
+      color: rgb(var(--v-theme-success));
+    }
+    .border-success {
+      --v-border-color: var(--v-theme-success);
+    }
+    .text-warning {
+      color: rgb(var(--v-theme-warning));
+    }
+    .border-warning {
+      --v-border-color: var(--v-theme-warning);
+    }
+    .on-background {
+      color: rgb(var(--v-theme-on-background));
+    }
+    .on-surface {
+      color: rgb(var(--v-theme-on-surface));
+    }
+    .on-surface-bright {
+      color: rgb(var(--v-theme-on-surface-bright));
+    }
+    .on-surface-light {
+      color: rgb(var(--v-theme-on-surface-light));
+    }
+    .on-primary {
+      color: rgb(var(--v-theme-on-primary));
+    }
+    .on-primary-darken-1 {
+      color: rgb(var(--v-theme-on-primary-darken-1));
+    }
+    .on-secondary {
+      color: rgb(var(--v-theme-on-secondary));
+    }
+    .on-secondary-darken-1 {
+      color: rgb(var(--v-theme-on-secondary-darken-1));
+    }
+    .on-error {
+      color: rgb(var(--v-theme-on-error));
+    }
+    .on-info {
+      color: rgb(var(--v-theme-on-info));
+    }
+    .on-success {
+      color: rgb(var(--v-theme-on-success));
+    }
+    .on-warning {
+      color: rgb(var(--v-theme-on-warning));
+    }
+    .text-surface-inverse {
+      color: rgb(var(--v-theme-surface-inverse));
+    }
+    .border-surface-inverse {
+      --v-border-color: var(--v-theme-surface-inverse);
+    }
+    .on-surface-inverse {
+      color: rgb(var(--v-theme-on-surface-inverse));
+    }
+    .text-text-primary {
+      color: rgb(var(--v-theme-text-primary));
+    }
+    .border-text-primary {
+      --v-border-color: var(--v-theme-text-primary);
+    }
+    .text-text-secondary {
+      color: rgb(var(--v-theme-text-secondary));
+    }
+    .border-text-secondary {
+      --v-border-color: var(--v-theme-text-secondary);
+    }
+    .text-accent {
+      color: rgb(var(--v-theme-accent));
+    }
+    .border-accent {
+      --v-border-color: var(--v-theme-accent);
+    }
+    .on-accent {
+      color: rgb(var(--v-theme-on-accent));
+    }
+    .text-text-accent {
+      color: rgb(var(--v-theme-text-accent));
+    }
+    .border-text-accent {
+      --v-border-color: var(--v-theme-text-accent);
+    }
+    .text-text-info {
+      color: rgb(var(--v-theme-text-info));
+    }
+    .border-text-info {
+      --v-border-color: var(--v-theme-text-info);
+    }
+    .text-text-warning {
+      color: rgb(var(--v-theme-text-warning));
+    }
+    .border-text-warning {
+      --v-border-color: var(--v-theme-text-warning);
+    }
+    .text-text-error {
+      color: rgb(var(--v-theme-text-error));
+    }
+    .border-text-error {
+      --v-border-color: var(--v-theme-text-error);
+    }
+    .text-text-success {
+      color: rgb(var(--v-theme-text-success));
+    }
+    .border-text-success {
+      --v-border-color: var(--v-theme-text-success);
+    }
+    .text-admin {
+      color: rgb(var(--v-theme-admin));
+    }
+    .border-admin {
+      --v-border-color: var(--v-theme-admin);
+    }
+    .on-admin {
+      color: rgb(var(--v-theme-on-admin));
+    }
+    .text-text-admin {
+      color: rgb(var(--v-theme-text-admin));
+    }
+    .border-text-admin {
+      --v-border-color: var(--v-theme-text-admin);
+    }
+    .on-text-primary {
+      color: rgb(var(--v-theme-on-text-primary));
+    }
+    .on-text-secondary {
+      color: rgb(var(--v-theme-on-text-secondary));
+    }
+    .on-text-accent {
+      color: rgb(var(--v-theme-on-text-accent));
+    }
+    .on-text-info {
+      color: rgb(var(--v-theme-on-text-info));
+    }
+    .on-text-warning {
+      color: rgb(var(--v-theme-on-text-warning));
+    }
+    .on-text-error {
+      color: rgb(var(--v-theme-on-text-error));
+    }
+    .on-text-success {
+      color: rgb(var(--v-theme-on-text-success));
+    }
+    .on-text-admin {
+      color: rgb(var(--v-theme-on-text-admin));
+    }
+  }
+
+}</style><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-2SOkSOdBp7XnePfoaCuwIXedp+Br+FCDElgN8oBQUA7uHmxcBXHkFceENmBJncuS" rel="stylesheet" href="/_nuxt/entry.B9xLni9-.css" crossorigin><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-4VWJ6tovgrSzJ+iSnqIQmV534wI23J7EwqHopn5PxoOSWOh8mB4Xr0zfDpT+ZqNX" rel="stylesheet" href="/_nuxt/full.DNDuTSmK.css" crossorigin><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-ZS895niF7wxgcfu/VbDwAdM8HpT7l5i871iOQW8WqFi+A+LS8fXsmgziD65MISNA" rel="stylesheet" href="/_nuxt/layout-scroll-to-top.C67NY3kM.css" crossorigin><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-a4r1J0PWsOLBBZIq5OM4Sooj4pYHb3IYcLOoc8X/iIZMlF5Yn3V8+fTSiZlcIc+b" rel="stylesheet" href="/_nuxt/VToolbar.CLLulpOl.css" crossorigin><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-LzOGChp54ECcbasgvSDu8+tCvwDLyqb/Z8rnzIIftETjkAcwyfh1QRtgTnnj7sNy" rel="stylesheet" href="/_nuxt/layout-breadcrumbs.DSbJSI-6.css" crossorigin><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-CQRituDU4VK7jgohky3XRDRIMFYEXNgN4jpg2SAt+/BTia+XkQfnEMLrb7Z3+HMp" rel="stylesheet" href="/_nuxt/VBreadcrumbs.wcEtvk8_.css" crossorigin><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-86JB+yaWRVNysMKL4hosqrACvKurhUlQ2fV8OkLVFlKTLaubTxSMMl73kVq/F154" rel="stylesheet" href="/_nuxt/VSpacer.DfbUir7X.css" crossorigin><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-sicB2nXMWYftmMvAFQmbEcKBEOJhfeYNgUPv4kEx1KdOLYBcHQYXrde8/+yBmKLP" rel="stylesheet" href="/_nuxt/VMain.DnYLjYrf.css" crossorigin><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-TDoZLrSO+YaaXYfQrbf1iIqXFChXVWdkKmh7bKT50LCu+qOaCxITIdKpMAOqi9Cy" rel="stylesheet" href="/_nuxt/d-frame-wrapper.Bbsf2IG-.css" crossorigin><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-OOawu19dOFBtEqJOFurFQ/Z35y0lCA3glkNqWXlGtMEd7H45SUwyu+meHWQX/u15" rel="modulepreload" as="script" crossorigin href="/_nuxt/BcixXEJL.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-VLx8FL8hGxAjZK04YOPgRE36vdufuDyO+3oaaF1FaMbr4hQ6cENVSkKoNeVBbIMD" rel="modulepreload" as="script" crossorigin href="/_nuxt/Xw-lmErm.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-qhgi2Zml79mvqJqqizcoQTEHzq3Q5WHDwJKgmrbgnOWmw5Y+qOhWspGWzOeT5VpI" rel="modulepreload" as="script" crossorigin href="/_nuxt/DRr_hXt3.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-ulC8iNaaisqdiPngpFs6D+RZnYySIJ+p16Vuw9hWRaomM2Z9RHtmtCfm6Rv7IeKi" rel="modulepreload" as="script" crossorigin href="/_nuxt/C6XWFW5F.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-vJbiboI65QNsc0R+QW/RmSybHUsXoyh4nqXR2NPil71h2oxV2onWc5gbBxBlEdzr" rel="modulepreload" as="script" crossorigin href="/_nuxt/wbdzZFrD.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-W7o2M+ehsNZ1slMDkefdLHk4FFGte+Clp7u/IuCuUDU2t4PhS380O/vQUMTZVJbA" rel="modulepreload" as="script" crossorigin href="/_nuxt/BmP83cE4.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-0El3puJaPDCeXjPHnVFQDj51b5FwGXcJL9GnyLr/JGGWSRre5fknoIJJxN/XI6K/" rel="modulepreload" as="script" crossorigin href="/_nuxt/B0Fz8tpf.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-Uw8hQA7LdyRUdcFfxBIgBipbLO294fmwgISBDsi8jHvUctm6puOgPweUY+FcZQKo" rel="modulepreload" as="script" crossorigin href="/_nuxt/DjDkwdph.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-wkDwa2mBIauCrCrJyWtQ7t8Zz1yuSnPpotnAev5aXTr6T7fy6fe4ILDojDNqhiTt" rel="modulepreload" as="script" crossorigin href="/_nuxt/CSev6Q_y.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-UUYf1HGev6USXFx8gbjzRD/to3s+dKWTIGtun8YuUkQ15YLaXJ5iqYx36uzNznCw" rel="modulepreload" as="script" crossorigin href="/_nuxt/D1P0gW6w.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-b1PwZ17SgzKCxeIP+ggseoUflDmjNNpc11SskAhJls5HeBS4cNjA9PDCPJYlb92J" rel="modulepreload" as="script" crossorigin href="/_nuxt/Bl8zw8Dr.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-I29BMFHWqrMqPZ67bKnfDGFSY6Y3AnyVJxKvyoHvozKg9UXVq4bedakjYBeNV1ZI" rel="modulepreload" as="script" crossorigin href="/_nuxt/DUI0loGs.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-1NWmt3DxnKh4kUwSq13Q5fcXNjOVMB/d3etSRYujYXtwNwiMcVSnLPFjwOOOAuRm" rel="modulepreload" as="script" crossorigin href="/_nuxt/2JUesE_7.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-3h25qEV+ActnyrtvDy4a07a8w+D2AgIJS8cpHanZ1hb13pck2NjQbzisuD/5yFuG" rel="modulepreload" as="script" crossorigin href="/_nuxt/D_lFszZm.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-vvdU5MZ5U/YHqM9Lji23f0lJzUwGn9aZxTNwX03/uhiMI9vdJ1FIFQ40ksKowUIq" rel="modulepreload" as="script" crossorigin href="/_nuxt/BoIGozAS.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-oFt0MQnOxQrBn2KRwvrrmXeNdV1G4l2YIybOjEzBHiFuZMHKKvBtxT9Xl1QvgJMz" rel="modulepreload" as="script" crossorigin href="/_nuxt/H4BqaDvE.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-LidkzTH4dAuNZzPpvImZIeM/+oVQmpOEdZN++07NRA2OgML9y74d6lLq0fxEiGtx" rel="modulepreload" as="script" crossorigin href="/_nuxt/CC79oQSg.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-D95xF7ZZBnwGJwlqQEh57r/lC4OBiAyeDDRpcrcd2FeUmv2DniB9OsrquE03j/Yc" rel="modulepreload" as="script" crossorigin href="/_nuxt/BGC-Exmd.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-/x7/woLsmd1mTFJ81MqQPRhuX37FyqiiNx5ztf67Aed5skkF4+Jt0yt0ZctwErRz" rel="modulepreload" as="script" crossorigin href="/_nuxt/DGG1cihn.js"><script nonce="ua51AipquimNMZHcqSLQvm1f" integrity="sha384-OOawu19dOFBtEqJOFurFQ/Z35y0lCA3glkNqWXlGtMEd7H45SUwyu+meHWQX/u15" type="module" src="/_nuxt/BcixXEJL.js" crossorigin></script><script nonce="ua51AipquimNMZHcqSLQvm1f" type="application/ld+json" data-hid="breadcrumb-jsonld">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://datacinesindes.fr"},{"@type":"ListItem","position":2,"name":"Catalogue de données","item":"https://datacinesindes.fr/datasets"},{"@type":"ListItem","position":3,"name":"Programmation des cinémas indépendants","item":"https://datacinesindes.fr/datasets/programmation-cinemas"}]}</script><meta name="theme-color" content="#D2191D"><meta name="color-scheme" content="light"><meta name="robots" content="noindex"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="icon" href="data:,"><meta property="og:title" content="Programmation des cinémas indépendants"><meta property="og:type" content="website"><meta property="og:url" content="https://datacinesindes.fr/datasets/programmation-cinemas/table"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="canonical" href="https://datacinesindes.fr/datasets/programmation-cinemas/table"><template data-nuxt-prefetch><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/Cv4hZSNY.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/default.DWMEcFwm.css"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/VRow.B-PxQg6o.css"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/VList.BGo7dVGz.css"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/VMenu.DCy1EQlK.css"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/VTabs.CxOYH6GJ.css"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/owner-avatar.C2kOBWKi.css"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/theme-switcher.C9f4tbih.css"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/VInput.CvmTRvv-.css"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/VNavigationDrawer.B-vsTQDl.css"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/Baifq66p.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/Ccfy-DIk.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/DqccI6l2.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/NWyf7gHA.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/CRKEsqoM.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/CXlZS6gI.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/Ceh3Gv1U.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/BsU4-MsW.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/CawOv25Y.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/Cxx6a95e.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/D0-JzG6c.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/BkbgrXAW.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/B1yoyMDG.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/VSelect.Ca6uaaag.css"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/VChip.DMI66pSA.css"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/CUFJDC-z.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/Ds1pJjvi.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/BZhfYMNb.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/1eJ0mYti.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/Ddpt5Xn9.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/BgOCBDtl.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/Cp9cPKJ-.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/Ch-lxYp9.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/BGW4gPp8.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/fQOZPORf.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/vfoQMGYb.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/VCard.DLzy9xLk.css"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/qnVXlCe-.js"><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="prefetch" crossorigin href="/_nuxt/DuJ3FQ5s.js"></template><link nonce="ua51AipquimNMZHcqSLQvm1f" rel="preload" as="font" type="font/woff2" href="/simple-directory/fonts/XRXV3I6Li01BKofINeaB-BaTF6Vo7.woff2" crossorigin><link nonce="ua51AipquimNMZHcqSLQvm1f" href="/simple-directory/api/sites/34aa8ac1a40d3b3e7bfb6ca8c9e1131d/_theme.css" rel="stylesheet"></head><body><div id="__nuxt"><div class="v-application v-theme--default v-layout v-layout--full-height v-locale--is-ltr" style=""><div class="v-application__wrap"><!--[--><!--[--><div class="layout-skip-links" data-v-3e182386><nav aria-label="Accès rapide" class="bg-surface d-flex ga-4 pa-2 justify-center" data-v-3e182386><!--[--><a href="#contenu" class="text-primary" data-v-3e182386>Aller au contenu</a><!--]--></nav></div><header class="v-toolbar v-toolbar--collapse-start v-toolbar--flat v-toolbar--density-default bg-background v-theme--default v-locale--is-ltr v-app-bar" style="top:0px;z-index:1000;transform:translateY(0px);position:fixed;left:0px;width:calc(100% - 0px - 0px);transition:none !important;"><!----><!--[--><div class="v-toolbar__content" style="height:64px;"><!----><!----><!--[--><a href="/" title="Accueil - Portail Open Data - SCARE" class="d-flex align-center d-sm-none d-md-flex d-sm-none d-md-flex"><img alt="Accueil - Portail Open Data - SCARE" src="/portal/api/images/e12d9b2a-e6f1-435e-ab66-91c8276c945f" height="54"></a><div class="v-spacer" style=""></div><div class="d-none d-sm-block" data-v-db037f37><nav aria-label="Vous êtes ici :" data-v-db037f37><ol class="v-breadcrumbs v-breadcrumbs--density-compact layout-full-breadcrumbs" style="" data-v-db037f37><!----><!--[--><!--]--><!--[--><!--[--><!--[--><li class="v-breadcrumbs-item v-breadcrumbs-item--disabled" style="" aria-current="page" data-v-db037f37>Accueil</li><!----><!--]--><!--]--><!--]--></ol></nav></div><div class="v-spacer" style=""></div><div class="v-toolbar-items" style=""><!--[--><div id="agent-chat-appbar" class="d-flex"></div><!--]--></div><!--]--><!----></div><!--]--><!--[--><!----><!--]--></header><main class="v-main" style="--v-layout-left:0px;--v-layout-right:0px;--v-layout-top:64px;--v-layout-bottom:0px;transition:none !important;"><!--[--><div id="contenu" tabindex="-1" class="h-100"><!--[--><div></div><!--[--><h1 class="d-sr-only">Programmation des cinémas indépendants - Tableau</h1><!--[--><div style="container-type:inline-size;" class="fill-height" data-v-b62e5162><div class="d-flex" style="min-height:150px;" data-v-b62e5162><!--[--><!--]--></div></div><!--]--><!--]--><span></span><span></span><!--]--></div><!--]--></main><button type="button" class="v-btn v-btn--elevated v-btn--icon v-theme--default bg-primary v-btn--density-default v-btn--fixed v-btn--size-default v-btn--variant-elevated ma-4" style="bottom:0;right:0;display:none;" title="Remonter au début de la page"><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!----><span class="v-btn__content" data-no-activator><i class="v-icon notranslate v-theme--default v-icon--size-default" style="" aria-hidden="true"><svg class="v-icon__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-hidden="true"><path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"></path></svg></i></span><!----><!----></button><!--]--><span></span><!--]--></div></div></div><div id="teleports"></div><script nonce="ua51AipquimNMZHcqSLQvm1f">window.__NUXT__={};window.__NUXT__.config={public:{i18n:{baseUrl:"",defaultLocale:"fr",rootRedirect:"",redirectStatusCode:302,skipSettingLocaleOnNavigate:false,locales:[{code:"fr",language:"fr",domains:[],defaultForDomains:[]},{code:"en",language:"en",domains:[],defaultForDomains:[]}],detectBrowserLanguage:{alwaysRedirect:false,cookieCrossOrigin:false,cookieDomain:"",cookieKey:"i18n_lang",cookieSecure:true,fallbackLocale:"",redirectOn:"root",useCookie:true},experimental:{localeDetector:"",typedPages:true,typedOptionsAndMessages:false,alternateLinkCanonicalQueries:true,devCache:false,cacheLifetime:"",stripMessagesPayload:false,preload:false,strictSeo:false,nitroContextDetection:true,httpCacheDuration:10,compactRoutes:false,preserveScrollOnLocaleSwitch:false,prerenderMessages:false,optimizeMessageBundling:true},domainLocales:{fr:{domain:""},en:{domain:""}}}},app:{baseURL:"/",buildId:"abdebd05-2e85-40e4-8f6c-a7023b48e4a6",buildAssetsDir:"/_nuxt/",cdnURL:""}}</script><script nonce="ua51AipquimNMZHcqSLQvm1f" type="application/json" data-nuxt-data="nuxt-app" data-ssr="true" id="__NUXT_DATA__">[{"data":1,"state":609,"_errors":617,"serverRendered":30,"path":619},["ShallowReactive",2],{"$f23t1790cstc0u":3,"$f2vsccsl1z0zbg":225,"$f37jfxmx75bapc":226,"$fhe5wcsrem1ud":600},{"_id":4,"owner":5,"config":9,"draft":46},"5ff1ee37-2a2b-4742-966a-bc4de15cc05f",{"type":6,"id":7,"name":8},"organization","pJnQx-0fe","SCARE",{"title":10,"menu":11,"allowRobots":46,"authentication":47,"theme":48,"header":94,"navBar":101,"breadcrumb":108,"footer":113,"datasets":147,"applications":175,"reuses":183,"socialShares":189,"socialLinks":192,"contactInformations":195,"personal":198,"analytics":203,"navLinksConfig":205,"allowedFrameSources":207,"headerHome":211,"logo":212,"navBarHomeActive":46,"navBarHome":215,"defaults":216,"events":217,"news":220,"linksConfig":223},"Portail Open Data - SCARE",{"children":12},[13,17,20],{"type":14,"subtype":15,"title":16},"standard","home","Accueil",{"type":14,"subtype":18,"title":19},"datasets","Données",{"type":21,"children":22,"title":45},"submenu",[23,28,33,36,39,42],{"type":24,"pageRef":25,"title":27},"generic",{"slug":26,"title":27},"agenda-ouvert","Agenda Ouvert",{"type":29,"target":30,"title":31,"href":32},"external",true,"Carte des cinémas actifs","https:\u002F\u002Fdatacinesindes.fr\u002Fapplications\u002Fcinemas-actifs-en-france-2024-carte\u002Ffull",{"type":29,"target":30,"title":34,"href":35},"Carte des adhérents du SCARE","https:\u002F\u002Fdatacinesindes.fr\u002Fdatasets\u002Fcinemas-adherents-du-scare\u002Fmap",{"type":29,"target":30,"href":37,"title":38},"https:\u002F\u002Fdatacinesindes.fr\u002Fapplications\u002Fatelier-cartographique\u002Ffull?_c_bbox=-19.549934817209646,36.681203521051884,24.92187081721022,55.7722032433349","Carte des établissements scolaires",{"type":29,"target":30,"href":40,"title":41},"https:\u002F\u002Fscare.fr\u002Fbarometre\u002F","Baromètre Rentrak - SCARE",{"type":29,"target":30,"href":43,"title":44},"https:\u002F\u002Fscare.fr\u002Fprogrammation","Programmation cinémas SCARE","OUTILS",false,"optional",{"bodyFontFamily":49,"bodyFontFamilyCss":50,"colors":51,"dark":46,"darkColors":70,"hc":46,"hcColors":78,"hcDark":46,"hcDarkColors":88,"assistedModeColors":93,"assistedMode":30},"Nunito","@font-face{font-family:Nunito;font-style:italic;font-weight:200 1000;font-display:swap;src:url({SITE_PATH}\u002Fsimple-directory\u002Ffonts\u002FXRXX3I6Li01BKofIMNaORs71cA-Bm_i0Dk1.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Nunito;font-style:italic;font-weight:200 1000;font-display:swap;src:url({SITE_PATH}\u002Fsimple-directory\u002Ffonts\u002FXRXX3I6Li01BKofIMNaHRs71cA-Cznx39fA.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:Nunito;font-style:italic;font-weight:200 1000;font-display:swap;src:url({SITE_PATH}\u002Fsimple-directory\u002Ffonts\u002FXRXX3I6Li01BKofIMNaMRs71cA-CuWrHpFO.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:Nunito;font-style:italic;font-weight:200 1000;font-display:swap;src:url({SITE_PATH}\u002Fsimple-directory\u002Ffonts\u002FXRXX3I6Li01BKofIMNaNRs71cA-D1eeM49Z.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Nunito;font-style:italic;font-weight:200 1000;font-display:swap;src:url({SITE_PATH}\u002Fsimple-directory\u002Ffonts\u002FXRXX3I6Li01BKofIMNaDRs4-BbMn9XSX.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Nunito;font-style:normal;font-weight:200 1000;font-display:swap;src:url({SITE_PATH}\u002Fsimple-directory\u002Ffonts\u002FXRXV3I6Li01BKofIOOaBXso-BWI5zH9R.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Nunito;font-style:normal;font-weight:200 1000;font-display:swap;src:url({SITE_PATH}\u002Fsimple-directory\u002Ffonts\u002FXRXV3I6Li01BKofIMeaBXso-C3IBG1kp.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:Nunito;font-style:normal;font-weight:200 1000;font-display:swap;src:url({SITE_PATH}\u002Fsimple-directory\u002Ffonts\u002FXRXV3I6Li01BKofIOuaBXso-B55YuedR.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:Nunito;font-style:normal;font-weight:200 1000;font-display:swap;src:url({SITE_PATH}\u002Fsimple-directory\u002Ffonts\u002FXRXV3I6Li01BKofIO-aBXso-DcJfvmGA.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Nunito;font-style:normal;font-weight:200 1000;font-display:swap;src:url({SITE_PATH}\u002Fsimple-directory\u002Ffonts\u002FXRXV3I6Li01BKofINeaB-BaTF6Vo7.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}",{"background":52,"on-background":53,"surface":54,"on-surface":53,"surface-inverse":53,"on-surface-inverse":54,"primary":55,"on-primary":54,"text-primary":56,"secondary":57,"on-secondary":58,"text-secondary":59,"accent":60,"on-accent":54,"text-accent":61,"info":62,"on-info":58,"text-info":63,"warning":64,"on-warning":54,"text-warning":65,"error":66,"on-error":54,"text-error":67,"success":68,"on-success":58,"text-success":69,"admin":67,"on-admin":54,"text-admin":67},"#FAFAFA","#424242","#FFFFFF","#D2191D","#c9181c","#81D4FA","#000000","#0775a8","#2962FF","#1553ff","#FFCC80","#BF4300","#BF360A","#8B2500","#D50000","#B71C1C","#B9F6CA","#2E7D32",{"background":71,"on-background":54,"surface":53,"on-surface":54,"surface-inverse":52,"on-surface-inverse":53,"primary":55,"on-primary":54,"text-primary":72,"secondary":57,"on-secondary":58,"text-secondary":73,"accent":60,"on-accent":54,"text-accent":74,"info":75,"on-info":58,"warning":64,"on-warning":54,"text-warning":76,"error":66,"on-error":54,"text-error":77,"success":68,"on-success":58,"admin":67,"on-admin":54,"text-admin":77},"#303030","#ff8e92","#81d4fa","#80b9ff","#FFE0B2","#FFAB40","#FFCDD2",{"background":54,"on-background":58,"surface":54,"on-surface":58,"surface-inverse":79,"on-surface-inverse":54,"primary":55,"on-primary":54,"text-primary":80,"secondary":57,"on-secondary":58,"text-secondary":81,"accent":60,"on-accent":54,"text-accent":82,"info":75,"on-info":58,"text-info":83,"warning":84,"on-warning":54,"error":85,"on-error":54,"text-error":86,"success":68,"on-success":58,"text-success":87,"admin":85,"on-admin":54,"text-admin":86},"#212121","#971215","#055a81","#0038d1","#993500","#6D1B00","#b30000","#8B0000","#1B5E20",{"background":89,"on-background":54,"surface":89,"on-surface":54,"surface-inverse":54,"on-surface-inverse":58,"primary":55,"on-primary":54,"text-primary":90,"secondary":57,"on-secondary":58,"text-secondary":73,"accent":60,"on-accent":54,"text-accent":91,"info":75,"on-info":58,"warning":84,"on-warning":54,"text-warning":76,"error":85,"on-error":54,"text-error":92,"success":68,"on-success":58,"admin":85,"on-admin":54,"text-admin":77},"#121212","#ff7c80","#71aaff","#FF8A80",{"primary":55,"secondary":57,"accent":60},{"show":30,"logoPrimaryType":95,"showTitle":46,"logoSecondary":96,"logoSecondaryLink":100,"logoPrimaryCentered":46},"default",{"_id":97,"name":98,"mimeType":99},"1b2ed96e-adbb-49d7-962a-4359c5fac92a","exe_LOGO_SCARE_fondBlancOK.png","image\u002Fwebp","https:\u002F\u002Fscare.fr\u002F",{"logoType":102,"align":103,"fluid":30,"color":104,"loginColor":105,"sliderColor":105,"tabsStyle":106},"hidden","left","background","primary",[107],"uppercaseTitle",{"position":109,"showHome":30,"homeLabel":16,"fluid":30,"compact":30,"separator":110},"none",{"type":111,"text":112},"text","\u002F",{"copyright":30,"background":114,"rows":115},{"color":104},[116],{"columns":117,"disposition":118,"blocks":119,"blocks2":124},2,"right",[120],{"type":121,"align":122,"mb":123},"social","center",0,[125,140],{"type":126,"align":122,"height":127,"items":128,"mb":123},"images",40,[129,135],{"source":130,"image":131,"label":134},"upload",{"_id":132,"name":133,"mimeType":99,"mobileAlt":30},"985309ec-a24d-45bd-a409-bd274abf4875","CNC.png","Avec le soutien du Centre national du cinéma et de l’image animée - Diffusion 15\u002F25",{"source":130,"image":136,"label":139},{"_id":137,"name":138,"mimeType":99},"80ad40f1-acf3-4cb8-8c27-ea3dc3010e0c","Logo_ReÌgion_Grand_Est.png","Avec le soutien de la Région Grand Est",{"type":141,"align":122,"display":142,"items":143,"mb":123},"links","inline",[144],{"type":14,"subtype":145,"title":146},"sitemap","Plan du site",{"card":148,"page":153},{"actionsLocation":149,"actionsStyle":150,"elevation":123,"rounded":95,"titleLinesCount":117,"showSummary":30,"thumbnail":151,"ownerDisplay":152},"bottom","icon",{"show":30,"location":122,"crop":30,"useTopic":46,"useApplication":46},"avatar",{"metadata":154,"titleStyle":164,"applications":165,"reuses":167,"relatedDatasets":168,"showAttachments":30,"showData":30,"showImage":46,"topics":169,"keywords":170},{"actionButtons":155,"location":161,"rounded":95,"elevation":162,"actionsStyle":163,"showDepartment":46,"showAttachments":30},[156,157,158,159,160],"api","table","map","download","embed","top",1,"full",{"position":103,"color":105},{"display":166,"columns":117,"useGlobalCard":30},"card",{"display":109},{"display":166,"columns":117,"useGlobalCard":30},{"show":46,"showIcon":46},{"show":30,"color":171,"elevation":123,"density":172,"rounded":173,"variant":174},"secondary","compact","xl","tonal",{"card":176,"page":178},{"actionsLocation":149,"actionsStyle":163,"elevation":123,"rounded":95,"titleLinesCount":117,"showSummary":30,"thumbnail":177,"openInFullPage":46,"showUpdatedAt":30,"ownerDisplay":152},{"show":30,"location":122,"crop":30,"useTopic":46},{"titleStyle":179,"metadata":180,"datasets":181,"topics":182},{"position":109},{"location":118,"actionsStyle":163,"rounded":95,"elevation":123,"showDepartment":30,"showBaseApplication":30},{"display":166,"columns":117,"useGlobalCard":30},{"show":46,"showIcon":46},{"card":184,"page":186,"allowUserReuses":46},{"elevation":123,"rounded":95,"titleLinesCount":117,"showSummary":30,"showAuthor":30,"thumbnail":185},{"show":30,"location":122,"crop":30},{"showImage":30,"titleStyle":187,"datasets":188},{"position":109},{"display":166,"columns":117,"useGlobalCard":30},[190,191],"facebook","linkedin",{"linkedin":193,"facebook":194},"https:\u002F\u002Fwww.linkedin.com\u002Fcompany\u002Fscare","https:\u002F\u002Fwww.facebook.com\u002Fscaresyndicat\u002F",{"phone":196,"website":197},"01 85 08 38 80","www.scare.fr",{"navigationColor":105,"hidePages":199,"accountPages":202},[200,201],"contribute","processings",[],{"tracker":204,"mergeDatasetAppPaths":46},{"type":109,"anonymized":30},{"elevation":162,"density":206,"rounded":95,"variant":95,"showIcon":30,"uppercase":30,"color":105},"comfortable",[208,209,210],"https:\u002F\u002Fopenagenda.com","https:\u002F\u002Fkoumoul.com\u002F","https:\u002F\u002Fscare.fr",{},{"_id":213,"name":214,"mimeType":99,"mobileAlt":30},"e12d9b2a-e6f1-435e-ab66-91c8276c945f","LOGO FINAL couleur.png",{"logoType":95,"align":122,"fluid":30},{"elevation":162,"density":206,"rounded":95},{"card":218},{"titleLinesCount":117,"showDescription":30,"thumbnail":219},{"show":30,"location":122,"crop":30,"useDescription":46},{"card":221},{"titleLinesCount":117,"showDescription":30,"thumbnail":222},{"show":30,"location":122,"crop":30,"useDescription":46},{"underline":224},"never",{"contact":46,"accessibility":46,"terms-of-service":46,"legal-notice":46,"privacy-policy":46,"cookie-policy":46,"applications":46,"datasets":30,"reuses":46,"event-catalog":46,"news-catalog":46},{"title":227,"isVirtual":30,"virtual":228,"owner":303,"schema":304,"updatedAt":523,"createdAt":524,"updatedBy":525,"createdBy":527,"status":529,"id":530,"slug":531,"storage":532,"count":540,"dataUpdatedAt":541,"dataUpdatedBy":542,"finalizedAt":544,"publicationSites":545,"requestedPublicationSites":547,"extras":548,"bbox":550,"masterData":555,"userPermissions":556,"public":30,"visibility":586,"description":308,"previews":587,"href":598,"page":599},"Programmation des cinémas indépendants",{"children":229,"filters":302},[230,231,232,233,234,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249,250,251,252,253,254,255,256,257,258,259,260,261,262,263,264,265,266,267,268,269,270,271,272,273,274,275,276,277,278,279,280,281,282,283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301],"batjjwqhujlmdxfaqlimt43h","hqa7uyyez2rkjg4lmc8frs9c","06811uqp9ic-49u4ct7vihpk","k658hrc5kzhs1yjtgykt6din","m37ybasg4v0j9hqsw--etd6g","qpxkr1kxufcza7ssaobpdzar","92nm11vfi25s7ktoplqf2frs","w3o9cupfxo-kor4oj-gudk75","odq2w4us-xljbpufi-wpfaiy","dpykjlk-1sp-ghi59ozebkpf","ut9bl9ua304wba46jjy0ugu8","sdfmk35a9ojbm3v9reszngdo","g7brd086-qx63u9qsiqk3vnf","o-u9ihsnsj7tehhwjvaeu50r","bffy37firw18746a66ojm8bp","9z2m55ckdr0ke4sxpymzvtiu","35d50a6ll2e9xjrg164ra4qj","6cbipxbwkpkfiqoij14eaked","-k0eqc-6fexktibjfwe2uc02","69ujmsygh2afxwmnyjjkpi5r","rhn0sqkt7ueo-69d0ugi42m1","6xilgqf13ygdw9kzn6x94vu5","s8djnhvowycq8hgn0j5dusy3","r154ml570yp9yrkl41glqprl","a2wh8txwxjla7xf6tc7y0vtz","adey614q87m9j9c3gmat6jfu","lewv218f66grrte4ry9f038x","au65agvaqbe1mldw2b3z1117","t-s4w5lg3-p0oq-omjg7uz58","7p0idliily5xdztp3706h33n","ajpjtt37v7y5eerypzqrrmo9","b75qkg0jpdu126xub7ux438r","2v3oyp58oe0xb383fjupatds","63-7vm27d2qqf456wlbcjj-x","o2hptweb98kxzaof4jd-z31h","18r-gddzoqjg3yfaeobzas4v","jqb8vi6etybfv7s8js9s-ecx","4c06qtco9h8zcr2i0k-bes42","vw4u3ffhu0p6c6y7xr7jeelz","tfpsixc18-0abvjzf1kqo9ot","mg24ssa-z8ny0m6d3i52v0fn","40cd4p0z-8ifbji0iav9w8km","k-vor0ooglep1vgubnkglj1a","okvlgrc87bx-api2doo4ujhx","3peavekkdjk5g3birgznvwfj","z9av7d73es965qrz3e6dz2t9","82ogouz7fu7i241bmtz1s0vv","mmyv41sbyekf3n63mc94u9e0","r5x36atbhu0koygmpyou0lsi","r00bunlhoyjrgoz01gos2u1b","a4yhohnuba0hyemiycpfb-gn","j7qd4noqhr-dnngfr46i9xsc","dkg9oibo6f0zi5jr0clx46y9","m403owkcufl3ah-lt9124i7v","0v4i1kici5qfykh70inyukbd","qxtkpd6fg4bzxdmc8w3pvwlx","55p19-b8vh32xjvxcloe27ld","wuwwu92724tgucwqxfmah5ot","f-4vou3hdn2ssdcidfm3nvo3","0vi6w7bpsaspbuzv01gho7sf","ft6nru2usffoait4-bhdvy9i","1nmaxgwc7dhk1hjus3eezh6w","xw8be05wxttol9eq32p6vltr","fluaf5p2isuk8n6ku782ibyr","jf9jgjh16zl00lfdrde8ka9i","kr14snqnma1xijdy53htyotc","l2gyip8uk1fd4i1sh195uypw","ez19-guj64oc8ly4-0jiyh0s","vfiuu0jac-oeom--uxm9h17u","uxfu6a7ju5n7goeu9rp11crp","1vc3diykzr0vm3cuvwsnloho","02a4zjy5vrmmh122qtt-kzk2",[],{"type":6,"id":7,"name":8},[305,315,319,322,326,330,334,339,343,348,352,366,413,417,421,425,429,437,441,445,448,451,458,466,474,482,489,494,499,508,513,518],{"key":306,"type":307,"title":308,"description":308,"x-capabilities":309,"x-cardinality":310,"x-refersTo":311,"x-concept":312},"filmtitle","string","",{},2362,"http:\u002F\u002Fwww.w3.org\u002F2000\u002F01\u002Frdf-schema#label",{"id":313,"title":314,"primary":30},"label","Libellé",{"key":316,"type":307,"title":308,"description":308,"x-capabilities":317,"x-cardinality":318},"filmdirector",{},1281,{"key":320,"type":307,"title":308,"description":308,"x-capabilities":321},"filmcast",{"index":46,"values":46,"insensitive":46},{"key":323,"type":307,"x-display":324,"x-capabilities":325,"title":308,"description":308},"filmstoryline","textarea",{"index":46,"values":46,"insensitive":46},{"key":327,"type":307,"title":308,"description":308,"x-capabilities":328,"x-cardinality":329},"filmgenre",{},708,{"key":331,"type":307,"title":308,"description":308,"x-capabilities":332,"x-cardinality":333},"filmcountry",{},285,{"key":335,"type":307,"format":336,"title":308,"description":308,"x-capabilities":337,"x-cardinality":338},"showstart","date-time",{},6146,{"key":340,"type":307,"format":336,"title":308,"description":308,"x-capabilities":341,"x-cardinality":342},"showend",{},19386,{"key":344,"title":308,"type":345,"description":308,"x-capabilities":346,"x-cardinality":347},"duree","integer",{},216,{"key":349,"type":307,"title":308,"description":308,"x-capabilities":350,"x-cardinality":351},"evenement",{},436,{"key":353,"type":307,"title":308,"description":308,"x-capabilities":354,"x-cardinality":355,"x-labels":356,"enum":359},"filmversion",{},8,{"VERSION_ORIGINAL_LOCAL":357,"VERSION_ORIGINAL":358,"VERSION_LOCAL":357},"VF","VO",[357,358,360,361,362,363,364,365],"VOST","VERSION_ORIGINAL","VERSION_ORIGINAL_LOCAL","VERSION_LOCAL","VERSION_MUET","VOSTF",{"key":367,"type":307,"title":308,"description":308,"x-capabilities":368,"x-cardinality":369,"enum":370},"filmaudio",{},42,[371,372,373,374,375,376,377,378,379,380,381,382,383,384,385,386,387,388,389,390,391,392,393,394,395,396,397,398,399,400,401,402,403,404,405,406,407,408,409,410,411,412],"7.1","ST","Dolby 5.1","Mono","5.1","Dolby 7.1","ST,7.1","VI","5.1 VI","ATMOS","ST,OCAP","5.1 HI","7.1 VI","5.1 HI VI","Son immersif","7.1,HI,VI","3D","7.1 OCAP","HI,VI","4K,ATMOS","7.1 HI VI","ATMOS,VI","5.1 OCAP","7.1 HI","ATMOS HI VI","ST,OCAP,VI","5.1 OCAP HI VI","7.1 OCAP VI","ATMOS HI","ST,ATMOS","4K,7.1","5.1 OCAP HI","5.1 OCAP VI","3D,ATMOS","4K,ST,7.1","7.1,HI","ST,VI","4K,ST","ST,7.1,HI,VI","3D,ST","7.1 OCAP HI","ST,HI",{"key":414,"type":307,"title":308,"description":308,"x-capabilities":415,"x-cardinality":416},"filmtrailer",{},1323,{"key":418,"type":307,"title":308,"description":308,"x-capabilities":419,"x-cardinality":420},"filmposter",{"insensitive":46,"text":46,"textStandard":46,"values":46,"index":46},613,{"key":422,"type":307,"title":308,"description":308,"x-capabilities":423,"x-cardinality":424},"showid",{},40307,{"key":426,"type":307,"title":308,"description":308,"x-capabilities":427,"x-cardinality":428},"filmid",{},2747,{"key":430,"type":307,"title":308,"description":308,"x-capabilities":431,"x-cardinality":432,"x-refersTo":433,"x-concept":434},"showurl",{},24053,"https:\u002F\u002Fschema.org\u002FWebPage",{"id":435,"title":436,"primary":30},"webPage","Page Web",{"key":438,"title":308,"type":345,"description":308,"x-capabilities":439,"x-cardinality":440},"cineid",{},223,{"key":442,"title":308,"type":307,"x-capabilities":443,"description":308,"x-cardinality":444},"cinenom",{},229,{"key":446,"type":307,"x-display":324,"x-capabilities":447,"title":308,"description":308},"description",{"index":46,"values":46,"insensitive":46},{"key":449,"title":308,"type":307,"x-capabilities":450,"description":308},"tag",{"index":46,"values":46,"insensitive":46},{"key":452,"title":308,"type":307,"x-refersTo":453,"x-concept":454,"description":308,"x-capabilities":457,"x-cardinality":347},"cinecp","http:\u002F\u002Fschema.org\u002FpostalCode",{"id":455,"title":456,"primary":30},"postalCode","Code postal",{},{"key":459,"title":308,"type":307,"x-refersTo":460,"x-concept":461,"x-capabilities":464,"description":308,"x-cardinality":465},"cineadresse","http:\u002F\u002Fschema.org\u002Faddress",{"id":462,"title":463,"primary":30},"address","Adresse",{},239,{"key":467,"title":308,"type":307,"x-refersTo":468,"x-concept":469,"x-capabilities":472,"description":308,"x-cardinality":473},"cineville","http:\u002F\u002Fschema.org\u002FCity",{"id":470,"title":471,"primary":30},"city","Commune",{},205,{"key":475,"title":476,"type":477,"x-refersTo":478,"x-concept":479,"description":308,"x-capabilities":481},"_coords.lat","Latitude","number","http:\u002F\u002Fschema.org\u002Flatitude",{"id":480,"title":476,"primary":30},"latitude",{},{"key":483,"title":484,"type":477,"x-refersTo":485,"x-concept":486,"description":308,"x-capabilities":488},"_coords.lon","Longitude","http:\u002F\u002Fschema.org\u002Flongitude",{"id":487,"title":484,"primary":30},"longitude",{},{"key":490,"title":491,"type":345,"description":308,"x-capabilities":492,"x-cardinality":493},"_donnees_imdb.id","tmdb_id",{},1146,{"key":495,"title":496,"type":307,"description":308,"x-capabilities":497,"x-cardinality":498},"_donnees_imdb.imdb_id","imdb_id",{},1063,{"x-calculated":30,"key":500,"type":307,"title":501,"description":502,"x-refersTo":503,"x-concept":504,"x-capabilities":507},"_geopoint","Coordonnée géographique","Centroïde au format \"lat,lon\"","http:\u002F\u002Fwww.w3.org\u002F2003\u002F01\u002Fgeo\u002Fwgs84_pos#lat_long",{"id":505,"title":506,"primary":30},"latLon","Latitude \u002F Longitude",{},{"x-calculated":30,"key":509,"type":307,"title":510,"description":511,"x-capabilities":512},"_id","Identifiant","Identifiant unique parmi toutes les lignes du jeu de données",{},{"x-calculated":30,"key":514,"type":345,"title":515,"description":516,"x-capabilities":517},"_i","Numéro de ligne","Indice de la ligne dans le fichier d'origine",{},{"x-calculated":30,"key":519,"type":345,"title":520,"description":521,"x-capabilities":522},"_rand","Nombre aléatoire","Un nombre aléatoire associé à la ligne qui permet d'obtenir un tri aléatoire par exemple",{},"2026-12-23T10:17:40.823Z","2024-08-27T14:24:23.029Z",{"id":526},"LMOQEW2FNa2RWgzPHQ63I",{"id":528},"RCg39T5uS","finalized","lyxgxtgaz5zfv0zu0fa11xq8","programmation-cinemas",{"size":123,"dataFiles":533,"indexed":534,"attachments":537,"metadataAttachments":538,"masterData":539},[],{"size":123,"parts":535},[536],"master-data",{"size":123,"count":123},{"size":123,"count":123},{"size":123,"count":123},40672,"2026-12-26T01:15:13.302Z",{"id":543},"apiKey:QsU6yCHgyXq4fj-SOIvK-","2026-12-26T01:15:42.358Z",[546],"data-fair-portals:5ff1ee37-2a2b-4742-966a-bc4de15cc05f",[],{"applications":549},[],[551,552,553,554],-4.623627020046115,41.91926296334714,8.73722093179822,51.033862992189825,{},[557,558,559,560,561,562,563,564,565,566,567,568,569,570,571,572,573,574,575,576,577,578,579,580,581,582,583,584,585],"list","readDescription","readSafeDescription","readSchema","readSafeSchema","readLines","getGeoAgg","getValuesAgg","getValues","getMetricAgg","getSimpleMetricsAgg","getWordsAgg","getMinAgg","getMaxAgg","downloadOriginalData","downloadFullData","readApiDoc","realtime-transactions","readLine","readLineRevisions","readRevisions","bulkSearch","listDataFiles","downloadDataFile","downloadMetadataAttachment","downloadAttachment","getReadApiKey","readCompatODSRecords","readCompatODSExports","public",[588,591,594],{"id":157,"title":589,"href":590},"Tableau","https:\u002F\u002Fdatacinesindes.fr\u002Fdata-fair\u002Fembed\u002Fdataset\u002Fprogrammation-cinemas\u002Ftable",{"id":158,"title":592,"href":593},"Carte","https:\u002F\u002Fdatacinesindes.fr\u002Fdata-fair\u002Fembed\u002Fdataset\u002Fprogrammation-cinemas\u002Fmap",{"id":595,"title":596,"href":597},"map-bounds","Enveloppe géographique","https:\u002F\u002Fdatacinesindes.fr\u002Fdata-fair\u002Fembed\u002Fdataset\u002Fprogrammation-cinemas\u002Fmap-bounds","https:\u002F\u002Fdatacinesindes.fr\u002Fdata-fair\u002Fapi\u002Fv1\u002Fdatasets\u002Fprogrammation-cinemas","https:\u002F\u002Fdatacinesindes.fr\u002Fdatasets\u002Fprogrammation-cinemas",{"host":601,"tmp":46,"owner":602,"title":10,"theme":603,"authMode":607,"authOnlyOtherSite":608},"datacinesindes.fr",{"type":6,"id":7,"name":8},{"colors":604,"dark":46,"hc":46,"hcDark":46,"assistedModeColors":605,"assistedMode":30,"logo":606},{"background":52,"on-background":53,"surface":54,"on-surface":53,"surface-inverse":53,"on-surface-inverse":54,"primary":55,"on-primary":54,"text-primary":56,"secondary":57,"on-secondary":58,"text-secondary":59,"accent":60,"on-accent":54,"text-accent":61,"info":62,"on-info":58,"text-info":63,"warning":64,"on-warning":54,"text-warning":65,"error":66,"on-error":54,"text-error":67,"success":68,"on-success":58,"text-success":69,"admin":67,"on-admin":54,"text-admin":67},{"primary":55,"secondary":57,"accent":60},"\u002Fportal\u002Fapi\u002Fimages\u002Fe12d9b2a-e6f1-435e-ab66-91c8276c945f-mobile","onlyBackOffice","koumoul.com",["Reactive",610],{"$si18n:cached-locale-configs":611,"$si18n:resolved-locale":308,"$sisIframe":46,"$svuetify:nuxt:ssr-client-hints":616},{"fr":612,"en":614},{"fallbacks":613,"cacheable":30},[],{"fallbacks":615,"cacheable":30},[],{"firstRequest":30,"prefersColorSchemeAvailable":46,"prefersReducedMotionAvailable":46,"viewportHeightAvailable":46,"viewportWidthAvailable":46,"devicePixelRatioAvailable":46,"viewportHeight":-1,"viewportWidth":-1,"colorSchemeCookie":-1},["ShallowReactive",618],{"$f23t1790cstc0u":-1,"$f2vsccsl1z0zbg":-1,"$f37jfxmx75bapc":-1,"$fhe5wcsrem1ud":-1},"\u002Fdatasets\u002Fprogrammation-cinemas\u002Ftable"]</script></body></html>

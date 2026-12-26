@@ -1,0 +1,59 @@
+200 https://datacinesindes.fr/datasets/programmation-cinemas/table text/html;charset=utf-8 null
+
+https://www.pathe.fr/robots.txt 200
+# Robots.txt for www.pathe.fr
+# Date : 2025-12-10
+
+# User Agents
+User-agent: *
+
+# Parameters (from tracking or external links).
+Disallow:*utm_
+Disallow:*actId
+Disallow:*mc_cid
+Disallow:*err=
+Disallow:*language=
+Disallow:*idfilm=
+Disallow: /films/*?types=
+Disallow: /films/*?xtor=
+Disallow:*bg_source*
+
+# Legacy URLs.
+Disallow:*/reserver/*
+Disallow:*/film/*
+Disallow:/en/*/*/video/
+Disallow:*/redirect/*
+
+# Current URLs
+Disallow:*/l/*
+Disallow:*/filters/*
+
+Sitemap: https://www.pathe.fr/sitemaps/sitemap.xml
+
+
+https://www.ugc.fr/robots.txt 200
+user-agent: *
+
+Disallow: /*?origin=*
+Sitemap: https://www.ugc.fr/dynamique/sitemaps/frontend/sitemap.xml
+
+Disallow: /dynamique/
+Disallow: /AjaxAction!
+Disallow: /dynamique/pdf/
+Disallow: /js/objs.js
+
+Allow: /dynamique/images/
+Allow: /dynamique/js/
+Allow: /dynamique/sitemaps/frontend/sitemap.xml
+Allow: /dynamique/sitemaps/mobile/sitemap.xml
+Allow: /dynamique/films/ 
+
+
+https://www.cgrcinemas.fr/robots.txt 200
+User-agent: *
+Disallow: /theaters/
+
+Sitemap: https://www.cgrcinemas.fr/sitemap-0.xml
+
+https://www.data.gouv.fr/api/1/datasets/programmation-des-cinemas-independants/ 200
+{"access_audiences": [], "access_type": "open", "access_type_reason": null, "access_type_reason_category": null, "acronym": null, "archived": null, "authorization_request_url": null, "badges": [], "contact_points": [], "created_at": "2025-03-07T11:28:27.346000+00:00", "deleted": null, "description": "Ce jeu de donn\u00e9es regroupe les s\u00e9ances d'une centaine de cin\u00e9mas ind\u00e9pendants en France.\n\nIl est mis \u00e0 jour quotidiennement et est issu des syst\u00e8mes de caisses des cin\u00e9mas.\n", "description_short": null, "doi": null, "extras": {}, "featured": true, "frequency": "daily", "frequency_date": null, "geopf": null, "harvest": null, "id": "67cad85b78bc763f8547d200", "internal": {"created_at_internal": "2025-03-07T11:28:27.346000+00:00", "last_modified_internal": "2026-09-08T10:32:46.588000+00:00"}, "last_modified": "2026-09-08T10:32:46.588000+00:00", "last_update": "2026-12-26T15:15:49.608000+00:00", "license": "lov2", "metrics": {"dataservices": 1, "discussions": 0, "discussions_open": 0, "followers": 0, "followers_by_months": {"2025-01": 0, "2025-02": 0, "2025-03": 0, "2025-04": 0, "2025-05": 0, "2025-06": 0, "2025-07": 0, "2025-08": 0, "2025-09": 0, "2025-10": 0, "2025-11": 0, "2025-12": 0, "2026-01": 0}, "resources_downloads": 1009, "reuses": 0, "reuses_by_months": {"2025-01": 0, "2025-02": 0, "2025-03": 0, "2025-04": 0, "2025-05": 0, "2025-06": 0, "2025-07": 0, "2025-08": 0, "2025-09": 0, "2025-10": 0, "2025-11": 0, "2025-12": 0, "2026-01": 0}, "
