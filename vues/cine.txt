@@ -1,85 +1,52 @@
-FLUX ERR http://rss.allocine.fr/ac/cine/prochainement fetch failed
-FLUX ERR http://rss.allocine.fr/ac/cine/alaffiche fetch failed
-FLUX ERR http://rss.allocine.fr/ac/bandesannonces fetch failed
-FLUX 200 https://www.allocine.fr/rss/news.xml 22 | News cinéma, films et séries ~ "Personne ne veut m'embaucher à part Steven Spielberg, George Lucas et Kevin Feige" : cet acteur oscarisé s'émeut en évoquant ses débuts chez Marvel ~ "Voilà quelqu'un dont on n'entendra plus jamais parler" : Patrick Stewart étai
-  BRUT <item><category>Culture ciné</category><title>"Personne ne veut m'embaucher à part Steven Spielberg, George Lucas et Kevin Feige" : cet acteur oscarisé s'émeut en évoquant ses débuts chez Marvel</title><link>https://www.allocine.fr/article/fichearticle_gen_carticle=1000238949.html</link><description><![CDATA[<p>Invité dans le podcast Happy Sad Confused deux mois avant son Oscar du Meilleur second rôle dans "Everything, Everywhere All at Once", Ke Huy Quan racontait ses années de galères à Hollywood avant de revenir en grâce avec ce film.</p>
-]]></description><pubDate>Sat, 26 Dec 2026 23:17:48 +0100</pubDate><guid isPermaLink="false">1000238949</guid><enclosure url="https://fr.web.img6.acsta.net/img/00/aa/00aa8319ec39e78c39c1642f9477a606.jpg" type="image/jpeg" length="312636"/><author type="Person" name="Olivier Pallaruelo" url="https://www.allocine.fr/auteur/14/"/><content:encoded><![CDATA[<p class="bo-p"><i>"Maman, je viens de gagner un Oscar !" </i>L'émotion de <span class="bo-link isnt-clickable">Ke Huy Quan</span> restera l'un des moments majeurs de la 95e cérémonie des Oscars, marquée par <a href="https://www.allocine.fr/article/fichearticle_gen_carticle=1000015956.html" class="bo-link">le triomphe du multivers de Everything Everywhere All at Once, lauréat de sept statuettes</a>.</p><p class="bo-p">Un retour sur le devant de la scène extrêmement émouvant eff…</p>
-<p><a href="https://www.allocine.fr/article/fichearticle_gen_carticle=1000238949.html">Article original publi
-FLUX ERR http://rss.allocine.fr/ac/actualites/cine fetch failed
-FLUX 403 https://www.premiere.fr/rss.xml 1 | 
-FLUX 200 https://www.20minutes.fr/feeds/rss-cinema.xml 22 | 20Minutes - Actu Cinema ~ « C’est le grand méchant loup ! »… Des petits cinémas indépendants ciblés par une « liste noire » du mastodonte UGC ~ Mort de Clint Eastwood : Quels films regarder au réveillon et à Noël ? Les chaînes bouleversent leurs grilles ~ Mort
-FLUX 403 https://cineuropa.org/fr/rss/ 1 | 
-FLUX 200 https://www.lemonde.fr/cinema/rss_full.xml 21 | Jay Duplass, cinéaste de la débrouille, signe son grand retour avec « The Baltimorons. Noël à Baltimore » ~ « Stephen King » : comment Guy Astic et Frank Lafond ont passé au crible tous les mondes du maître de l’horreur ~ Marion Cotillard à l’affiche dans « Ro
-FLUX 200 https://www.lefigaro.fr/rss/figaro_cinema.xml 22 | Le Figaro - Cinéma : Les films à l&#039;affiche ~ Éric Neuhoff, de l’Académie française : «Le cadavre du cinéma bouge encore» ~ Cinéma : pourquoi les Italiens nous envient tant Louis Garrel ~ Plus sombre que les premiers romans, la série Harry Potter séduira-t
-FLUX 200 https://www.telerama.fr/rss/cinema.xml 31 | On a classé tous les films de David Fincher, du pire au meilleur ~ “Les Nouvelles Mésaventures de Cliff Booth”, un film “cool comme un congrès de boomers en chemisettes hawaïennes” ~ “Roma Elastica” : Bertrand Mandico raconte ses influences en quatre images, d
-YT @UniversalPicturesFrance 404 - 
-YT @AlloCineBandesAnnonces 404 - 
-YT @WarnerBrosFrance 404 - 
-YT @UniversalFR 200 UCpg68SNgngFLjpqiXDItU0w 200 Universal France | 
-FLUX 404 https://www.premiere.fr/rss/actu-cinema 1 | 
-FLUX 200 https://www.ecranlarge.com/feed 62 | Ecran Large ~ Tim Burton : on a classé tous ses films, du pire au meilleur ~ Le meilleur Jumanji oublié : vous vous souvenez de la série animée bizarroïde et flippante ? ~ Brooklyn Nine-Nine : les 9 meilleurs épisodes de la série culte
-WIKI Box-office France 2026 : Box-office France 2026 (25891) ~ Liste des plus gros succès du box-office en France (51377) ~ Box-office France 2025 (22818) ~ Liste des plus gros succès du box-office mondial (57689) ~ Box-office (24370)
-WIKI 2027 au cinéma : 2027 au cinéma (2800) ~ 99e cérémonie des Oscars (2981) ~ Fantômas : Le Nouveau Monde (10049) ~ Berlinale 2027 (6304) ~ L'Adoption (film, 2027) (10513)
-WIKI 2026 au cinéma : 2026 au cinéma (121316) ~ Mariage au goût d'orange (16155) ~ Infinity Vision (6230) ~ Box-office 2026 au Canada et aux États-Unis (14613) ~ 98e cérémonie des Oscars (27695)
-FLUX 200 https://www.cineserie.com/feed/ 31 | CinéSérie ~ Ces acteurs qui ont fait leur grand retour en 2026 ~ On croyait le cinéma mort : pourquoi les salles ont repris des couleurs en 2026 ~ Emily in Paris saison 6 : un dernier tour de piste qui ne fait pas l'unanimité
-WIKI Décembre 2026 au cinéma : 2026 au cinéma (121316) ~ Décembre 2026 (17135) ~ Décès en décembre 2026 (54830) ~ Elisabeta Bostan (4717) ~ Décès en novembre 2026 (64290)
-FLUX 200 https://www.cnc.fr/rss 1 | 
-WIKI Liste de films sortis en 2026 : Liste de films français sortis en 2026 (27263) ~ Jupiter (film, 2026) (30667) ~ Fatherland (film, 2026) (19041) ~ Les Misérables (film, 2026) (26221) ~ L'Odyssée (film, 2026) (127038)
-YT @DisneyFR 200 UCakQLdwrxuo0KhJ49Sq2csA 200 Disney FR | 2026-12-26 Alice est une maman vraiment magique ✨💜 | Disney ~ 2026-12-24 Vice versa : Une console dans un parc | Episode En Entier | Disney ~ 2026-12-22 Un toast en l’honneur de M. Scrooge ! 🎄 | Noël chez les Muppets | Disney ~ 2026-12-21 Rizzo n’est PAS prêt à faire le grand saut ! | Noël chez les Muppets | Disney ~ 2026-12-20 Les rats prennent le pouvoir ! 🎄 | Noël chez les Muppets | Disney
-FLUX 200 https://www.francetvinfo.fr/culture/cinema.rss 21 | "La voix du diable"&#xA0;: le roman graphique qui raconte la gen&#xE8;se et la fabrication de "L'Exorciste", un film qui a "terroris&#xE9; le monde" ~ Bertrand Mandico&#xA0;: "Marion Cotillard, c'est Stradivarius, elle peut tout jouer" ~ Nos films pr&#xE9;f&#x
-YT @allocine 200 UCwXc5G-RAKu9oC2yO4cXmuw 200 AlloCiné | 2026-12-26 Vous aussi ? #loveactually | meme ~ 2026-12-26 Quand Greg MMA nous parle de Jean-Claude Van Damme, c’est tout un hommage 🥋🔥 Entre sa plastique ~ 2026-12-25 Joyeux Noël ♥️ (Aimez-vous avec prudence) ~ 2026-12-25 Vous l'avez vu 100 fois… mais avez-vous déjà remarqué ce détail à 10 minutes et 1 seconde ? ~ 2026-12-23 Les acteurs d’Avengers : Doomsday dans les coulisses du tournage🎬 Petit retour sur le tournage du
-FLUX 200 https://www.journaldugeek.com/category/pop-culture/cinema/feed/ 31 | Pourquoi Franklin Richards pourrait (et devrait) être un personnage central d&#8217;Avengers&#160;: Secret Wars&#160;? ~ Après Dune 3, est-ce qu&#8217;il y aura un Dune 4&#160;: Les Enfants de Dune&#160;? ~ Critique Ray Gunn&#160;: le meilleur film de la fin d
-YT @warnerbrosfr 200 UCZ0o1IeuSSceEixZbSATWtw 200 Warner Bros. France | 2026-12-26 Jason Momoa, avec ou sans barbe : 🥵 ~ 2026-12-24 Zendaya &amp; Rob : un duo qui crève l’écran. ✨ ~ 2026-12-23 Les souvenirs de tournage de Timothée Chalamet. ✨ ~ 2026-12-23 Zendaya revient sur ses souvenirs de tournage sur Arrakis. 🧡 ~ 2026-12-21 Ils voulaient vous adresser un dernier message. ❤️
-YT @WaltDisneyStudiosFR 404 - 
-YT @SonyPicturesFrance 404 - 
-YT @pathefilms 200 UCp-vGIi66Yya_cHQeWHBIiw 200 PatheFilms out of order. new Channel goo.gl/Wkqtih | 2016-09-14 MISS SLOANE Teaser officiel (Suisse) - VOST [Jessica Chastain] ~ 2016-09-05 CÉZANNE ET MOI - MEINE ZEIT MIT CÉZANNE - Trailer OVd Schweiz ~ 2016-08-19 CÉZANNE ET MOI - MEINE ZEIT MIT CÉZANNE - Teaser OVd Schweiz ~ 2016-08-19 CÉZANNE ET MOI - MEINE ZEIT MIT CÉZANNE - Teaser DE Schweiz ~ 2016-08-10 Tschick - Teaser Schweiz
-YT @ParamountFR 200 UCGZne2t_gD1huYFdv9mR5Gw 200 Paramount France | 2023-10-16 Super Stella ! | Quand on sera grands, on sera comme nos héros préférés ! | NICKELODEON JUNIOR ~ 2023-10-16 Go Santiago ! | Quand on sera grands, on sera comme nos héros préférés ! | NICKELODEON JUNIOR ~ 2023-10-16 Allez Marcus ! | Quand on sera grands, on sera comme nos héros préférés ! | NICKELODEON JUNIOR ~ 2023-10-16 Bravo Lola ! | Quand on sera grands, on sera comme nos héros préférés ! | NICKELODEON JUNIOR ~ 2023-10-16 Fonce Blaze ! | Quand on sera grands, on sera comme nos héros préférés ! | NICKELODEON JUNIOR
-YT @SonyPicturesFr 200 UC2I1RkNIDzTCAWB8M7BbAQw 200 SonyPicturesFr | 2026-12-25 Le quatuor le plus iconique vous souhaite un joyeux Noël  🤜🤛 ~ 2026-12-24 on croise les doigts pour qu'il soit sous le sapin ce soir 🤭 ~ 2026-12-24 Encore mieux qu'un chant de Noël 🎶 ~ 2026-12-23 Un petit karaoké de Noël  ? 🎤 ~ 2026-12-23 On embarque toute la famille au cinéma ? 🎄
-YT @Pathe 200 UCGVrjz7s7ui-c4BHZ155Ylg 200 Pathe | 2026-12-23 1988 : Clint Eastwood | Pathé Journal ~ 2026-12-22 No Escape / Absolom 2022 (Lance Henriksen, Ray Liotta) – Extrait ~ 2026-12-18 Bunker - Bande-annonce officielle HD ~ 2026-12-14 1985 : Chez Jane Birkin | Pathé Journal ~ 2026-12-08 The Black Devil - First Images
-YT @ParamountPicturesFrance 200 UCgBl5P2pybImwvroU8fK2Zw 200 Paramount Pictures France | 2026-12-09 Sonic 4 - Le Film - Bande-annonce VOST [Au cinéma le 31 mars 2027] ~ 2026-12-09 Sonic 4 - Le Film - Bande-annonce VF [Au cinéma le 31 mars 2027] ~ 2026-12-02 Making-of ⎮ Angry Birds - La Grande Envolée [Au cinéma le 23 décembre] ~ 2026-11-23 K-Pop : Les Débuts - Bande-annonce VF [Au cinéma le 24 février 2027] ~ 2026-11-23 K-Pop : Les Débuts - Bande-annonce VOST [Au cinéma le 24 février 2027]
-YT @GaumontOfficiel 404 - 
-YT @SNDfilms 404 - 
-YT @StudiocanalFrance 404 - 
-YT @Gaumont 200 UCKnyzIyfL5Zj7cHhcC6bTyg 200 Gaumont | 2026-11-03 EN HAUT DE LA PILE - Bande-annonce [Le 6 janvier 2027 au cinéma] ~ 2026-10-26 L'AFFAIRE MARIE-CLAIRE - Spot Plaidoirie [Le 4 novembre au cinéma] ~ 2026-10-15 COPAINS PERDUS - Disponible sur Okoo ~ 2026-10-12 LE ROI DU GAME - Spot GN [Le 21 octobre au cinéma] ~ 2026-09-25 GAME MASTER - Official trailer
-YT @20thCenturyStudiosFR 200 UCmLpWGO9eyDugKPxLSYW3kQ 200 20th Century Studios FR | 2026-12-24 Si vous cherchiez quoi regarder pendant les fêtes, Jacob Elordi est la réponse 😌 ~ 2026-12-04 Behemoth! - Reportage : 9 voix authentiques (VOST) | Searchlight Pictures ~ 2026-11-30 Behemoth! - Reportage : Devenir le personnage (VOST) | Searchlight Pictures ~ 2026-11-21 On ne revient jamais par hasard 👀 ~ 2026-10-29 Behemoth (VF) Nouvelle bande-annonce | Searchlight Pictures
-YT @FilmsActu 200 UC_i8X3p8oZNaik8X513Zn1Q 200 FilmsActu | 2026-12-26 DE L'AUTRE CÔTÉ DU MONDE Bande Annonce VF (2027) ~ 2026-12-25 SPIDER-MAN: SPIDER-VERSE TRILOGIE Toutes les Bandes Annonces VF (2027) Miles Morales ~ 2026-12-24 HARRY POTTER Toutes Les Bandes Annonces VF (2027) Harry Potter à l'école des Sorciers ~ 2026-12-23 AMSTERDAMNED : LEGACY Bande Annonce VF (2026) ~ 2026-12-23 IP MAN : KUNG FU LEGEND Bande Annonce VF (2027)
-YT @MarvelFR 200 UCWeGmNiIrrqcDYdLh9sjVDg 200 Marvel FR | 2026-12-26 &quot;Il y a un plan ultime.&quot; | Marvel ~ 2026-12-26 Les X-Men font un X-Scape game | Marvel Super Héros : C'est Quoi Ce Bo**** ?! | Marvel ~ 2026-12-25 On se demande bien quel film ils sont venus voir… 👀 | Marvel ~ 2026-12-24 Avengers Animaux… Rassemblement ! | Marvel Super Héros : C'est Quoi Ce Bo**** ?! | Marvel ~ 2026-12-24 Quand on dit qu'on va voir Avengers : Doomsday, on ne plaisante pas. ⚡️ | Marvel
-YT @metropolitanfilmexport 404 - 
-YT @MementoDistribution 404 - 
-YT @LePacte 404 - 
-YT @AdVitamDistribution 200 UCV1bnw3keR-u71KOZh2ak8Q 200 AD VITAM | 2026-12-22 BEN'IMANA | Bande-annonce ~ 2026-11-17 GENTLE MONSTER | Bande-annonce ~ 2026-11-12 15/18 | Actuellement au cinéma ~ 2026-11-03 MARIAGE AU GOÛT D'ORANGE | Bande-annonce ~ 2026-10-02 15/18 | Bande-annonce
-YT @DiaphanaDistribution 200 UCsvG8ppk7lgSOc9MEgXiRUA 200 diaphanadistribution | 2009-03-10 Une famille brésilienne
-YT @ApolloFilms 200 UCf9ebFD0v4xJNTshVXZOycw 200 Apollo Films | 2026-12-15 L'adoption - Bande-annonce ~ 2026-11-23 Gilles United - Bande-annonce ~ 2026-11-12 Le Pape en France, au coeur d'un voyage historique - Bande-annonce ~ 2026-09-30 La Maison de nos Rêves - Spot 20 sec ~ 2026-08-24 La Maison de nos rêves - Bande-annonce
-YT @MetroFilms 200 UCzdZMR-czG2vsm4_OV1hQ1Q 200 metrofilms | 2010-09-09 ducket$promo2 ~ 2009-01-18 summer08edit ~ 2008-12-01 mattjimqp.wmv ~ 2008-07-13 full legenth video soon ~ 2008-04-29 mattdro
-FLUX 200 https://www.abusdecine.com/feed/ 1 | 
-WIKIDATA 200 30 films, wiki 26, allo 28, bande 7
-  2026-10-21 | Karma | Guillaume Canet | thriller psychologique |  | Karma_(film,_2026)
-  2026-10-21 | La Gradiva | Marine Atlan | film sur le passage à l'âge adulte, drame |  | La_Gradiva
-  2026-10-28 | Le mystère Lucy Lost |  |  |  | Le_Mystère_Lucy_Lost
-  2026-10-28 | Le Fantôme de L'Opéra | Alexandre Castagnetti | film ou téléfilm d'amour, drame |  | Le_Fantôme_de_l'Opéra_(film,_2026)
-  2026-10-28 | Moulin | Lászlo Nemes | film ou téléfilm biographique, film et téléfilm de guerre, drame |  | Moulin_(film)
-  2026-10-28 | Sanguine |  | film d'horreur corporelle, film ou téléfilm d'horreur, drame |  | Sanguine_(film)
-  2026-10-28 | Papa où t'es ? | Samy Bouyssié, Basile Monnot | film documentaire |  | 
-  2026-11-04 | Q133341572 | Martin McDonagh | comédie noire, film ou téléfilm d'espionnage, drame |  | Wild_Horse_Nine
-  2026-11-04 | Soldat fantôme | William Eubank | film et téléfilm d'action |  | 
-  2026-11-11 | Izolyatsia | Igor Minaev | film documentaire |  | Izolyatsia_(film)
-  2026-11-13 | Snoopy Presents: 12 Days of Snoopy | Rob Boutilier | film ou téléfilm familial, comédie |  | 
-  2026-11-20 | Sœurs de sort | John Ripa | film ou téléfilm familial, film ou téléfilm musical, film ou téléfilm d'aventure, comédie, film et téléfilm de fantasy |  | Sœurs_de_sort
-  2026-11-25 | Un bon petit soldat | Stéphane Brizé | drame |  | Un_bon_petit_soldat
-  2026-11-27 | Q142409077 |  | film ou téléfilm familial, comédie |  | 
-  2026-12-01 | You Can See Everything | Nathan Fielder, Lance Oppenheim | film documentaire | HvW_N5p1q44 | You_Can_See_Everything
-  2026-12-02 | Astérix : Le Royaume de Nubie | Alexandre Heboyan | film ou téléfilm familial, film ou téléfilm d'aventure, comédie, film et téléfilm de fantasy | mnhZ8I41Wf8 | Astérix_:_Le_Royaume_de_Nubie
-  2026-12-02 | 1949 | Paweł Pawlikowski | film ou téléfilm biographique, drame | -I2-X9v-ogs | Fatherland_(film,_2026)
-  2026-12-09 | Mariage au goût d'orange | Christophe Honoré | film autobiographique, comédie dramatique |  | Mariage_au_goût_d'orange
-  2026-12-16 | Route Algéricaine | Rabah Ameur-Zaïmeche | drame |  | Route_Algéricaine
-  2026-12-16 | La bola negra | Javier Calvo, Javier Ambrossi | film LGBT, film ou téléfilm historique, film ou téléfilm d'amour, film et téléfilm de guerre, drame |  | La_bola_negra
-  2026-12-18 | Ray Gunn | Brad Bird | néo-noir, cinéma de science-fiction | VL-xjzQFWsY | Ray_Gunn
-  2026-12-19 | Ubu et la Grande Gidouille | Jan Lenica | film ou téléfilm criminel, drame |  | Ubu_et_la_Grande_Gidouille
-  2026-12-25 | King | Siddharth Anand |  |  | King_(film,_2026)
-  2026-12-30 | You Can See Everything | Nathan Fielder, Lance Oppenheim | film documentaire | HvW_N5p1q44 | You_Can_See_Everything
-  2027-01-20 | 7 h 40 ce matin-là | Nicole Garcia |  |  | 7_h_40_ce_matin-là
-  2027-02-03 | Fantômas : Le Nouveau Monde | Frédéric Tellier | film ou téléfilm policier | mCDLq3Nt5Wo | Fantômas_:_Le_Nouveau_Monde
-  2027-02-10 | Les Profs 3 - Retour vers le passé | Pierre-François Martin-Laval | comédie |  | Les_Profs_3_:_Back_to_le_passé
-  2027-03-10 | Le mal est fait | François Ozon | thriller psychologique, drame |  | Le_mal_est_fait
-  2027-03-24 | Voilà c'est fini | Gustave Kervern | comédie romantique, comédie dramatique |  | Voilà_c'est_fini_(film)
-  2027-04-28 | The Legend of Zelda | Wes Ball | film ou téléfilm d'aventure, film et téléfilm d'action, film et téléfilm de fantasy | nij2SeF120M | The_Legend_of_Zelda_(film)
+@FilmsActu 200 UC_i8X3p8oZNaik8X513Zn1Q FilmsActu 27 | OrLFoU8AHHM / DE L'AUTRE CÔTÉ DU MONDE Bande Annonce VF (2027) / 6 heures
+@allocine 200 UCwXc5G-RAKu9oC2yO4cXmuw AlloCiné 30 | CL466p8YI2s / La scène d'Avengers: Endgame qui montre que Marvel nous a menti / 2 semaines
+@Gaumont 200 UCKnyzIyfL5Zj7cHhcC6bTyg Gaumont 30 | pgWRQeYQy5k / EN HAUT DE LA PILE - Bande-annonce [Le 6 janvier 2027 au cinéma] / 1 mois
+@20thCenturyStudiosFR 200 UCmLpWGO9eyDugKPxLSYW3kQ 20th Century Studios FR 30 | Z7V4dSaTDeE / Behemoth! - Reportage : 9 voix authentiques (VOST) | Searchlight Pictures / 3 semaines
+@warnerbrosfr 200 UCZ0o1IeuSSceEixZbSATWtw Warner Bros. France 30 | 6MqI8v4zn54 / Le Seigneur des Anneaux : La Traque de Gollum | Teaser Officiel (VOST) | Andy Serkis, Ian McKellen / 12 jours
+@SonyPicturesFr 200 UC2I1RkNIDzTCAWB8M7BbAQw SonyPicturesFr 30 | JYvzAYmvB1w / The Legend Of Zelda - Bande-annonce officielle VOSTFR / 4 jours
+@ParamountPicturesFrance 200 UCgBl5P2pybImwvroU8fK2Zw Paramount Pictures France 30 | aMmFUBn-9c0 / Sonic 4 - Le Film - Bande-annonce VOST [Au cinéma le 31 mars 2027] / 2 semaines
+@MarvelFR 200 UCWeGmNiIrrqcDYdLh9sjVDg Marvel FR 30 | 4rRmtuhpZpM / Les X-Men font un X-Scape game | Marvel Super Héros : C'est Quoi Ce Bo**** ?! | Marvel / 8 heures
+@DisneyStudiosFR 404 -  0 | 
+@StudiocanalFR 404 -  0 | 
+@WaltDisneyStudiosFrance 404 -  0 | 
+@UniversalFR 200 UCpg68SNgngFLjpqiXDItU0w Universal France  0 | 
+@AdVitamDistribution 200 UCV1bnw3keR-u71KOZh2ak8Q AD VITAM 30 | nC9eiksjss8 / BEN'IMANA | Bande-annonce / 4 jours
+@UniversalPicturesFr 200 UChbOoefuXz17nioY3sgvZxQ Universal Pictures France 30 | ifENldWfR8Q / WERWULF : LA BÊTE MAUDITE | Extrait « La rencontre avec le loup » VF [Au cinéma le 6 janvier 2027] / 2 jours
+@ApolloFilms 200 UCf9ebFD0v4xJNTshVXZOycw Apollo Films 30 | MLzTpm6E_FY / L'adoption - Bande-annonce / 11 jours
+@Pathe 200 UCGVrjz7s7ui-c4BHZ155Ylg Pathe 29 | 46AVfC5NhQE / 1988 : Clint Eastwood | Pathé Journal / 3 jours
+@SNDFilmsOfficiel 404 -  0 | 
+@MetropolitanFilmsFR 404 -  0 | 
+@SND_Films 404 -  0 | 
+@MetropolitanFilmExportOfficiel 404 -  0 | 
+@LePacteDistribution 200 UCAwwZRQ3NEOMyt8sot2A9Rw Le Pacte 30 | aqrWtflHa3Q / LA BOLA NEGRA | Actuellement au cinéma / 10 jours
+@PathéFilms 200 UCp-vGIi66Yya_cHQeWHBIiw PatheFilms out of order. new Channel goo.gl/Wkqtih 30 | eumgS963mBM / MISS SLOANE Teaser officiel (Suisse) - VOST [Jessica Chastain] / 10 ans
+@studiocanal 200 UCCKPoUe4nvn6H-HaoY2UM0g STUDIOCANAL France 30 | 5QibXZYw_eg / LE PÈRE NOËL EST UNE ORDURE | Extrait - L'ascenseur / 1 jour
+@MetropolitanFilms 200 UCl01THIfTUqU2lMVgNG7mBQ Metropolitan Films 30 | 33X5ERQn5-8 / I PLAY ROCKY - Extrait "Entraînement" - Le 23 décembre au cinéma / 4 jours
+@LesFilmsduLosange 404 -  0 | 
+@LePacteFilms 404 -  0 | 
+@HautetCourt 404 -  0 | 
+@WildBunchFrance 404 -  0 | 
+@Jour2Fete 200 UCgPPosVfsgmkrOlzD99XE0Q jour2fete 1 | w96dwohq0TI / Les Enragés / 19 ans
+@PyramideFilms 200 UCm_bNd_lTPpSkd5n32I1YYw pyramidefilms 4 | tTnkyqZFkPo / Made in Italy / 18 ans
+@PyramideDistribution 200 UCzb7xc-KakM0GvpJ1T_hbhg pyramidedistribution 5 | wfwIlegM5J4 / BOY A FA 1000kbits Streaming / 17 ans
+@WildBunchDistribution 200 UCY6zLKMdauZgU8BvqQipKcg Wild Bunch 27 | 3N8dhFTa7jU / GIBIER - AU CINEMA LE 13 JANVIER / 2 semaines
+@PanDistribution 404 -  0 | 
+@TandemFilms 200 UCt7B13Z9CcXpm7BfefeCx_g TandemFilms 2 | Xl81Z_HHU74 / Quick Sync, And Edit Test :) / 16 ans
+@KMBOFilms 200 UC_ZoSSHxF2TeIA4C1-vGgkw kmbofilms 6 | BkCFInSXbTw / LE ROI DU CURLING / 14 ans
+@UGCDistribution 200 UCIMVZBs4uegC9eM-CqGSlfA UGC Distribution 30 | vUXt5ibtTis / Les Profs 3 - Teaser officiel - UGC Distribution / 9 jours
+@Eurozoom 200 UC2bgHTFpnjd6LHGyBtAOYWQ EUROZOOM 30 | mP2yh2Yl0xU / BANDE ANNONCE - DORAEMON ET LE CHÂTEAU SOUS-MARIN - Le 7 octobre au cinéma / 5 mois
+@BacFilms 200 UCZ-TP7kN2zasu9f_ORRXUfw bacfilms 30 | izgTeE_Gx6k / DIE MY LOVE - le 29 avril au cinéma / 7 mois
+@ARPSelection 200 UCT4EwnjIB8Iclg0TbsdD53w ARP Sélection 30 | zKQMGMjk96Q / JOSEPHINE I Bande-annonce (Channing Tatum, Sundance) / 9 jours
+@GebekaFilms 200 UCjT5jwozFGn0UmXfR1jrpxA Gebeka Films 30 | XJ_Qay14BL4 / AZUR & ASMAR | Bande-annonce / 12 jours
+@PixarFR 404 -  0 | 
+@NourFilms 404 -  0 | 
+@UniversalPicturesFR 200 UChbOoefuXz17nioY3sgvZxQ Universal Pictures France 30 | ifENldWfR8Q / WERWULF : LA BÊTE MAUDITE | Extrait « La rencontre avec le loup » VF [Au cinéma le 6 janvier 2027] / 2 jours
+@LOstinFilms 200 UCE1J3gCYA5bURadV-Kfeh7Q lostinfilms 1 | PfGrX2zecbY / We wish you a merry xmas! / 17 ans
+@DulacDistribution 200 UC7Gi9iRBplAbLvAHSBB7dQA Dulac Distribution 30 | QqDGQlSBaBY / UN MONDE ENTRE NOUS de Kohei Kadowaki | Bande-annonce (VF) / 2 semaines
+@TheJokersFilms 200 UCXmtohIiPCcbW0OJsEYYMpg The Jokers 30 | YJEPgWSCDBE / BOURREAU DES COEURS I Le 20 janvier au cinéma / 5 jours
+@CondorDistribution 200 UCLuGnNY8cOokcqJgPQPt1dA Condor Distribution 30 | 1D_yCDMCvTE / LE MIRACLE DE SAINT INCONNU - de Alaa Eddine Aljem - Bande Annonce VOSTF / 7 ans
+@OriginFilms 200 UCX5R-_DaidMIv3Hmp_FY5CQ Origin Films 30 | ZInajclzabw / Home Page Banner Video Loop v1 / 3 mois
+@ZinemaFR 404 -  0 | 
+@AppleTVFrance 404 -  0 | 
+@NewStoryDistribution 404 -  0 | 
+106 films, 54 avec bande-annonce, 75 avec résumé, 336 bandes-annonces
