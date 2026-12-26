@@ -23,17 +23,17 @@ export function modele(t) {
   const L = []; for (const w of m[0].split(/\s+/)) { const c = w.replace(/[(:,;].*$/, ""), fin = c !== w; if (!c || !/^[A-Z0-9]|^(?:i[PRM]\w+|mini|max|pro|ultra)$/.test(c) || /^\d+([.,]\d+)?\s?(€|%|W|Go|To)$/i.test(c) || L.length > 5) break; L.push(c); if (fin) break; }
   return /\d/.test(L.join(" ")) && L.length > 1 ? L.join(" ") : "";
 }
-const PRECIS = new Set("pro plus max ultra mini fe lite air se slim edge neo classic".split(" ")), HORS = /\b(logo|wordmark|icon|screenshot|store|shop|box|packaging|event|launch|advert|vs|and|with|case|cover|series|chip|teardown|ios|receipt|ad|poster)\b| & /i;
+const PRECIS = new Set("pro plus max ultra mini fe lite air se slim edge neo classic".split(" ")), HORS = /\b(logo|wordmark|icon|screenshot|store|shop|box|packaging|event|launch|advert|vs|and|with|case|cover|series|chip|teardown|ios|receipt|ad|poster|buttons?|control|acting|usb|left|right|side|test|screen|compare|selfie|front|camera of)\b| & /i;
 // Une photo n'est gardée que si son titre nomme exactement ce modèle, seul.
+const cles = nom => { const n = norm(nom).split(" "); return n.length > 2 && /^(samsung|google|apple|sony|xiaomi|fujifilm)$/.test(n[0]) ? n.slice(1) : n; };
 export function bonne(nom, titre) {
   const n = norm(nom).split(" "), brut = titre.replace(/^File:|\.\w+$/g, "").replace(/_/g, " "), t = norm(brut).split(" ");
-  const cles = n.length > 2 && /^(samsung|google|apple|sony|xiaomi|fujifilm)$/.test(n[0]) ? n.slice(1) : n;
-  return !HORS.test(brut) && cles.every(w => t.includes(w)) && t.every(w => !PRECIS.has(w) || n.includes(w));
+  return !HORS.test(brut) && cles(nom).every(w => t.includes(w)) && t.every(w => !PRECIS.has(w) || n.includes(w));
 }
 async function photo(nom) {
-  const u = "https://commons.wikimedia.org/w/api.php?" + new URLSearchParams({ action: "query", format: "json", formatversion: "2", generator: "search", gsrsearch: nom + " filetype:bitmap", gsrnamespace: "6", gsrlimit: "20", prop: "imageinfo", iiprop: "url|extmetadata", iiurlwidth: "250" });
+  const u = "https://commons.wikimedia.org/w/api.php?" + new URLSearchParams({ action: "query", format: "json", formatversion: "2", generator: "search", gsrsearch: `intitle:"${cles(nom).join(" ")}" filetype:bitmap`, gsrnamespace: "6", gsrlimit: "50", prop: "imageinfo", iiprop: "url|extmetadata", iiurlwidth: "250" });
   let r; for (let k = 0; k < 3; k++) { r = await fetch(u, { headers: { "user-agent": "InfosDuMonde/1.0 (photos libres de produits)" }, signal: AbortSignal.timeout(15000) }); if (r.status !== 429) break; await new Promise(z => setTimeout(z, Math.min(+r.headers.get("retry-after") || 5, 10) * 1000)); } if (!r.ok) throw new Error("HTTP " + r.status);
-  const P = ((await r.json()).query?.pages || []).sort((a, b) => a.index - b.index), p = P.find(p => bonne(nom, p.title)), i = p?.imageinfo?.[0], M = i?.extmetadata || {}, sans = x => String(x || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  const P = ((await r.json()).query?.pages || []).sort((a, b) => a.index - b.index), B = P.filter(p => bonne(nom, p.title)), p = B.find(p => /\b(rear|back)\b/i.test(p.title) && !/camera/i.test(p.title)) || B[0], i = p?.imageinfo?.[0], M = i?.extmetadata || {}, sans = x => String(x || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
   if (!i?.thumburl || !/^(cc|public domain|pd)/i.test(M.LicenseShortName?.value || "")) return null;
   return { i: i.thumburl, p: i.descriptionurl, a: sans(M.Artist?.value).slice(0, 60) || "auteur non précisé", l: M.LicenseShortName.value };
 }
