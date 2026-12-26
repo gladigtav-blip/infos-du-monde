@@ -1,0 +1,135 @@
+https://www.franceinfo.fr/sports/esport.rss
+   200
+   20
+   REPORTAGE. "C'est la m&#xEA;me ambiance qu'un match de foot"&#xA0;:  les finales de la Cou @Sun, 23 Aug 2026 09:31:47 +0200
+   "Dans un match, il y a vraiment tout qui s'entrem&#xEA;le" : la coupe du monde d'esport fa @Sun, 09 Aug 2026 22:27:02 +0200
+   "Il aime bien tout contr&#xF4;ler" : qui est Brice Masson, Fran&#xE7;ais favori de la Coup @Sat, 25 Jul 2026 14:20:45 +0200
+   On a rencontr&#xE9; les fans de Faker et T1 &#xE0; l'EWC 2026 @Fri, 17 Jul 2026 15:42:01 +0200
+   En immersion &#xE0; l'Esports World Cup avec des fans de la Karmine Corp @Thu, 16 Jul 2026 14:25:24 +0200
+https://www.lemonde.fr/e-sport/rss_full.xml
+   200
+   20
+   E-sport : l’équipe chinoise Bilibili Gaming sacrée champions du monde de « League of Legen @Sun, 15 Nov 2026 03:34:18 +0100
+   « On est encore au Moyen Age » : dans l’e-sport, les femmes en première ligne des violence @Wed, 07 Oct 2026 16:30:03 +0200
+   Esports World Cup : Emmanuel Macron et le prince saoudien côte à côte lors de la cérémonie @Mon, 24 Aug 2026 09:49:02 +0200
+   Emmanuel Macron et Mohammed Ben Salman ont clôturé l’Esports World Cup, symbole du « soft  @Mon, 24 Aug 2026 05:00:29 +0200
+   Esports World Cup : à Paris, les champions de jeux vidéo sur mobile très populaires en Asi @Sun, 09 Aug 2026 06:00:13 +0200
+https://dwh.lequipe.fr/api/edito/rss?path=/Esport/
+   200
+   50
+   La Karmine qualifiée pour les Mondiaux de LoL @Mon, 21 Dec 2026 11:30:00 +0100
+   Boaster, nouveau capitaine de Gentle Mates sur Valorant : « Signer pour ce club, c&#039;es @Mon, 07 Dec 2026 18:00:00 +0100
+   Faker, « Dieu » de League of Legends, trésor national en Corée du Sud, légende de l&#039;e @Wed, 02 Dec 2026 18:45:00 +0100
+   À Singapour, Vitality veut reconquérir le Major sur Counter-Strike @Wed, 02 Dec 2026 08:30:00 +0100
+   « Le moment ou jamais de jouer ensemble » : Zen, Vatira et Atow racontent leur arrivée dan @Thu, 26 Nov 2026 14:38:05 +0100
+https://www.team-aaa.com/rss/full.xml
+   200
+   20
+   Le mercato League of Legends de l'intersaison 2026-2027 : tous les transferts, toutes les  @Sat, 26 Dec 2026 19:40:38 +0100
+   LEC 2027 : rendez-vous le 15 janvier pour le coup d'envoi du Winter Split @Sat, 26 Dec 2026 17:38:00 +0100
+   VCT EMEA Kickoff 2027 : le suivi complet @Sat, 26 Dec 2026 17:37:48 +0100
+   Mercato CS2 : Team Spirit écarte zont1x de son roster CS2 avant la saison 2027 @Sat, 26 Dec 2026 17:34:30 +0100
+   Mercato CS2 : GenOne modifie son roster pour 2027 avec Ex3rcice, Chucky et JACKZ au coachi @Sat, 26 Dec 2026 16:01:00 +0100
+https://www.eclypsia.com/feed
+   200
+   50
+   Les caisses CS2 avec les meilleures collections de skins @Wed, 07 Oct 2026 06:05:57 +0000
+   L’économie des skins Valorant : ce que Riot a compris que les autres éditeurs ignorent @Wed, 09 Sep 2026 02:03:40 +0000
+   Esport jeux en ligne Europe : jeux majeurs, tournois, ligues et tendances du marché @Wed, 20 May 2026 10:04:04 +0000
+   Pourquoi la draft reste l’élément le plus décisif d’un match pro @Fri, 12 Dec 2025 13:22:05 +0000
+   Ce secret pour capturer Évoli dans Légendes Pokémon Z-A : deux spots incontournables pour  @Sun, 19 Oct 2025 05:02:00 +0000
+https://fr.ign.com/esport.xml
+   200
+   40
+   La société saoudienne RTS acquiert la totalité des parts d'EVO @Fri, 20 Feb 2026 14:08:14 +0000
+   Tout ce qu'il vous faut savoir à propos du Delta Force Invitational: Warfare 2025 @Thu, 04 Dec 2025 06:01:07 +0000
+   Gentle Mates &amp; Volvic, le partenariat esport 'inattendu' - Interview Brawks @Thu, 12 Jun 2025 08:55:48 +0000
+   La finale européenne de Summoners War: Sky Arena, c'est demain à Paris @Fri, 06 Oct 2023 09:30:07 +0000
+   Evo 2023 : Arc System Works prépare un panel « plein de surprises » @Wed, 26 Jul 2023 11:05:48 +0000
+https://www.geeknplay.fr/category/esport/feed/
+   200
+   10
+   Rainbow Six Siege &#8211; Gentle Mates se lance dans un nouveau défi avec un objectif fou  @Thu, 26 Nov 2026 18:51:11 +0000
+   Valorant &#8211; Un showmatch entre créateurs de contenus lancera les finales du VCT EMEA @Thu, 13 Aug 2026 18:25:02 +0000
+   PUBG: Battlegrounds &#8211; Coup d&#8217;envoi pour la Nations Cup 2026 @Fri, 26 Jun 2026 17:56:22 +0000
+   Sonic &#8211; Un tas d&#8217;annonces à l&#8217;occasion des 35 ans du hérisson bleu @Thu, 25 Jun 2026 18:44:25 +0000
+   2XKO &#8211; Le jeu de combat de Riot Games sera présent au MIXUP de Lyon en juin @Fri, 29 May 2026 23:12:04 +0000
+https://www.france-esports.org/feed/
+   200
+   10
+   COMMUNIQUE DE PRESSE &#8211; Women in Esports Camp 2026 @Wed, 19 Aug 2026 09:43:24 +0000
+   Annonce &#038; Inscription &#8211; Women in Esports Camp 2026 @Wed, 19 Aug 2026 09:16:50 +0000
+   Renouvellement du titre RNCP Animateur Esport @Mon, 13 Jul 2026 16:09:53 +0000
+   Trois nouveaux guides et une valeur sûre pour accompagner les organisateurs d’événements e @Tue, 09 Jun 2026 09:24:04 +0000
+   Ressources Associatives &#8211; Documents Types @Wed, 27 May 2026 23:13:57 +0000
+https://www.breakflip.com/feed
+   500
+   0
+https://www.dexerto.fr/feed/
+   200
+   50
+   Codes Eat 1 Million Cookies (Décembre 2026) @Fri, 25 Dec 2026 17:35:16 GMT
+   Top 7 des Noël de Harry Potter, du plus glaçant au plus joyeux @Fri, 25 Dec 2026 15:53:22 GMT
+   Pokémon Vents et Vagues pourrait bouleverser les combats sans abandonner le tour par tour @Fri, 25 Dec 2026 15:21:02 GMT
+   Toutes les scènes exclusives à la série Harry Potter, inventées rien que pour les épisodes @Fri, 25 Dec 2026 15:06:26 GMT
+   Codes My Oil Tycoon (Décembre 2026) @Fri, 25 Dec 2026 14:28:03 GMT
+https://www.esportnews.fr/rss
+   429
+   0
+https://www.esportnews.fr/rss.xml
+   429
+   0
+https://www.esportnews.fr/feed
+   429
+   0
+https://esportactu.fr/feed/
+   200
+   0
+https://pro-gamer.fr/feed/
+   403
+   0
+https://www.millenium.org/rss
+   404
+   0
+https://dotesports.com/feed
+   403
+   0
+https://esports.gg/feed/
+   200
+   10
+   The best CS2 skins released in 2026: Standout finishes for meta weapons @Sat, 26 Dec 2026 15:07:18 +0000
+   Overwatch Maximilien&#8217;s Vault shop rotation and skins explained @Fri, 25 Dec 2026 19:54:07 +0000
+   The best fighting game DLC characters of 2026: SF6, TEKKEN 8, FATAL FURY, and more @Fri, 25 Dec 2026 16:54:19 +0000
+   MLBB Friend Fest: How to get free Natan &#8220;Tempus Admiral&#8221; skin @Fri, 25 Dec 2026 15:02:28 +0000
+   MLBB Original Server patch 2.3.36 notes: New hero Dori, Nolan and Obsidia nerf @Fri, 25 Dec 2026 15:02:13 +0000
+https://esportsinsider.com/feed
+   200
+   10
+   Spirit drop zont1x again, leaving a four-man CS2 core weeks before PGL Bucharest @Sat, 26 Dec 2026 07:18:18 +0000
+   Gaules brings g3x back to CS2 as an academy that won&#8217;t block moves to bigger teams @Fri, 25 Dec 2026 07:18:13 +0000
+   Staehr leaves Astralis after one last PGL Bucharest event, leaving no Dane on the roster @Thu, 24 Dec 2026 07:18:16 +0000
+   LCK finds Dplus KIA operator in breach over unpaid wages and moves to sell its slot @Wed, 23 Dec 2026 07:18:18 +0000
+   100 Thieves sweep Fnatic in SEN City Classic final, ending rebuilt roster&#8217;s title ru @Tue, 22 Dec 2026 07:18:25 +0000
+https://www.sheepesports.com/feed
+   403
+   0
+https://www.sheepesports.com/fr/rss.xml
+   403
+   0
+https://lasource.gg/feed
+   404
+   0
+https://www.vakarm.net/news.rss
+   404
+   0
+https://www.vakarm.net/feed
+   404
+   0
+https://www.hltv.org/rss/news
+   200
+   10
+   Short news: Week 49 @Sat, 26 Dec 2026 17:57:00 GMT
+   Top 20 players of 2026: latto (17) @Sat, 26 Dec 2026 16:00:00 GMT
+   Top 20 players of 2026: Introduction @Sat, 26 Dec 2026 16:00:00 GMT
+   Top 20 players of 2026: xertioN (18) @Fri, 25 Dec 2026 16:00:00 GMT
+   Spirit bench zont1x @Fri, 25 Dec 2026 15:09:00 GMT
