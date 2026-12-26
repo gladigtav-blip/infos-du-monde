@@ -16,8 +16,34 @@ const payB=()=>{const p=nbB(plP),r=nbB(String(plR).replace("%",""));document.que
 let offres=@@OFFRES@@,offK="",offN=0,lisOffres=async()=>{};
 const offL=()=>(offres?.o||[]).filter(x=>url(x.u)&&Date.now()-Date.parse(x.d)<4*864e5);
 const ilya=d=>{const j=Math.round((new Date(auj()+"T00:00")-new Date(new Date(d).toDateString()))/864e5);return j<1?"aujourd'hui":j===1?"hier":`il y a ${j} jours`};
+// Dessin de l'objet, choisi d'après le titre. Les photos des médias leur appartiennent : elles ne sont pas reprises.
+const OBJ=[
+[/robot (laveur|aspirateur)|deebot|roborock|dreame/,'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="2.500"/><path d="M5 17.500h14"/>'],
+[/aspirateur|vacuum|dyson v/,'<path d="M8 3h5v7H8zM10.500 10v8M6 18h9l1 3H5zM13 5h3v3"/>'],
+[/air ?fryer|friteuse/,'<rect x="5" y="3" width="14" height="18" rx="4"/><path d="M5 11h14M10 15h4M10 7h4"/>'],
+[/cafetiere|machine a cafe|expresso/,'<path d="M5 8h12v7a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h2a2 2 0 0 1 0 5h-2M9 2v3M13 2v3"/>'],
+[/barre de son|soundbar/,'<rect x="2" y="9" width="20" height="6" rx="2"/><path d="M6 12h.01M10 12h4M18 12h.01"/>'],
+[/ecouteurs|earbuds|buds|airpods/,'<path d="M4 7a3 3 0 0 1 6 0v3H7a3 3 0 0 1-3-3zM10 7v12H7.500v-9M20 7a3 3 0 0 0-6 0v3h3a3 3 0 0 0 3-3zM14 7v12h2.500v-9"/>'],
+[/casque|headphone/,'<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5.500A1.500 1.500 0 0 1 4 18.500zM20 14h-3v6h1.500a1.500 1.500 0 0 0 1.500-1.500z"/>'],
+[/enceinte|jbl|ult tower|haut parleur/,'<rect x="6" y="2" width="12" height="20" rx="3"/><circle cx="12" cy="14.500" r="3.500"/><circle cx="12" cy="6.500" r="1.300"/>'],
+[/\btv\b|televiseur|oled evo|mini led/,'<rect x="2" y="4" width="20" height="13" rx="1.500"/><path d="M8 21h8M12 17v4"/>'],
+[/vpn|antivirus|mots? de passe|nordpass/,'<path d="M12 2.500l8 3v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10v-6zM8.500 12l2.500 2.500 4.500-5"/>'],
+[/batterie externe|powerbank/,'<rect x="6" y="3" width="12" height="18" rx="2.500"/><path d="M13 7.500L10 12.500h4l-3 5"/>'],
+[/chargeur/,'<path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/>'],
+[/carte graphique|geforce rtx|radeon/,'<path d="M3 4v17M3 7h18v10H3"/><circle cx="9" cy="12" r="2.700"/><circle cx="16" cy="12" r="2.700"/>'],
+[/laptop|pc portable|macbook|omnibook|ordinateur|chromebook/,'<path d="M5 5h14v11H5zM2 19.500h20"/>'],
+[/tablette|\bipad\b|galaxy tab/,'<rect x="4" y="2.500" width="16" height="19" rx="2"/><path d="M11 18.500h2"/>'],
+[/montre|watch|garmin/,'<circle cx="12" cy="12" r="6"/><path d="M9 6.500L9.500 2h5l.5 4.500M9 17.500l.5 4.500h5l.5-4.500M12 9v3l2 1.500"/>'],
+[/instax|appareil photo|camera|gopro|objectif/,'<path d="M3 7h4l1.500-3h7L17 7h4v13H3z"/><circle cx="12" cy="13" r="4"/>'],
+[/trottinette/,'<path d="M8 4h3l5 13M8 17h8"/><circle cx="6" cy="18.500" r="2.500"/><circle cx="18" cy="18.500" r="2.500"/>'],
+[/\bvelo/,'<circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-8h5l3 8M10 8l3 8H6M9 6h3"/>'],
+[/ps5|ps6|playstation|xbox|nintendo|switch|manette|console/,'<path d="M7 7h10a5 5 0 0 1 5 6l-.7 3.500a2.500 2.500 0 0 1-4.400 1L15 15H9l-1.900 2.500a2.500 2.500 0 0 1-4.400-1L2 13a5 5 0 0 1 5-6zM8 9.500v3M6.500 11h3M16 11h.01"/>'],
+[/lego|jouet/,'<path d="M3 9h18v11H3zM6 9V5.500h4V9M14 9V5.500h4V9"/>'],
+[/forfait|\besim\b|carte sim|\b5g\b/,'<path d="M6 2.500h8l4 4v15H6zM9 12h6v6H9z"/>'],
+[/smartphone|iphone|pixel|galaxy s|redmi|poco|telephone/,'<rect x="6" y="2" width="12" height="20" rx="2.500"/><path d="M11 18.500h2"/>']];
+const ETIQ='<path d="M3 3h8l10 10-8 8L3 11zM7.500 7.500h.01"/>',objet=t=>{const n=norm(t).replace(/[^a-z0-9]+/g," ");return`<span class="obj" aria-hidden="true"><svg viewBox="0 0 24 24">${(OBJ.find(o=>o[0].test(n))||[0,ETIQ])[1]}</svg></span>`};
 function blocOffres(){const T=offL(),K=Object.keys(BP).filter(k=>T.some(x=>x.k===k));if(offK&&!K.includes(offK))offK="";const L=offK?T.filter(x=>x.k===offK):T,n=offN?L.length:6;
- return`<section id="off"><h2>Les offres du moment</h2>${T.length?`<p class="note">Repérées par des médias, surtout en high-tech et électroménager. Une offre peut être terminée ou son prix avoir changé. Ces médias peuvent toucher une commission sur vos achats.</p>${K.length>1?`<div class="sp" role="group" aria-label="Thème des offres" style="--k:#0a4bd6">${[["","Tout"],...K.map(k=>[k,BP[k]])].map(([k,t])=>`<button data-off="${k}" aria-pressed="${k===offK}">${t}</button>`).join("")}</div>`:""}<div class="list">${L.slice(0,n).map(x=>`<a class="li2" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><b>${esc(x.t)}</b><small>${esc(x.s)}, ${ilya(x.d)}</small></a>`).join("")}</div>${L.length>n?`<button class="more" data-offn="1">Voir les ${L.length-n} autres offres</button>`:""}`:`<p class="note">${SITE?"Aucune offre récente pour le moment.":"Les offres relevées pour cette version datent de plus de quatre jours. Elles seront renouvelées toutes seules sur le site."}</p>`}</section>`}
+ return`<section id="off"><h2>Les offres du moment</h2>${T.length?`<p class="note">Repérées par des médias, surtout en high-tech et électroménager. Une offre peut être terminée ou son prix avoir changé. Ces médias peuvent toucher une commission sur vos achats.</p>${K.length>1?`<div class="sp" role="group" aria-label="Thème des offres" style="--k:#0a4bd6">${[["","Tout"],...K.map(k=>[k,BP[k]])].map(([k,t])=>`<button data-off="${k}" aria-pressed="${k===offK}">${t}</button>`).join("")}</div>`:""}<div class="list">${L.slice(0,n).map(x=>`<a class="li2 ofr" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${objet(x.t)}<span><b>${esc(x.t)}</b><small>${esc(x.s)}, ${ilya(x.d)}</small></span></a>`).join("")}</div>${L.length>n?`<button class="more" data-offn="1">Voir les ${L.length-n} autres offres</button>`:""}`:`<p class="note">${SITE?"Aucune offre récente pour le moment.":"Les offres relevées pour cette version datent de plus de quatre jours. Elles seront renouvelées toutes seules sur le site."}</p>`}</section>`}
 const majO=()=>{const e=$("off");if(tab==="plans"&&e)e.outerHTML=blocOffres()};
 function pagePlans(){lisOffres();return blocSoldes()+blocOffres()+`<h2>Calculer le prix après réduction</h2><div class="co2 cal"><label>Prix affiché (€)<input id="plp" inputmode="decimal" autocomplete="off" value="${esc(plP)}" placeholder="80"></label><b aria-hidden="true">−</b><label>Réduction (%)<input id="plx" inputmode="decimal" autocomplete="off" value="${esc(plR)}" placeholder="30"></label></div><div class="redu" role="group" aria-label="Réductions courantes">${[10,20,30,40,50,70].map(n=>`<button data-red="${n}" aria-pressed="${nbB(String(plR).replace("%",""))===n}">${n} %</button>`).join("")}</div><div id="ply" class="ply" role="status">${payB()}</div>
  `+`<h2>Comparer le prix d'un produit</h2><input class="vs" id="plq" type="search" value="${esc(plQ)}" placeholder="Nom du produit" aria-label="Nom du produit"><div id="plc">${cherB()}</div>
