@@ -60,6 +60,10 @@ https://www.lemonde.fr/sport/rss_full.xml|Le Monde|sport|a
 https://www.lefigaro.fr/rss/figaro_sport.xml|Le Figaro|sport|a
 https://www.ouest-france.fr/rss/sport|Ouest-France|sport|a
 https://www.rts.ch/sport/?format=rss/news|RTS|sport|m
+https://www.team-aaa.com/rss/full.xml|Team aAa|esport|a
+https://dwh.lequipe.fr/api/edito/rss?path=/Esport/|L'Équipe|esport|a
+https://www.lemonde.fr/e-sport/rss_full.xml|Le Monde|esport|a
+https://www.franceinfo.fr/sports/esport.rss|franceinfo|esport|a
 https://www.francetvinfo.fr/environnement.rss|franceinfo|climat|a
 https://www.lemonde.fr/climat/rss_full.xml|Le Monde|climat|a
 https://www.20minutes.fr/feeds/rss-planete.xml|20 Minutes|climat|a
@@ -89,9 +93,11 @@ const paris = (t, o) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Par
 export const jourP = t => paris(t, { dateStyle: "short" }), heureP = t => paris(t, { timeStyle: "short" });
 
 // Lieux reconnus dans les titres : villes françaises, puis pays, capitales et grandes villes du monde.
-const FR = { "Paris": [48.86, 2.35], "Lyon": [45.76, 4.84], "Marseille": [43.3, 5.37], "Toulouse": [43.6, 1.44], "Bordeaux": [44.84, -.58], "Lille": [50.63, 3.06], "Nantes": [47.22, -1.55], "Rennes": [48.11, -1.68], "Strasbourg": [48.57, 7.75], "Montpellier": [43.61, 3.88], "Grenoble": [45.19, 5.72], "Rouen": [49.44, 1.1], "Reims": [49.26, 4.03], "Dijon": [47.32, 5.04], "Brest": [48.39, -4.49], "Le Havre": [49.49, .11], "Saint-Étienne": [45.44, 4.39], "Toulon": [43.12, 5.93], "Clermont-Ferrand": [45.78, 3.08], "Limoges": [45.83, 1.26], "Perpignan": [42.7, 2.9], "Bayonne": [43.49, -1.47], "Metz": [49.12, 6.18], "Nancy": [48.69, 6.18], "Caen": [49.18, -.37], "Amiens": [49.89, 2.3], "Orléans": [47.9, 1.9], "Le Mans": [48, .2], "Angers": [47.47, -.55], "Poitiers": [46.58, .34], "La Rochelle": [46.16, -1.15], "Ajaccio": [41.93, 8.74], "Bastia": [42.7, 9.45], "Corse": [42.15, 9.1], "Calais": [50.95, 1.86], "Lorient": [47.75, -3.37], "Troyes": [48.3, 4.07], "Auxerre": [47.8, 3.57], "Annecy": [45.9, 6.13], "Chambéry": [45.57, 5.92], "Nîmes": [43.84, 4.36], "Avignon": [43.95, 4.81], "Cannes": [43.55, 7.02], "Saint-Ouen": [48.91, 2.33], "Bretagne": [48.2, -2.9], "Normandie": [49, .2], "Alsace": [48.3, 7.4], "Savoie": [45.5, 6.5] };
+const FR = { "Paris": [48.86, 2.35], "Lyon": [45.76, 4.84], "Marseille": [43.3, 5.37], "Toulouse": [43.6, 1.44], "Bordeaux": [44.84, -.58], "Lille": [50.63, 3.06], "Nantes": [47.22, -1.55], "Rennes": [48.11, -1.68], "Strasbourg": [48.57, 7.75], "Montpellier": [43.61, 3.88], "Grenoble": [45.19, 5.72], "Rouen": [49.44, 1.1], "Reims": [49.26, 4.03], "Dijon": [47.32, 5.04], "Brest": [48.39, -4.49], "Le Havre": [49.49, .11], "Saint-Étienne": [45.44, 4.39], "Toulon": [43.12, 5.93], "Clermont-Ferrand": [45.78, 3.08], "Limoges": [45.83, 1.26], "Perpignan": [42.7, 2.9], "Bayonne": [43.49, -1.47], "Metz": [49.12, 6.18], "Nancy": [48.69, 6.18], "Caen": [49.18, -.37], "Amiens": [49.89, 2.3], "Orléans": [47.9, 1.9], "Le Mans": [48, .2], "Angers": [47.47, -.55], "Poitiers": [46.58, .34], "La Rochelle": [46.16, -1.15], "Ajaccio": [41.93, 8.74], "Bastia": [42.7, 9.45], "Corse": [42.15, 9.1], "Calais": [50.95, 1.86], "Lorient": [47.75, -3.37], "Troyes": [48.3, 4.07], "Auxerre": [47.8, 3.57], "Annecy": [45.9, 6.13], "Chambéry": [45.57, 5.92], "Nîmes": [43.84, 4.36], "Avignon": [43.95, 4.81], "Cannes": [43.55, 7.02], "Saint-Ouen": [48.91, 2.33], "Bretagne": [48.2, -2.9], "Normandie": [49, .2], "Alsace": [48.3, 7.4], "Savoie": [45.5, 6.5], "Hauts-de-France": [50, 2.8], "Grand Est": [48.7, 5.6], "Île-de-France": [48.7, 2.5], "Occitanie": [43.7, 2.1], "Nouvelle-Aquitaine": [45.2, .2], "Pays de la Loire": [47.5, -.8], "Auvergne": [45.7, 3.2], "Bourgogne": [47.2, 4.4], "Provence": [43.7, 5.9], "Finistère": [48.3, -4], "Morbihan": [47.8, -2.8], "Côtes-d'Armor": [48.4, -2.9], "Ille-et-Vilaine": [48.1, -1.6], "Loire-Atlantique": [47.3, -1.7], "Vendée": [46.7, -1.3], "Gironde": [44.8, -.6], "Dordogne": [45.1, .7], "Pyrénées-Atlantiques": [43.3, -.8], "Haute-Garonne": [43.4, 1.2], "Hérault": [43.6, 3.4], "Gard": [44, 4.2], "Aude": [43.1, 2.4], "Bouches-du-Rhône": [43.5, 5.1], "Alpes-Maritimes": [43.9, 7.2], "Vaucluse": [44, 5.2], "Isère": [45.3, 5.6], "Haute-Savoie": [46, 6.4], "Puy-de-Dôme": [45.8, 3.1], "Ardèche": [44.8, 4.4], "Drôme": [44.7, 5.2], "Bas-Rhin": [48.7, 7.6], "Haut-Rhin": [47.9, 7.3], "Moselle": [49, 6.6], "Meurthe-et-Moselle": [48.8, 6.2], "Vosges": [48.2, 6.4], "Doubs": [47.2, 6.4], "Seine-Saint-Denis": [48.9, 2.5], "Hauts-de-Seine": [48.8, 2.2], "Val-de-Marne": [48.8, 2.5], "Yvelines": [48.8, 1.8], "Essonne": [48.5, 2.2], "Seine-et-Marne": [48.6, 3], "Seine-Maritime": [49.6, 1], "Pas-de-Calais": [50.5, 2.3], "Dunkerque": [51.02, 2.37], "Mulhouse": [47.75, 7.34], "Besançon": [47.24, 6.02], "Pau": [43.3, -.37], "Quimper": [48, -4.1], "Saint-Malo": [48.65, -2.02] };
 const ALIAS = { US: ["Etats Unis", "Trump", "Washington", "Maison Blanche", "Wall Street", "Fed", "NBA", "NFL", "Californie", "Texas", "Floride", "Los Angeles", "Chicago", "Silicon Valley", "americain", "americains", "americaine"], GB: ["Royaume Uni", "Angleterre", "britannique", "britanniques", "Premier League", "Ecosse"], RU: ["Moscou", "Poutine", "Kremlin", "russe", "russes"], UA: ["Kiev", "Zelensky", "ukrainien", "ukrainiens", "ukrainienne"], IL: ["Tel Aviv", "Netanyahou", "israelien", "israeliens", "israelienne"], PS: ["Gaza", "Hamas", "Cisjordanie", "palestinien", "palestiniens"], CN: ["Pekin", "Shanghai", "chinois", "chinoise"], IR: ["Teheran", "iranien", "iranienne"], DE: ["Berlin", "Bundesliga", "allemand", "allemande"], ES: ["Madrid", "Barcelone", "espagnol", "espagnole", "Real Madrid"], IT: ["Rome", "italien", "italienne", "Serie A"], VA: ["Vatican", "pape"], KP: ["Coree du Nord", "Pyongyang"], KR: ["Coree du Sud"], CD: ["RDC", "Kinshasa"], CF: ["Centrafrique"], AE: ["Dubai", "Abou Dhabi"], JP: ["japonais", "japonaise"], CA: ["Quebec", "Montreal", "Ottawa", "canadien"], LB: ["Hezbollah"], BE: ["belge", "belges"], CH: ["Geneve", "suisses"], SY: ["Damas", "syrien"], TR: ["turc", "turque", "Erdogan"], IN: ["indien", "indienne"], BR: ["bresilien", "bresilienne"], NL: ["neerlandais"], PL: ["polonais"], TW: ["taiwanais"] };
 const MOTSFR = /\b(france|francais|francaise|francaises|macron|elysee|matignon|assemblee nationale|senat|sncf|ratp|edf|insee|hexagone|bercy|top 14|ligue 1|ligue 2|xv de france|bleus|cac 40|bourse de paris|premier ministre francais|securite sociale|livret a|smic|medef|cgt|cfdt|rassemblement national|insoumis|prefet|prefecture|gendarmes?|melenchon|bardella|le pen|carrefour|leclerc|renault|peugeot|stellantis|airbus|totalenergies|bouygues|psg|om|ol)\b/;
+// Clubs, joueurs et ligues qui rangent une information d'esport du côté France.
+const CLUBSFR = /\b(karmine|kc|kcorp|vitality|gentle mates|solary|mandatory|ldlc|zyb|galions|joblife|lfl|zywoo|kameto|zerator|gamers assembly)\b/;
 const AMBIGU = new Set(["nice", "tours", "maurice", "dominique", "man", "sal", "split", "gan", "grenade", "jersey", "tete"]);
 const REGION = { Europe: "Europe", Afrique: "Afrique", Asie: "Asie", "Océanie": "Océanie", "Moyen-Orient": "Moyen-Orient" };
 export function lieux(geo) {
@@ -117,14 +123,14 @@ export function situe(titre, L) {
 // Deux titres qui partagent l'essentiel de leurs mots racontent la même information.
 const mots = t => new Set(norm(t).split(" ").filter(m => m.length > 3));
 const proche = (a, b) => { let n = 0; for (const m of a) if (b.has(m)) n++; return n >= 4 && n / Math.min(a.size, b.size) > .6; };
-const PUB = /\b(bon plan|bons plans|code promo|promo|soldes|horoscope|mots croises|sudoku|quiz|publi|en direct sur quelle chaine|loto|euromillions|investingpro)\b/;
+const PUB = /\b(bon plan|bons plans|code promo|promo|soldes|horoscope|mots croises|sudoku|quiz|publi|en direct sur quelle chaine|loto|euromillions|investingpro|coin master|boutique fortnite|tours gratuits)\b/;
 const MAX = 24;
 
 export function range(lus, geo, now = Date.now()) {
   const J = jourP(now), L = lieux(geo), out = {}, vus = new Set();
   for (const { f, items } of lus) for (const a of items) {
     if (a.t > now + 6e5 || jourP(a.t) !== J || PUB.test(norm(a.titre))) continue;
-    const g = situe(a.titre, L), z = f.z === "f" ? "f" : f.z === "m" ? "m" : g.fr && !g.mo ? "f" : g.mo && !g.fr ? "m" : g.fr ? "f" : f.t === "actualite" ? "f" : "fm";
+    const g = situe(a.titre, L); if (f.t === "esport" && CLUBSFR.test(norm(a.titre))) g.fr = true; const z = f.t === "esport" && g.fr ? "fm" : f.z === "f" ? "f" : f.z === "m" ? "m" : g.fr && !g.mo ? "f" : g.mo && !g.fr ? "m" : g.fr ? "f" : f.t === "actualite" ? "f" : "fm";
     if (f.t === "actualite" && f.z === "a" && !g.fr && !g.mo) continue;
     for (const c of z) {
       const cle = (c === "f" ? "france" : "monde") + "-" + f.t, u = a.url.replace(/[?#].*$/, ""), id = c + u; if (vus.has(id)) continue;
@@ -137,7 +143,7 @@ export function range(lus, geo, now = Date.now()) {
   for (const [k, l] of Object.entries(out)) {
     l.sort((a, b) => b.t - a.t); const garde = [], par = {};
     // Au plus 6 titres par média, pour garder des sources variées.
-    for (const a of l) { if (garde.length >= MAX || (par[a.source] || 0) >= 6) continue; const m = mots(a.titre); if (garde.some(b => proche(m, b.m))) continue; par[a.source] = (par[a.source] || 0) + 1; garde.push({ ...a, m }); }
+    for (const a of l) { if (garde.length >= MAX || (par[a.source] || 0) >= (k.endsWith("-esport") ? 18 : 6)) continue; const m = mots(a.titre); if (garde.some(b => proche(m, b.m))) continue; par[a.source] = (par[a.source] || 0) + 1; garde.push({ ...a, m }); }
     live[k] = { at, items: garde.map(({ m, t, ...a }) => a) };
   }
   return { maj: at, jour: J, live };
