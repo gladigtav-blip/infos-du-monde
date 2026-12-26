@@ -133,18 +133,18 @@ export function situe(titre, L) {
 const mots = t => new Set(norm(t).split(" ").filter(m => m.length > 3));
 const proche = (a, b) => { let n = 0; for (const m of a) if (b.has(m)) n++; return n >= 4 && n / Math.min(a.size, b.size) > .6; };
 const PUB = /\b(bon plan|bons plans|code promo|promo|soldes|horoscope|mots croises|sudoku|quiz|publi|en direct sur quelle chaine|loto|euromillions|investingpro|coin master|boutique fortnite|tours gratuits)\b/;
-const MAX = 24;
+const MAX = 24, MINI = 8, VEILLE = 3; // Après minuit, les titres des trois jours précédents complètent un thème jusqu'à MINI.
 
 export function range(lus, geo, now = Date.now()) {
   const J = jourP(now), L = lieux(geo), out = {}, vus = new Set();
   for (const { f, items } of lus) for (const a of items) {
-    if (a.t > now + 6e5 || jourP(a.t) !== J || PUB.test(norm(a.titre))) continue;
+    if (a.t > now + 6e5 || jourP(a.t) < jourP(now - VEILLE * 864e5) || PUB.test(norm(a.titre))) continue;
     const g = situe(a.titre, L); if (f.t === "esport" && CLUBSFR.test(norm(a.titre))) g.fr = true; const z = f.t === "esport" && g.fr ? "fm" : f.z === "f" ? "f" : f.z === "m" ? "m" : g.fr && !g.mo ? "f" : g.mo && !g.fr ? "m" : g.fr ? "f" : f.t === "actualite" ? "f" : "fm";
     if (f.t === "actualite" && f.z === "a" && !g.fr && !g.mo) continue;
     for (const c of z) {
       const cle = (c === "f" ? "france" : "monde") + "-" + f.t, u = a.url.replace(/[?#].*$/, ""), id = c + u; if (vus.has(id)) continue;
       const l = c === "f" ? g.F : g.M;
-      (out[cle] ??= []).push({ id: cle + "-" + Math.abs([...u].reduce((h, x) => (h * 31 + x.charCodeAt(0)) | 0, 7)).toString(36), titre: a.titre.slice(0, 220), resume: "", lieu: l?.n || (c === "f" ? "France" : "Monde"), region: c === "f" ? "France" : l?.region || "Monde", lat: l?.lat ?? null, lon: l?.lon ?? null, date: J, heure: heureP(a.t), source: f.s, url: a.url, t: a.t });
+      (out[cle] ??= []).push({ id: cle + "-" + Math.abs([...u].reduce((h, x) => (h * 31 + x.charCodeAt(0)) | 0, 7)).toString(36), titre: a.titre.slice(0, 220), resume: "", lieu: l?.n || (c === "f" ? "France" : "Monde"), region: c === "f" ? "France" : l?.region || "Monde", lat: l?.lat ?? null, lon: l?.lon ?? null, date: jourP(a.t), heure: heureP(a.t), source: f.s, url: a.url, t: a.t });
       vus.add(id);
     }
   }
@@ -152,7 +152,7 @@ export function range(lus, geo, now = Date.now()) {
   for (const [k, l] of Object.entries(out)) {
     l.sort((a, b) => b.t - a.t); const garde = [], par = {};
     // Au plus 6 titres par média, pour garder des sources variées.
-    for (const a of l) { if (garde.length >= MAX || (par[a.source] || 0) >= (k.endsWith("-esport") ? 18 : 6)) continue; const m = mots(a.titre); if (garde.some(b => proche(m, b.m))) continue; par[a.source] = (par[a.source] || 0) + 1; garde.push({ ...a, m }); }
+    for (const a of l) { if (garde.length >= (a.date === J ? MAX : MINI) || (par[a.source] || 0) >= (k.endsWith("-esport") ? 18 : 6)) continue; const m = mots(a.titre); if (garde.some(b => proche(m, b.m))) continue; par[a.source] = (par[a.source] || 0) + 1; garde.push({ ...a, m }); }
     live[k] = { at, items: garde.map(({ m, t, ...a }) => a) };
   }
   return { maj: at, jour: J, live };
