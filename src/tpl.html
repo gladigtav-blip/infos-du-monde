@@ -20,9 +20,7 @@ h1{font-size:clamp(25px,7.4vw,32px);line-height:1.05;font-weight:800;margin:0;le
 #go{flex:none;min-height:44px;border:0;border-radius:22px;padding:0 18px;background:var(--on);color:var(--c);font-weight:600}
 #go:disabled{opacity:.7}
 .map{position:relative;aspect-ratio:900/350;max-width:1000px;margin:10px auto 0}
-.map svg{width:100%;height:100%;display:block}.map>svg path{fill:var(--land)}.map.fr{aspect-ratio:auto;max-width:none}.map.met>svg path{fill:#d5dae2;stroke:#fff;stroke-width:1.5}
-.cf{max-width:min(420px,88vw);margin:auto}.cf svg{height:auto}.cf path{fill:#e8ebf0;stroke:#fff;stroke-width:2.5;stroke-linejoin:round}.cf path[data-rg]{fill:color-mix(in srgb,var(--b) var(--p),#fff);cursor:pointer}.cf path.on{fill:var(--ink)!important}.cf circle{fill:#fff}.cf text{font:800 19px Figtree,system-ui,sans-serif;text-anchor:middle;fill:var(--ink)}.cf g{pointer-events:none}
-.rgs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:10px calc(50% - 50vw) 0;padding:2px max(16px,50vw - 50%)}.map .rgs button{position:static;flex:none;display:flex;align-items:center;gap:7px;width:auto;height:44px;margin:0;padding:0 15px;border:1.5px solid var(--line);border-radius:22px;font-weight:600;font-size:15px}.rgs small{color:var(--soft);font-size:14px}.map .rgs [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.rgs [aria-pressed=true] small{color:#fff}
+.map svg{width:100%;height:100%;display:block}.map>svg path{fill:var(--land)}.map.met>svg path{fill:#d5dae2;stroke:#fff;stroke-width:1.5}
 .map button{position:absolute;width:32px;height:32px;margin:-16px;border:0;background:none;padding:0;display:grid;place-items:center}
 .map i{width:13px;height:13px;border-radius:50%;background:var(--b);box-shadow:0 0 0 4px color-mix(in srgb,var(--b) 25%,transparent)}
 .map .on i{width:19px;height:19px}.map i.n,.map .on i.n{width:25px;height:25px;display:grid;place-items:center;font:800 14px/1 Figtree,system-ui,sans-serif;color:var(--c)}
@@ -171,12 +169,6 @@ const stories=()=>(tab==="tout"?all():[tab]).flatMap(t=>get(t).items.map((x,i)=>
 function art(x){const u=url(x.url);return `<article id="${esc(x.id)}" class="${sel===x.id?"on":""}" style="--k:${col(x.t)}"><p class="k"><i></i><b>${esc(x.lieu||x.region)}</b> ${tab==="tout"?esc(name(x.t))+", ":""}aujourd'hui${/^\d\d:\d\d$/.test(x.heure||"")?" à "+x.heure:""}</p><h3>${esc(x.titre)}</h3>${x.resume?`<p>${esc(x.resume)}</p>`:""}${u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Lire sur ${esc(x.source)}</a>`:`<p class="note">Source : ${esc(x.source)}</p>`}</article>`}
 function idx(x){const n=/^\s*[-−–]/.test(x.var),u=url(x.url),s=`${esc(x.lieu)}, séance du ${esc(day(x.date))}, ${ouvert(x.nom)}`;return `<div class="ix"><b>${esc(x.nom)}</b><span>${esc(x.niveau)}</span><small>${s}${u?`, <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(x.source)}</a>`:""}</small><em class="${n?"d":""}">${esc(x.var)}</em></div>`}
 // Carte de France : chaque région se colore selon son nombre d'informations et sert de filtre.
-let regF="";const cx2=document.createElement("canvas").getContext("2d"),FRP=FR.map(r=>[r[0],new Path2D(r[1])]),regM={};
-function regionDe(x){if(x.lat==null||x.lon==null||!isFinite(x.lat)||!isFinite(x.lon))return"";const k=x.lat+","+x.lon;if(k in regM)return regM[k];const X=(+x.lon+10.5)*900/26,Y=(51.6-x.lat)/.107*5.2;
- // Une ville côtière peut tomber juste hors du tracé simplifié : on cherche alors tout autour.
- for(const d of[0,3,6,10])for(let a=0;a<(d?8:1);a++){const r=FRP.find(r=>cx2.isPointInPath(r[1],X+d*Math.cos(a*Math.PI/4),Y+d*Math.sin(a*Math.PI/4)));if(r)return regM[k]=r[0]}return regM[k]=""}
-const carteFr=N=>{const m=Math.max(1,...Object.values(N)),L=Object.keys(N).sort((a,b)=>N[b]-N[a]||a.localeCompare(b,"fr"));
- return`<div class="cf"><svg viewBox="176 0 530 508" aria-hidden="true">${FR.map(r=>`<path d="${r[1]}" ${N[r[0]]?`data-rg="${esc(r[0])}" style="--p:${Math.round(22+48*N[r[0]]/m)}%"`:""} class="${r[0]===regF?"on":""}"/>`).join("")}${FR.filter(r=>N[r[0]]).map(r=>`<g class="${r[0]===regF?"on":""}"><circle cx="${r[2]}" cy="${r[3]}" r="17"/><text x="${r[2]}" y="${r[3]+6.5}">${N[r[0]]}</text></g>`).join("")}</svg></div><div class="rgs" role="group" aria-label="Région"><button data-rg="" aria-pressed="${!regF}">Toute la France</button>${L.map(n=>`<button data-rg="${esc(n)}" aria-pressed="${n===regF}">${esc(n)}<small>${N[n]}</small></button>`).join("")}</div>`};
 function draw(){
  const plus=tab==="voyage",own=tab.startsWith("t-");
  document.body.dataset.t=plus||NOM[tab]?tab:own?"autre":"tout";
@@ -191,14 +183,12 @@ function draw(){
  $("carte").hidden=true;vfait=null;
  let S=stories();
  const fr=sc==="france",seen={},one={};
-const R=fr&&tab!=="bourse"&&tab!=="meteo"&&!(estS(tab)&&sv==="sp")?S.map(x=>({x,r:regionDe(x)})).filter(o=>o.r):[],N={};for(const o of R)N[o.r]=(N[o.r]||0)+1;if(regF&&!N[regF])regF="";
- const D=S.filter(x=>x.lat!=null&&x.lon!=null&&isFinite(x.lat)&&isFinite(x.lon)&&(tab!=="tout"||q||!one[x.t]&&(one[x.t]=1))).map(x=>({x,l:fr?(+x.lon+10.5)/.26:(+x.lon+180)/3.6,p:fr?(51.6-x.lat)/.107:(84-x.lat)/1.4})).filter(d=>d.l>1&&d.l<99&&d.p>1&&d.p<99);
+ const D=fr?[]:S.filter(x=>x.lat!=null&&x.lon!=null&&isFinite(x.lat)&&isFinite(x.lon)&&(tab!=="tout"||q||!one[x.t]&&(one[x.t]=1))).map(x=>({x,l:(+x.lon+180)/3.6,p:(84-x.lat)/1.4})).filter(d=>d.l>1&&d.l<99&&d.p>1&&d.p<99);
  // Un point regroupe les informations d'un même endroit et indique leur nombre ; chaque toucher ouvre la suivante.
  for(const d of D)(seen[Math.round(d.l/3)+"/"+Math.round(d.p/4)]??=[]).push(d);
- $("map").className="map"+(fr?" fr":"");
- if(tab!=="meteo"&&(fr?!R.length:tab==="esport"&&!D.length))$("map").style.display="none";
- $("map").innerHTML=(fr?carteFr(N):`<svg viewBox="0 0 900 350" aria-hidden="true"><path d="${LAND}"/></svg>`)+(fr?[]:Object.values(seen)).map(g=>{const c=g.findIndex(d=>d.x.id===sel),n=g[(c+1)%g.length].x;return `<button data-go="${esc(n.id)}" class="${c>=0?"on":""}" aria-label="${g.length>1?g.length+" informations, ouvrir : ":""}${esc(n.titre)}" style="left:${g[0].l}%;top:${g[0].p}%"><i class="${g.length>1?"n":""}">${g.length>1?g.length:""}</i></button>`}).join("");
- if(regF)S=R.filter(o=>o.r===regF).map(o=>o.x);
+ $("map").className="map";
+ if(tab!=="meteo"&&(fr||tab==="esport"&&!D.length))$("map").style.display="none";
+ $("map").innerHTML=fr?"":`<svg viewBox="0 0 900 350" aria-hidden="true"><path d="${LAND}"/></svg>`+Object.values(seen).map(g=>{const c=g.findIndex(d=>d.x.id===sel),n=g[(c+1)%g.length].x;return `<button data-go="${esc(n.id)}" class="${c>=0?"on":""}" aria-label="${g.length>1?g.length+" informations, ouvrir : ":""}${esc(n.titre)}" style="left:${g[0].l}%;top:${g[0].p}%"><i class="${g.length>1?"n":""}">${g.length>1?g.length:""}</i></button>`}).join("");
  const mt=tab==="meteo"?meteo():null,mo=mom??moment0();
  const sm=tab==="meteo"?semaine():null,JR=sm?[...new Set(sm.villes.flatMap(([,l])=>l.map(x=>x[0])))].filter(x=>x>auj()).sort().slice(0,7):[],js=JR.includes(jsel)?jsel:"",jx=$("jj").scrollLeft;
  $("jj").hidden=!JR.length;$("jj").innerHTML=JR.length?["",...JR].map(d=>`<button data-jour="${d}" aria-pressed="${d===js}">${d?jc(d).replace(" ","<b>")+"</b>":"Auj.<b>"+ +auj().slice(8)+"</b>"}</button>`).join(""):"";$("jj").scrollLeft=jx;
@@ -390,10 +380,9 @@ function scene3d(fr){
  el.onpointerleave=e=>{if(!drag&&e.pointerType==="mouse")montre(null)};
  tour();
 }
-document.addEventListener("click",e=>{const b=e.target.closest?.("[data-rg]");if(!b)return;const n=b.dataset.rg,x=document.querySelector(".rgs")?.scrollLeft||0;regF=n===regF?"":n;draw();const L=document.querySelector(".rgs"),c=L?.querySelector("[aria-pressed=true]");if(c){L.scrollLeft=x;if(c.offsetLeft<x||c.offsetLeft+c.offsetWidth>x+L.clientWidth)L.scrollLeft=c.offsetLeft-60;c.focus({preventScroll:true})}});
 document.addEventListener("click",e=>{const b=e.target.closest?.("[data-bv]");if(!b)return;bv=b.dataset.bv;draw();document.querySelector(`[data-bv="${bv}"]`)?.focus({preventScroll:true})});
 let moved=true,der="tout";
-function to(h){const m=/^(france|monde)(?:-(.+))?$/.exec(h||""),t0=m?m[2]||"tout":h,vp=/^voyage-([A-Z]{2})$/.exec(t0),t=vp?"voyage":t0;if(m)sc=m[1];else sc=load("sc","france")==="monde"?"monde":"france";save("sc",sc);if(t!==tab||sc!=="france")regF="";if(t!==tab){moved=true;ssp="";sv="act"}msg="";if(t==="meteo"&&!m)sc="france";tab=t==="voyage"||all().includes(t)?t:"tout";pays=tab==="voyage"&&vp&&vrai(vp[1])?vp[1]:"";if(tab!=="voyage"&&!estS(tab))der=tab;sel="";draw();plan()}
+function to(h){const m=/^(france|monde)(?:-(.+))?$/.exec(h||""),t0=m?m[2]||"tout":h,vp=/^voyage-([A-Z]{2})$/.exec(t0),t=vp?"voyage":t0;if(m)sc=m[1];else sc=load("sc","france")==="monde"?"monde":"france";save("sc",sc);if(t!==tab){moved=true;ssp="";sv="act"}msg="";if(t==="meteo"&&!m)sc="france";tab=t==="voyage"||all().includes(t)?t:"tout";pays=tab==="voyage"&&vp&&vrai(vp[1])?vp[1]:"";if(tab!=="voyage"&&!estS(tab))der=tab;sel="";draw();plan()}
 function go(s,t){const h=/^voyage/.test(t)?t:s+(t==="tout"?"":"-"+t);if(location.hash.slice(1)===h)to(h);else location.hash=h;scrollTo(0,0)}
 let attente=0;
 function plan(ms=1200){clearTimeout(attente);attente=setTimeout(()=>{
