@@ -53,6 +53,8 @@ nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--lin
 #nav{display:flex;gap:4px;max-width:1100px;margin:auto;overflow-x:auto;scrollbar-width:none;padding:6px 10px}
 #nav button{flex:none;min-height:44px;border:0;border-radius:22px;background:none;padding:0 13px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:7px}
 #nav [aria-current]{background:#e6e9ee}
+#nav #rgb{position:sticky;right:-10px;margin-left:auto;width:52px;padding:0;justify-content:center;border-radius:0;background:linear-gradient(90deg,transparent,var(--bg) 10px)}#rgb svg,#rgd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#rgd{width:min(440px,100vw - 24px);max-height:min(760px,100dvh - 24px);padding:0;border:0;border-radius:20px;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain;user-select:none;-webkit-user-select:none}#rgd::backdrop{background:#10121680}#rgd h2{margin:18px 18px 2px}#rgd>p{margin:0 18px 8px;font-size:15px;color:var(--soft)}#rgl{list-style:none;margin:0;padding:0 10px}#rgl li{display:grid;grid-template-columns:44px minmax(0,1fr) 44px 44px;align-items:center;min-height:50px;border-bottom:1px solid var(--line);background:var(--bg);font-weight:700}#rgl li.d{background:#e6e9ee;border-radius:10px}#rgl i{display:grid;place-items:center;height:48px;color:var(--soft);cursor:grab;touch-action:none}#rgl button{width:44px;height:48px;padding:0;border:0;background:none;display:grid;place-items:center}#rgl button:disabled{opacity:.25}#rgd footer{position:sticky;bottom:0;display:flex;justify-content:space-between;gap:10px;padding:12px 18px;background:var(--bg)}#rgd footer button{min-height:46px;padding:0 18px;border:1.5px solid var(--line);border-radius:23px;background:none;font-weight:700}#rgd footer #rgf{background:var(--on);border-color:var(--on);color:#fff}
 .more{border:0;background:none;padding:0;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 @media(min-width:800px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:42px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -119,6 +121,7 @@ nav.niv{top:-55px}#sc button{min-height:54px}#fr{display:grid;grid-template-colu
 <div class="head"><div><h1>Infos du monde</h1><p id="maj"></p></div><button id="go">Actualiser</button></div>
 <div class="jj" id="jj" role="group" aria-label="Jour" hidden></div><div id="mom" role="group" aria-label="Moment de la journée" hidden></div><div class="map" id="map"></div><div id="carte" hidden></div><p id="msg" role="status"></p></div></div>
 <main class="w"><div class="tools" id="tools"><input id="q" type="search" placeholder="Rechercher" aria-label="Rechercher dans les informations"><select id="reg" aria-label="Région"></select></div><div id="out"></div></main>
+<dialog id="rgd" aria-labelledby="rgt"><h2 id="rgt">Ranger les thèmes</h2><p>Glissez une ligne par sa poignée, ou utilisez les flèches.</p><ul id="rgl"></ul><footer><button id="rgo">Ordre d'origine</button><button id="rgf">Terminé</button></footer></dialog>
 <script type="application/json" id="geo">@@GEO@@</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 <script>
@@ -165,6 +168,12 @@ let mom=null,jsel="",auto=load("auto",true),stop=false,vuA="",essai={},jour=auj(
 const col=t=>COL[t]||COL.autre;
 const url=u=>/^https:\/\//.test(u||"")?u:"";
 const match=o=>(sc==="france"||!reg||o.region===reg)&&(!q||norm(Object.values(o).join(" ")).includes(norm(q)));
+// Ordre des thèmes choisi par la personne, gardé sur son appareil et commun à France et Monde.
+let ordre=load("ordre",[]);if(!Array.isArray(ordre))ordre=[];
+const rangs=()=>{const L=["tout",...all("france").filter(t=>!estS(t))],O=ordre.filter((t,i)=>L.includes(t)&&ordre.indexOf(t)===i);return[...O,...L.filter(t=>!O.includes(t))]},nomR=t=>t==="tout"?"Tout":name(t);
+const IRG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4"/></svg>',FLE=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+function listeR(){const L=rangs();$("rgl").innerHTML=L.map((t,i)=>`<li data-r="${esc(t)}"><i aria-hidden="true">${FLE("M5 9h14M5 15h14")}</i><span>${esc(nomR(t))}</span><button data-rm="-1" aria-label="Monter ${esc(nomR(t))}" ${i?"":"disabled"}>${FLE("M12 19V5M6 11l6-6 6 6")}</button><button data-rm="1" aria-label="Descendre ${esc(nomR(t))}" ${i<L.length-1?"":"disabled"}>${FLE("M12 5v14M6 13l6 6 6-6")}</button></li>`).join("");$("rgo").disabled=!ordre.length}
+function poseR(L){ordre=L;save("ordre",ordre);listeR();moved=true;draw()}
 const stories=()=>(tab==="tout"?all():[tab]).flatMap(t=>get(t).items.map((x,i)=>({...x,t,id:t+"-"+i}))).filter(match).sort((a,b)=>String(b.heure||"").localeCompare(String(a.heure||"")));
 function art(x){const u=url(x.url);return `<article id="${esc(x.id)}" class="${sel===x.id?"on":""}" style="--k:${col(x.t)}"><p class="k"><i></i><b>${esc(x.lieu||x.region)}</b> ${tab==="tout"?esc(name(x.t))+", ":""}aujourd'hui${/^\d\d:\d\d$/.test(x.heure||"")?" à "+x.heure:""}</p><h3>${esc(x.titre)}</h3>${x.resume?`<p>${esc(x.resume)}</p>`:""}${u?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Lire sur ${esc(x.source)}</a>`:`<p class="note">Source : ${esc(x.source)}</p>`}</article>`}
 function idx(x){const n=/^\s*[-−–]/.test(x.var),u=url(x.url),s=`${esc(x.lieu)}, séance du ${esc(day(x.date))}, ${ouvert(x.nom)}`;return `<div class="ix"><b>${esc(x.nom)}</b><span>${esc(x.niveau)}</span><small>${s}${u?`, <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(x.source)}</a>`:""}</small><em class="${n?"d":""}">${esc(x.var)}</em></div>`}
@@ -176,7 +185,7 @@ function draw(){
  $("fr").hidden=plus;$("nav").hidden=plus||estS(tab);$("sc").parentNode.classList.toggle("niv",!plus);
  $("fr").innerHTML=Object.keys(LIEU).map(s=>`<button data-sc="${s}" ${s===sc?'aria-current="true"':""}>${LIEU[s]}</button>`).join("");
  const sx=$("nav").scrollLeft;
- $("nav").innerHTML=[["tout","Tout"],...all().filter(t=>!estS(t)).map(t=>[t,name(t)])].map(([t,n])=>`<button data-tab="${esc(t)}" ${t===tab?'aria-current="page"':""} style="--k:${COL.autre}">${esc(n)}</button>`).join("");
+ $("nav").innerHTML=rangs().filter(t=>t!=="meteo"||sc==="france").map(t=>[t,nomR(t)]).map(([t,n])=>`<button data-tab="${esc(t)}" ${t===tab?'aria-current="page"':""} style="--k:${COL.autre}">${esc(n)}</button>`).join("")+`<button id="rgb" aria-label="Ranger les thèmes" title="Ranger les thèmes">${IRG}</button>`;
  $("nav").scrollLeft=sx;const cu=$("nav").querySelector("[aria-current]");if(moved&&cu)$("nav").scrollLeft=cu.offsetLeft-$("nav").offsetLeft-($("nav").clientWidth-cu.offsetWidth)/2;moved=false;
  $("map").hidden=plus;$("map").style.display=plus?"none":"";
  if(plus){$("jj").hidden=$("mom").hidden=$("go").hidden=true;$("tools").style.display="none";$("maj").textContent=pays&&geo().p[pays]?geo().p[pays].n:"Choisissez une destination";$("msg").textContent=pays?(geo().p[pays].v.length?geo().p[pays].v.length>1?"Touchez une ville pour la choisir.":"":""):"Ou touchez un pays sur la carte.";garde3d();fin3d();drawVoyage();return}
@@ -433,6 +442,15 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  else if(d.del){mine=mine.filter(m=>slug(m)!==d.del);for(const s in LIEU)delete live[s+"-"+d.del];save("themes",mine);save("live",live);go(sc,"tout")}
  else if(b.id==="au"){auto=!auto;save("auto",auto);stop=false;draw()}
  else if(b.id==="go")refresh(tab,true)});
+$("nav").addEventListener("click",e=>{if(!e.target.closest("#rgb"))return;listeR();$("rgd").showModal();$("rgd").scrollTop=0});
+// Toucher à côté ferme l'écran, mais pas un glissement qui se termine dehors.
+let fondR=false;$("rgd").addEventListener("pointerdown",e=>{const q=$("rgd").getBoundingClientRect();fondR=e.target===$("rgd")&&(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)});
+$("rgd").addEventListener("click",e=>{const b=e.target.closest("button");if(b?.id==="rgf"||fondR&&e.target===$("rgd"))return $("rgd").close();if(!b)return;if(b.id==="rgo")return poseR([]);
+ const L=rangs(),t=b.closest("li").dataset.r,i=L.indexOf(t),j=i+ +b.dataset.rm;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];poseR(L);const li=$("rgl").children[j];(li.querySelector(`[data-rm="${b.dataset.rm}"]:enabled`)||li.querySelector("button:enabled"))?.focus()});
+// Glisser : ce sont les lignes voisines qui se déplacent autour de celle que l'on tient.
+$("rgl").addEventListener("pointerdown",e=>{const h=e.target.closest("i"),li=h?.closest("li");if(!li)return;e.preventDefault();h.setPointerCapture(e.pointerId);li.classList.add("d");
+ h.onpointermove=m=>{const p=li.previousElementSibling,n=li.nextElementSibling,mi=x=>{const q=x.getBoundingClientRect();return q.top+q.height/2};if(p&&m.clientY<mi(p))li.after(p);else if(n&&m.clientY>mi(n))li.before(n);const D=$("rgd"),q=D.getBoundingClientRect();if(m.clientY<q.top+50)D.scrollTop-=10;else if(m.clientY>q.bottom-110)D.scrollTop+=10};
+ h.onpointerup=h.onpointercancel=()=>{h.onpointermove=h.onpointerup=h.onpointercancel=null;poseR([...$("rgl").children].map(x=>x.dataset.r))}});
 $("reg").innerHTML=`<option value="">Partout</option>`+REG.map(r=>`<option>${r}</option>`).join("");
 $("q").addEventListener("input",e=>{q=e.target.value.trim();draw()});
 $("out").addEventListener("change",e=>{if(e.target.id==="vs"){vsem=e.target.value;save("ville",vsem);if(jsel){sel="";msg=""}draw();$("vs")?.focus()}});
