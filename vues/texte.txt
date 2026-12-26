@@ -1,0 +1,5 @@
+EURONEXT:WPEA  §iShares MSCI World Swap PEA UCITS ETF Accum- EUR 7,238 D EUR +2,312 +46,93% Tout l'historique 1D 1W 1M 3M 1Y 5Y Tout 
+AMEX:VTI  §Vanguard Morningstar Total Stock Market ETF 364,72 D USD +307,32 +535,40% Tout l'historique 1D 1W 1M 3M 1Y 5Y Tout 
+EURONEXT:ESE  §BNP Paribas Easy S&P 500 UCITS ETF EUR 35,1363 D EUR +15,0851 +75,23% Cinq dernières années 1D 1W 1M 3M 1Y 5Y Tout 
+NASDAQ:BND  §Vanguard Total Bond Market ETF 70,76 D USD −4,73 −6,27% Tout l'historique 1D 1W 1M 3M 1Y 5Y Tout 
+EURONEXT:ETZ  §BNP Paribas Easy Stoxx Europe 600 UCITS ETF Act C EUR 21,840 D EUR +7,865 +56,29% Cinq dernières années 1D 1W 1M 3M 1Y 5Y Tout 
