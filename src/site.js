@@ -1,7 +1,8 @@
 // --- Version site web : tout ce qui passait par Claude est remplacé par des services publics ---
 if(SITE){
 const plusVieux=(t,m)=>!t||Date.now()-Date.parse(t)>m*6e4;
-const js=async u=>{const r=await fetch(u);if(!r.ok)throw new Error("HTTP "+r.status);return r.json()};
+// Une demande restée sans réponse (téléphone mis en veille, réseau coupé) est abandonnée après 15 secondes.
+const js=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15e3);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(t)}};
 async function lisInfos(){const r=await js("data/infos.json?"+Math.floor(Date.now()/6e4));if(!r?.live||!r.maj)throw new Error("format");for(const s in LIEU)for(const t of["tout",...Object.keys(NOM)])if(t!=="meteo")live[s+"-"+t]={at:r.maj,items:(r.live[s+"-"+t]?.items||[]).filter(x=>x&&x.titre&&url(x.url)).map(x=>({...x,resume:x.resume||""})),idx:[]}}
 const wmo=c=>c<2?"soleil":c===2?"eclaircies":c===3?"couvert":c<50?"brume":c<70||c>=80&&c<83?"pluie":c<80||c<87?"neige":"orage";
 const OM="https://api.open-meteo.com/v1/forecast?timezone=Europe%2FParis&forecast_days=8&daily=temperature_2m_min,temperature_2m_max,weather_code,precipitation_sum",OMS="Open-Meteo",OMU="https://open-meteo.com/";
@@ -10,8 +11,12 @@ async function lisMeteo(){const N=Object.keys(VILLE),r=[].concat(await js(OM+"&h
  const cartes=r.map((v,i)=>[N[i],[9,15,21].map(h=>[Math.round(v.hourly.temperature_2m[h]),wmo(v.hourly.weather_code[h])])]),mx=r.map((v,i)=>[N[i],Math.round(v.daily.temperature_2m_max[0]),wmo(v.daily.weather_code[0])]).sort((a,b)=>a[1]-b[1]),ou=k=>mx.filter(x=>x[2]===k).map(x=>x[0]),L=(a,t)=>a.length?` ${t} ${a.length>6?"dans une grande partie du pays, dont ":"à "}${a.slice(0,6).join(", ")}.`:"";
  live["france-meteo"]={at:new Date().toISOString(),items:[],met:{date:J,resume:`Températures maximales de ${mx[0][1]} °C à ${mx[0][0]} à ${mx[mx.length-1][1]} °C à ${mx[mx.length-1][0]}.${L(ou("pluie"),"Pluie attendue")}${L(ou("neige"),"Neige possible")}${L(ou("orage"),"Risque d'orage")}`,source:OMS,url:OMU,cartes,sourceVilles:OMS,urlVilles:OMU,vigilance:[],bulletin:"",jours:[]}};
  live["france-semaine"]={fait:J,source:OMS,url:OMU,villes:r.map((v,i)=>[N[i],jours(v.daily)])}}
-refresh=async function(t){if(busy)return;busy=sc+"-"+t;essai[busy]=Date.now();msg="";draw();
- try{await(t==="meteo"?lisMeteo():lisInfos());save("live",live);stop=false}catch{msg=navigator.onLine===false?"Vous êtes hors connexion. Les dernières informations reçues restent affichées.":"Les informations n'ont pas pu être actualisées. Vous pouvez réessayer."}
+// Quand la personne touche « Actualiser », la page dit toujours ce qui a été trouvé.
+const heure=t=>new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"});let vuT=0;
+refresh=async function(t,main){if(busy)return;const k=busy=sc+"-"+t,avant=new Set(stories().map(x=>x.url)),debut=Date.now();essai[k]=debut;msg="";vuA="";draw();
+ try{await(t==="meteo"?lisMeteo():lisInfos());save("live",live);stop=false;
+  if(main){await new Promise(r=>setTimeout(r,Math.max(0,600-Date.now()+debut)));vuA=k;clearTimeout(vuT);vuT=setTimeout(()=>{vuA="";draw()},4e3);
+   if(sc+"-"+tab===k){const n=stories().filter(x=>!avant.has(x.url)).length;msg=t==="meteo"?`Prévisions vérifiées à ${heure(Date.now())}.`:n?`${n} nouvelle${n>1?"s":""} information${n>1?"s":""} ajoutée${n>1?"s":""}.`:`Rien de nouveau pour le moment. Les médias ont été consultés à ${heure(live[k]?.at||Date.now())}, et le seront encore automatiquement dans l'heure.`}}}catch{msg=navigator.onLine===false?"Vous êtes hors connexion. Les dernières informations reçues restent affichées.":"Les informations n'ont pas pu être actualisées. Vous pouvez réessayer."}
  busy="";draw();plan()};
 // Cours de bourse : tableau de TradingView, chargé seulement si la personne le demande.
 const TVM=[["Indices",[["FOREXCOM:SPXUSD","S&P 500"],["FOREXCOM:NSXUSD","Nasdaq 100"],["FOREXCOM:DJI","Dow Jones"],["INDEX:NKY","Nikkei 225"],["INDEX:DEU40","DAX"],["FOREXCOM:UKXGBP","FTSE 100"]]],["Devises et matières premières",[["FX:EURUSD","Euro / dollar"],["FX:EURGBP","Euro / livre"],["TVC:GOLD","Or"],["TVC:UKOIL","Pétrole Brent"],["BITSTAMP:BTCUSD","Bitcoin"]]]];

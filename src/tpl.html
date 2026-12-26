@@ -161,7 +161,7 @@ const name=t=>NOM[t]||mine.find(m=>slug(m)===t)||"";
 const auj=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 // N'affiche que les informations datées du jour ; les cours de bourse restent ceux de la dernière séance.
 const L0=(t,s=sc)=>live[s+"-"+t],get=(t,s=sc)=>{const l=L0(t,s)||{},d=DATA[s][t]||{},vu={};return{items:[...(l.items||[]),...(d.items||[])].filter(x=>x.date===auj()&&!vu[x.url]&&(vu[x.url]=1)),idx:l.idx?.length&&l.at>BASE?l.idx:SITE?[]:d.idx||[]}};
-let mom=null,jsel="",auto=load("auto",true),stop=false,essai={},jour=auj();
+let mom=null,jsel="",auto=load("auto",true),stop=false,vuA="",essai={},jour=auj();
 const col=t=>COL[t]||COL.autre;
 const url=u=>/^https:\/\//.test(u||"")?u:"";
 const match=o=>(sc==="france"||!reg||o.region===reg)&&(!q||norm(Object.values(o).join(" ")).includes(norm(q)));
@@ -196,8 +196,8 @@ function draw(){
  if(tab==="meteo"){$("map").className="map met";$("map").innerHTML=`<svg viewBox="173 0 536 520" aria-hidden="true">${FR.map(r=>`<path d="${r[1]}"/>`).join("")}</svg>`+(js?sm.villes.map(([n,l])=>[n,l.find(x=>x[0]===js)]).filter(([n,x])=>VILLE[n]&&x).map(([n,x])=>`<button data-ville="${esc(n)}" class="${sel===n?"on":""}" aria-label="${esc(n)}, ${CIEL[x[3]][0]}, ${x[1]} à ${x[2]} degrés" style="left:${((VILLE[n][1]+10.5)*900/26-173)/5.36}%;top:calc(${(51.6-VILLE[n][0])/.107}% + ${DEC[n]||0}px)"><b>${ico(x[3])}${x[2]}°</b></button>`).join(""):(mt?.cartes||[]).filter(([n,c])=>VILLE[n]&&c[mo]).map(([n,c])=>`<button data-ville="${esc(n)}" class="${sel===n?"on":""}" aria-label="${esc(n)}, ${CIEL[c[mo][1]][0]}, ${c[mo][0]} degrés" style="left:${((VILLE[n][1]+10.5)*900/26-173)/5.36}%;top:calc(${(51.6-VILLE[n][0])/.107}% + ${DEC[n]||0}px)"><b>${ico(c[mo][1],mo===2)}${c[mo][0]}°</b></button>`).join(""))}
  const L=L0(tab),cur=!plus&&L&&L.at>BASE;
  $("maj").textContent=plus?"Vos thèmes":LIEU[sc]+", "+(cur?"mis à jour le "+when(L.at):own||jour!=="2026-12-26"?"mise à jour à faire":"mis à jour le 26 décembre");
- $("go").hidden=plus;$("go").disabled=!!busy;$("go").textContent=busy===sc+"-"+tab?"Recherche…":"Actualiser";
- $("msg").textContent=busy?`Recherche des informations du jour : ${LIEU[busy.split("-")[0]]}, ${name(busy.replace(/^\w+-/,""))}. Cela peut prendre une minute ou plus.`:msg||(plus?"":tab==="meteo"?(js?`Températures maximales prévues ${jl(js)}. Touchez une ville pour ses 7 jours.`:mt?"Prévisions du jour. Touchez une ville pour voir son nom.":""):SITE?"Titres du jour publiés par les médias. Ouvrez un article pour le lire à la source.":"Informations du jour, résumées par Claude à partir du web : vérifiez à la source.");
+ $("go").hidden=plus;$("go").disabled=!!busy;$("go").textContent=busy===sc+"-"+tab?"Recherche…":SITE&&vuA===sc+"-"+tab?"Actualisé ✓":"Actualiser";
+ $("msg").textContent=busy&&SITE?"Recherche des dernières informations…":busy?`Recherche des informations du jour : ${LIEU[busy.split("-")[0]]}, ${name(busy.replace(/^\w+-/,""))}. Cela peut prendre une minute ou plus.`:msg||(plus?"":tab==="meteo"?(js?`Températures maximales prévues ${jl(js)}. Touchez une ville pour ses 7 jours.`:mt?"Prévisions du jour. Touchez une ville pour voir son nom.":""):SITE?"Titres du jour publiés par les médias. Ouvrez un article pour le lire à la source.":"Informations du jour, résumées par Claude à partir du web : vérifiez à la source.");
  $("tools").hidden=plus;$("tools").style.display=plus||mt!==null||tab==="meteo"?"none":"";$("reg").hidden=fr;$("tools").style.gridTemplateColumns=fr?"minmax(0,1fr)":"";
  garde3d();let h="";
  if(tab==="meteo")h=pageMeteo(mt,sm,JR);
@@ -432,7 +432,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  else if(d.bf){bf=d.bf;draw();const n=document.querySelector(".bf");if(n&&n.getBoundingClientRect().top<0)n.scrollIntoView();document.querySelector(`.bf [data-bf="${bf}"]`)?.focus({preventScroll:true})}
  else if(d.del){mine=mine.filter(m=>slug(m)!==d.del);for(const s in LIEU)delete live[s+"-"+d.del];save("themes",mine);save("live",live);go(sc,"tout")}
  else if(b.id==="au"){auto=!auto;save("auto",auto);stop=false;draw()}
- else if(b.id==="go")refresh(tab)});
+ else if(b.id==="go")refresh(tab,true)});
 $("reg").innerHTML=`<option value="">Partout</option>`+REG.map(r=>`<option>${r}</option>`).join("");
 $("q").addEventListener("input",e=>{q=e.target.value.trim();draw()});
 $("out").addEventListener("change",e=>{if(e.target.id==="vs"){vsem=e.target.value;save("ville",vsem);if(jsel){sel="";msg=""}draw();$("vs")?.focus()}});
