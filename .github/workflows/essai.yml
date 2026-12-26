@@ -1,14 +1,10 @@
-name: Essai des graphiques
-on: { push: { branches: [essai], paths: [".github/**", "scripts/**", "src/**"] } }
-permissions: { contents: write }
+name: Essai des bons plans
+on: { push: { branches: [essai], paths: [".github/**", "scripts/**"] } }
+permissions: { contents: read }
 jobs:
   essai:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: node scripts/construire.mjs && node scripts/actualites.mjs
-      - run: npm i --no-save playwright-core@1.56 >/dev/null && node scripts/essai.cjs
-      - run: |
-          git config user.name Claude; git config user.email noreply@anthropic.com
-          git add -f vues && git commit -qm "Vues d'essai" && git push -q origin HEAD:essai
+      - run: node scripts/offres.mjs
