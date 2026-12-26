@@ -7,6 +7,4 @@ jobs:
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
-      - run: PHOTOS=30 timeout 150 node scripts/offres.mjs
-      - run: |
-          node -e '(async()=>{const o=JSON.parse(require("fs").readFileSync("site/data/offres.json"));for(const x of o.o)if(x.ph){const r=await fetch(x.ph.i,{headers:{"user-agent":"InfosDuMonde/1.0 (photos libres de produits)"}});if(r.ok)x.ph.d="data:"+r.headers.get("content-type")+";base64,"+Buffer.from(await r.arrayBuffer()).toString("base64")}console.log("JSON "+JSON.stringify(o))})()'
+      - run: node scripts/debug.mjs
