@@ -7,7 +7,7 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - run: node scripts/construire.mjs
+      - run: node scripts/construire.mjs && node scripts/actualites.mjs
       - run: npm i --no-save playwright-core@1.56 >/dev/null && node scripts/essai.cjs
       - run: |
           git config user.name Claude; git config user.email noreply@anthropic.com

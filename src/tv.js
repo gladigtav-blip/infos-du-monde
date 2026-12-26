@@ -12,4 +12,5 @@ module.exports={date:'2026-12-26',src:'Comparevite',u:'https://comparevite.com/s
 ['hiver','biathlon',"L'Équipe, Eurosport",1],
 ['hiver','championnats du monde de ski',''],['hiver','ski alpin','Eurosport, HBO Max'],
 ['golf','majeurs|pga tour','Canal+'],['hockey','nhl','beIN SPORTS'],['mma','ufc','RMC Sport'],['usfoot','super bowl',"L'Équipe, beIN SPORTS",1],['usfoot','play-offs|finales de conference','beIN SPORTS'],['usfoot','nfl','']
-].map(x=>[x[0],x[1],x[2],x[3]||0])};
+].map(x=>[x[0],x[1],x[2],x[3]||0,
+['lol','lec|lfl','OTP (Twitch et YouTube)',1],['valo','emea|tournois mondiaux','VALORANT_fr (Twitch et YouTube)',1]])};

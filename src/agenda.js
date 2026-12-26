@@ -323,6 +323,123 @@ golf|2027-05-20|2027-05-23|Tournois majeurs : Championnat de la PGA|Frisco, Éta
 golf|2027-06-17|2027-06-20|Tournois majeurs : US Open|Pebble Beach, États-Unis||m
 golf|2027-07-15|2027-07-18|Tournois majeurs : The Open|St Andrews, Écosse||fm|1
 golf|2027-08-26|2027-08-29|PGA Tour : finale (Tour Championship)|Atlanta, États-Unis||m
+# Riot Games, via Strafe https://www.strafe.com/news/read/riot-reveals-schedule-for-the-first-three-weeks-of-the-2027-lec-winter-split/
+lol|2027-01-15||LEC : Team Vitality - GIANTX|Berlin|17:00|fm
+lol|2027-01-15||LEC : Movistar KOI - Karmine Corp|Berlin|19:15|fm
+lol|2027-01-16||LEC : Shifters - Natus Vincere|Berlin|17:00|m
+lol|2027-01-16||LEC : G2 Esports - Team Heretics|Berlin|19:15|m
+lol|2027-01-17||LEC : GIANTX - SK Gaming|Berlin|17:00|m
+lol|2027-01-17||LEC : Karmine Corp - Fnatic|Berlin|19:15|fm
+lol|2027-01-18||LEC : Team Heretics - Shifters|Berlin|17:00|m
+lol|2027-01-18||LEC : Fnatic - Movistar KOI|Berlin|19:15|m
+lol|2027-01-21||LEC : Shifters - SK Gaming|Berlin|17:00|m
+lol|2027-01-21||LEC : Natus Vincere - GIANTX|Berlin|19:15|m
+lol|2027-01-22||LEC : Team Vitality - Fnatic|Berlin|17:00|fm
+lol|2027-01-22||LEC : SK Gaming - Karmine Corp|Berlin|19:15|fm
+lol|2027-01-23||LEC : GIANTX - G2 Esports|Berlin|17:00|m
+lol|2027-01-23||LEC : Team Heretics - Movistar KOI|Berlin|19:15|m
+lol|2027-01-24||LEC : SK Gaming - Natus Vincere|Berlin|14:00|m
+lol|2027-01-24||LEC : Fnatic - Shifters|Berlin|16:15|m
+lol|2027-01-24||LEC : Movistar KOI - Team Vitality|Berlin|18:30|fm
+lol|2027-01-25||LEC : G2 Esports - Shifters|Berlin|17:00|m
+lol|2027-01-25||LEC : Karmine Corp - Team Heretics|Berlin|19:15|fm
+lol|2027-01-28||LEC : Team Vitality - G2 Esports|Berlin|17:00|fm
+lol|2027-01-28||LEC : Fnatic - Team Heretics|Berlin|19:15|m
+lol|2027-01-29||LEC : Shifters - Team Vitality|Berlin|17:00|fm
+lol|2027-01-29||LEC : GIANTX - Movistar KOI|Berlin|19:15|m
+lol|2027-01-30||LEC : SK Gaming - Fnatic|Berlin|17:00|m
+lol|2027-01-30||LEC : Natus Vincere - Karmine Corp|Berlin|19:15|fm
+lol|2027-01-31||LEC : GIANTX - Shifters|Berlin|14:00|m
+lol|2027-01-31||LEC : Movistar KOI - Natus Vincere|Berlin|16:15|m
+lol|2027-01-31||LEC : G2 Esports - Fnatic|Berlin|18:30|m
+lol|2027-02-01||LEC : Team Heretics - SK Gaming|Berlin|17:00|m
+lol|2027-02-01||LEC : Karmine Corp - GIANTX|Berlin|19:15|fm
+# U.GG https://u.gg/lol/news/lec-2027-schedule
+lol|2027-02-27|2027-03-13|LEC : phase finale|Berlin||fm
+lol|2027-03-14||LEC : finale du Winter Split|Berlin||fm|g
+# Team aAa https://www.team-aaa.com/fr/actualite/lfl-2027-format-a-seize-equipes-open-qualifiers-des-janvier-et-barrages-a-chaque-split_137918
+lol|2027-01-16|2027-01-17|LFL : premières qualifications ouvertes|France||f
+lol|2027-01-23|2027-01-24|LFL : secondes qualifications ouvertes|France||f
+# LoLNow https://lolnow.gg/lol-tournament-calendar/
+lol|2027-01-23|2027-03-14|LCS (États-Unis) : Lock-In|États-Unis||m
+lol|2027-01-23|2027-03-14|CBLOL (Brésil) : coupe|São Paulo||m
+lol|2027-02-19|2027-03-14|LCP (Asie-Pacifique) : premier split|Asie-Pacifique||m
+# vlr.gg https://www.vlr.gg/event/3176/vct-2027-emea-kickoff
+valo|2027-01-14||VCT EMEA : Mix My Miks - Gentle Mates|Berlin||fm
+valo|2027-01-14||VCT EMEA : Mandatory - Galatasaray|Berlin||fm
+valo|2027-01-15||VCT EMEA : Team Heretics - Barça eSports|Berlin||m
+valo|2027-01-15||VCT EMEA : Fnatic - BBL Esports|Berlin||m
+valo|2027-01-16||VCT EMEA : entrée en jeu de Team Vitality|Berlin||fm
+valo|2027-01-17||VCT EMEA : entrée en jeu de Karmine Corp|Berlin||fm
+valo|2027-02-07||VCT EMEA : finale du Kickoff|Berlin||fm
+# Strafe https://www.strafe.com/news/read/valorant-vct-2027-explained-format-schedule-open-qualifiers-prize-money-and-locations/
+valo|2027-02-20|2027-03-07|Tournois mondiaux : Masters de Séoul|Séoul||fm|g
+valo|2027-06-05|2027-06-20|Tournois mondiaux : Masters de Valence|Valence, Espagne||fm|g
+valo|2027-09-16|2027-10-10|Tournois mondiaux : Champions, le championnat du monde|Austin, États-Unis||fm|g
+# ESTNN https://estnn.com/esports-calendar-2027/
+valo|2027-01-11|2027-01-31|Autres ligues VCT : Kickoff Pacifique|Bangkok||m
+valo|2027-01-14|2027-01-31|Autres ligues VCT : Kickoff Chine|Hangzhou||m
+valo|2027-04-29|2027-05-23|Autres ligues VCT : coupes régionales|Varsovie, Mexico, Manille et Wuhan||m
+# esports.gg https://esports.gg/guides/counter-strike-2/cs2-events-schedule-2027-results/
+cs|2027-01-14|2027-01-24|BLAST : Bounty Winter|Malte||m
+cs|2027-01-17|2027-01-24|PGL : Bucarest|Bucarest||m
+cs|2027-01-27|2027-02-07|ESL et IEM : IEM Cracovie|Cracovie||m|g
+cs|2027-02-13|2027-02-21|PGL : Cluj-Napoca|Cluj-Napoca, Roumanie||m
+cs|2027-03-06|2027-03-14|ESL et IEM : ESL Pro League, saison 25|Stockholm||m
+cs|2027-03-20|2027-03-28|PGL : Lodz|Lodz, Pologne||m
+cs|2027-03-22|2027-03-28|BLAST : Open Singapour|Singapour||m
+cs|2027-04-05|2027-04-11|ESL et IEM : IEM États-Unis|États-Unis||m
+cs|2027-05-03|2027-05-09|ESL et IEM : IEM Rio|Rio de Janeiro||m
+cs|2027-05-31|2027-06-20|Majors : Major de Buenos Aires|Buenos Aires||fm|g
+cs|2027-07-20|2027-08-01|Coupe du monde d'esport : tournoi Counter-Strike|Riyad||m
+cs|2027-08-04|2027-08-15|ESL et IEM : IEM Cologne|Cologne||m|g
+cs|2027-09-25|2027-10-03|ESL et IEM : ESL Pro League, saison 26|Europe||m
+cs|2027-10-09|2027-10-17|PGL : Singapour|Singapour||m
+cs|2027-10-10|2027-10-17|BLAST : Open Malte|Malte||m
+cs|2027-11-01|2027-11-07|ESL et IEM : IEM Pékin|Pékin||m
+cs|2027-11-22|2027-12-12|Majors : Major de Shanghai|Shanghai||fm|g
+# CODMunity https://codmunity.gg/cdl
+cod|2027-01-08||Call of Duty League : Vegas FaZe - Paris Gentle Mates|En ligne|20:00|fm
+# Sortir à Paris https://www.sortiraparis.com/en/what-to-do-in-paris/gaming/articles/360300-call-of-duty-league-major-i-comes-to-the-plenitude-arena-with-paris-gentle-mates-as-champions
+cod|2027-02-12|2027-02-14|Call of Duty League : Major I, à la Plenitude Arena|Nanterre||fm|g
+# Esports Charts https://escharts.com/news/esports-events-watch-2027
+cod|2027-04-02|2027-04-04|Call of Duty League : Major II|Birmingham||fm
+cod|2027-05-20|2027-05-23|Call of Duty League : Major III|Toronto||fm
+cod|2027-06-18|2027-06-20|Call of Duty League : Major IV|Anaheim, États-Unis||fm
+cod|2027-07-08|2027-07-11|Call of Duty League : finales du championnat|États-Unis||fm|g
+r6|2027-02-01|2027-02-14|Six Invitational, le championnat du monde|São Paulo||fm|g
+apex|2027-01-28|2027-01-31|ALGS : championnat du monde|Sapporo, Japon||m|g
+# GAMES.GG https://games.gg/dota-2/guides/dota-2-tournament-schedule-2027/
+dota|2027-01-20|2027-01-31|DreamLeague : saison 31|En ligne||m
+dota|2027-02-16|2027-02-28|BLAST Slam : dixième édition|En ligne puis Malte||m
+dota|2027-03-02|2027-03-14|PGL Wallachia : saison 10|Bucarest||m
+dota|2027-03-20|2027-03-28|Autres tournois : Dota PIT Masters|Chine||m
+dota|2027-04-04|2027-04-11|Autres tournois : ESL One Munich|Munich||m|g
+dota|2027-04-26|2027-05-09|DreamLeague : saison 32|En ligne||m
+dota|2027-05-11|2027-05-23|PGL Wallachia : saison 11|Bucarest||m
+dota|2027-05-25|2027-06-06|BLAST Slam : onzième édition|En ligne puis Malte||m
+dota|2027-09-17|2027-09-26|BLAST Slam : douzième édition|En ligne||m
+dota|2027-10-19|2027-10-31|PGL Wallachia : saison 12|Bucarest||m
+# GameRiv https://gameriv.com/fortnite-2027-competitive-roadmap/
+fortnite|2027-01-16|2027-01-31|Championnat Reload : premières qualifications|En ligne||fm
+fortnite|2027-02-13|2027-02-28|Championnat du monde : premières qualifications|En ligne||fm
+fortnite|2027-03-13|2027-03-14|Championnat Reload : tournoi en studio|||fm
+fortnite|2027-04-24|2027-05-09|Championnat Reload : secondes qualifications|En ligne||fm
+fortnite|2027-05-22|2027-05-23|Championnat du monde : tournoi en studio|||fm
+fortnite|2027-07-17|2027-08-01|Championnat du monde : secondes qualifications|En ligne||fm
+# ESTNN https://estnn.com/esports-calendar-2027/
+versus|2027-01-14|2027-01-17|Tekken : finales du World Tour|Singapour||m
+versus|2027-01-15|2027-01-17|EVO : Singapour|Singapour||m
+versus|2027-03-10|2027-03-14|Street Fighter : Capcom Cup 13|Tokyo||m|g
+mobile|2027-01-03|2027-01-23|Mobile Legends : championnat du monde M8|Istanbul||m|g
+# Pro-Gamer https://pro-gamer.fr/calendrier-esport-2027-tournois-dates/
+versus|2027-03-26|2027-03-28|EVO : Brésil|São Paulo||m
+versus|2027-04-29|2027-05-01|EVO : Japon|Tokyo||m
+versus|2027-10-22|2027-10-24|EVO : France|Paris||fm|g
+# gamers-assembly.net https://www.gamers-assembly.net/
+multi|2027-03-27|2027-03-29|Gamers Assembly|France||f|g
+# List Magazine https://www.listmag.com/en/see-do/events-entertainment/esports-world-cup-2027-riyadh
+multi|2027-07-16|2027-08-01|Coupe du monde d'esport (Esports World Cup)|Riyad||fm|g
 `;
 // Compétitions des événements dont le nom ne commence pas par « Compétition : ».
 const REG=[['foot',/Finale de la Ligue des champions/,'Ligue des champions'],['foot',/championnat d'Espagne/,"Championnat d'Espagne"],['foot',/championnat d'Italie/,"Championnat d'Italie"],['foot',/championnat d'Allemagne/,"Championnat d'Allemagne"],['foot',/^Coupe d'Afrique|^Coupe du monde/,'Grands tournois des sélections'],
