@@ -1,6 +1,6 @@
 # Infos du monde
 
-Les actualités du jour en France et dans le monde, la météo, la bourse, le sport, l’esport et un guide pour préparer ses voyages.
+Les actualités du jour en France et dans le monde, la météo, la bourse, le sport, l’esport, le cinéma et un guide pour préparer ses voyages.
 
 Site : https://gladigtav-blip.github.io/infos-du-monde/
 

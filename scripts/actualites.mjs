@@ -69,6 +69,15 @@ https://www.lemonde.fr/climat/rss_full.xml|Le Monde|climat|a
 https://www.20minutes.fr/feeds/rss-planete.xml|20 Minutes|climat|a
 https://vert.eco/feed|Vert|climat|a
 https://news.un.org/feed/subscribe/fr/news/topic/climate-change/feed/rss.xml|ONU Info|climat|m
+https://www.allocine.fr/rss/news.xml|AlloCiné|cinema|f
+https://www.20minutes.fr/feeds/rss-cinema.xml|20 Minutes|cinema|f
+https://www.lemonde.fr/cinema/rss_full.xml|Le Monde|cinema|f
+https://www.lefigaro.fr/rss/figaro_cinema.xml|Le Figaro|cinema|f
+https://www.telerama.fr/rss/cinema.xml|Télérama|cinema|f
+https://www.francetvinfo.fr/culture/cinema.rss|franceinfo|cinema|f
+https://www.ecranlarge.com/feed|Écran Large|cinema|f
+https://www.cineserie.com/feed/|CinéSérie|cinema|f
+https://www.journaldugeek.com/category/pop-culture/cinema/feed/|Journal du Geek|cinema|f
 https://www.francetvinfo.fr/culture.rss|franceinfo|culture|a
 https://www.lemonde.fr/culture/rss_full.xml|Le Monde|culture|a
 https://www.telerama.fr/rss/une.xml|Télérama|culture|a
