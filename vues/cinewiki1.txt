@@ -1,0 +1,117 @@
+{{Ébauche|chronologie du cinéma}}
+{{Chronologie cinéma|2027}}
+L'article '''2027 au cinéma''' répertorie l'ensemble des événements marquants de l'année [[2027]], dans le domaine du cinéma.
+
+== Événements ==
+{{...}}
+
+== Festivals ==
+{{...}}
+
+* {{SUI-d}} du 12 au 21 mars : [[Festival international du film de Fribourg]]
+
+* {{SUI-d}} du 2 au 10 juillet : Festival international du film fantastique de Neuchâtel 2027
+
+== Récompenses ==
+{{...}}
+
+=== [[84e cérémonie des Golden Globes|Golden Globes]] ===
+{{...}}
+
+=== [[99e cérémonie des Oscars|Oscars]] ===
+{{...}}
+
+=== [[52e cérémonie des César|César]] ===
+{{...}}
+
+=== [[41e cérémonie des Goya|Goya]] ===
+{{...}}
+
+== Décès ==
+{{...}}
+
+== Principales sorties prévues en France ==
+{{Catégorie principale|Film dont la sortie est prévue en 2027}}
+
+=== Premier trimestre ===
+<!--
+|-bgcolor="#EFEFEF"
+| '''' || align="center"| {{drapeau|}} ||  || 
+-->
+{{boîte déroulante/début|titre=Janvier}}
+{| border="0" align="center" style="border: 1px solid #999; background-color:#FFFFFF"
+|-align="center" bgcolor="#CCCCCC"
+!'''Sortie<br />française'''
+!'''Titre'''
+!'''Pays'''
+!'''Réalisateur'''
+!'''Distribution'''
+|-bgcolor="#EFEFEF"
+|}
+{{boîte déroulante/fin}}
+
+{{boîte déroulante/début|titre=Février}}
+{| border="0" align="center" style="border: 1px solid #999; background-color:#FFFFFF"
+|-align="center" bgcolor="#CCCCCC"
+!'''Sortie<br />française'''
+!'''Titre'''
+!'''Pays'''
+!'''Réalisateur'''
+!'''Distribution'''
+|-bgcolor="#EFEFEF"
+|}
+{{boîte déroulante/fin}}
+
+{{boîte déroulante/début|titre=Mars}}
+{| border="0" align="center" style="border: 1px solid #999; background-color:#FFFFFF"
+|-align="center" bgcolor="#CCCCCC"
+!'''Sortie<br />française'''
+!'''Titre'''
+!'''Pays'''
+!'''Réalisateur'''
+!'''Distribution'''
+|-bgcolor="#EFEFEF"
+|}
+{{boîte déroulante/fin}}
+
+=== Deuxième trimestre ===
+{{boîte déroulante/début|titre=Avril}}
+{{boîte déroulante/fin}}
+
+{{boîte déroulante/début|titre=Mai}}
+{{boîte déroulante/fin}}
+
+{{boîte déroulante/début|titre=Juin}}
+{{boîte déroulante/fin}}
+
+=== Troisième trimestre ===
+{{boîte déroulante/début|titre=Juillet}}
+{{boîte déroulante/fin}}
+
+{{boîte déroulante/début|titre=Août}}
+{{boîte déroulante/fin}}
+
+{{boîte déroulante/début|titre=Septembre}}
+{{boîte déroulante/fin}}
+
+=== Quatrième trimestre ===
+{{boîte déroulante/début|titre=Octobre}}
+{{boîte déroulante/fin}}
+
+{{boîte déroulante/début|titre=Novembre}}
+{{boîte déroulante/fin}}
+
+{{boîte déroulante/début|titre=Décembre}}
+{{boîte déroulante/fin}}
+
+== Notes et références ==
+{{Références}}
+
+== Voir aussi ==
+=== Articles connexes ===
+* [[Chronologie du cinéma]]
+
+{{Palette|Chronologie du cinéma}}
+{{Portail|cinéma|années 2020}}
+
+[[Catégorie:2027 au cinéma|*]]

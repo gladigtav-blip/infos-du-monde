@@ -1,0 +1,851 @@
+Cet article présente le '''[[box-office]]''' en '''[[France]]''' au cours de l'année [[2026 au cinéma|2026]].
+
+== Films sortis en 2026 ayant dépassé {{nombre|1000000|de spectateurs}} ==
+:''La couleur'' <span style="background-color:Gold;width:50px;border:1px solid #aaaaaa">     </span> ''indique les films étant dans le top 20 du box-office hebdomadaire en cours''
+
+{| class="wikitable centre alternance"
+|+Films sortis en 2026 ayant dépassé {{nombre|1000000|spectateurs}} en France - arrêté au {{date|22|décembre|2026|au cinéma}}<br/> 
+<small>Sources : [http://www.cbo-boxoffice.com/page000.php3 cbo-boxoffice.com], [http://www.cine-directors.net/Top/top26.html Cine-directors.net], [https://www.jpbox-office.com/v9_charts_total.php?view=2&filtre=datefr&infla=0&variable=2026 jpbox-office.com] et [http://www.mediavision.fr/le-media/#box Mediavision.fr]</small>
+! scope="col" |Class.
+! scope="col" |Titre
+! scope="col" |Pays
+! scope="col" |Réalisateur(s)
+! scope="col" |Box-Office France
+|-
+| align="center" |'''1'''
+| align="center" |''[[Spider-Man: Brand New Day]]''
+| align="center" |{{USA-d}}
+| align="center" |[[Destin Daniel Cretton]]
+| align="center" |{{formatnum:8586031}}
+|-
+| align="center" |'''2'''
+| align="center" |''[[L'Odyssée (film, 2026)|L'Odyssée]]''
+| align="center" |{{USA-d}} {{GBR-d}}
+| align="center" |[[Christopher Nolan]]
+| align="center" |{{formatnum:8185065}}
+|-
+| align="center" |'''3'''
+| align="center" |''[[Marsupilami (film)|Marsupilami]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Philippe Lacheau]]
+| align="center" |{{formatnum:6146445}}
+|-
+| align="center" |'''4'''
+| align="center" |''[[Super Mario Galaxy, le film]]''
+| align="center" |{{USA-d}} 
+| align="center" |[[Aaron Horvath]] et [[Michael Jelenic]]
+| align="center" |{{formatnum:5637792}}
+|-
+| align="center" |'''5'''
+| align="center" |''[[Michael (film, 2026)|Michael]]''
+| align="center" |{{USA-d}}
+| align="center" |[[Antoine Fuqua]]
+| align="center" |{{formatnum:5589638}}
+|-
+| align="center" |'''6'''
+| align="center" |''[[Toy Story 5]]''
+| align="center" |{{USA-d}}
+| align="center" |[[Andrew Stanton]] et [[McKenna Harris]]
+| align="center" |{{formatnum:4637934}}
+|-
+| align="center" |'''7'''
+| align="center" |''[[La Bataille de Gaulle : L'Âge de fer]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Antonin Baudry]]
+| align="center" |{{formatnum:3256032}}
+|-
+| align="center" |'''8'''
+| align="center" |''[[Des Minions et des monstres]]''
+| align="center" |{{USA-d}}
+| align="center" |[[Pierre Coffin]]
+| align="center" |{{formatnum:2977472}}
+|-
+| align="center" |'''9'''
+| align="center" |''[[La Bataille de Gaulle : J'écris ton nom]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Antonin Baudry]]
+| align="center" |{{formatnum:2906486}}
+|-
+| align="center" |'''10'''
+| align="center" |''[[Le diable s'habille en Prada 2]]''
+| align="center" |{{USA-d}}
+| align="center" |[[David Frankel]]
+| align="center" |{{formatnum:2902757}}
+|-
+| align="center" style="background-color: #FFD700;" |'''11'''
+| align="center" style="background-color: #FFD700;" |''[[Avengers: Doomsday]]'' 
+| align="center" style="background-color: #FFD700;" |{{USA-d}}
+| align="center" style="background-color: #FFD700;" |[[Anthony et Joe Russo]]
+| align="center" style="background-color: #FFD700;" |{{formatnum:2537784}}
+|-
+| align="center" |'''12'''
+| align="center" |''[[Tombé du ciel (film, 2026)|Tombé du ciel]]'' 
+| align="center" |{{FRA-d}}
+| align="center" |[[Mohamed Hamidi (réalisateur)|Mohamed Hamidi]]
+| align="center" |{{formatnum:2486897}}
+|-
+| align="center" |'''13'''
+| align="center" |''[[Vaiana, la légende du bout du monde (film, 2026)|Vaiana, la légende du bout du monde]]''
+| align="center" |{{USA-d}}
+| align="center" |[[Thomas Kail]]
+| align="center" |{{formatnum:2336652}}
+|-
+| align="center" style="background-color: #FFD700;" |'''14'''
+| align="center" style="background-color: #FFD700;" |''[[Hunger Games : Lever de soleil sur la moisson (film)|Hunger Games : Lever de soleil sur la moisson]]'' 
+| align="center" style="background-color: #FFD700;" |{{USA-d}}
+| align="center" style="background-color: #FFD700;" |[[Francis Lawrence]]
+| align="center" style="background-color: #FFD700;" |{{formatnum:2134577}}
+|-
+| align="center" |'''15'''
+| align="center" |''[[Gourou (film)|Gourou]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Yann Gozlan]]
+| align="center" |{{formatnum:2055521}}
+|-
+| align="center" |'''16'''
+| align="center" |''[[Juste une illusion (film)|Juste une illusion]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Éric Toledano]] et [[Olivier Nakache]]
+| align="center" |{{formatnum:1958711}}
+|-
+| align="center" |'''17'''
+| align="center" |''[[Obsession (film, 2025)|Obsession]]''
+| align="center" |{{USA-d}}
+| align="center" |[[Curry Barker]]
+| align="center" |{{formatnum:1857345}}
+|-
+| align="center" |'''18'''
+| align="center" |''[[La Pat' Patrouille - Le film : Mission Dino]]''
+| align="center" |{{CAN-d}} {{USA-d}}
+| align="center" |[[Cal Brunker]]
+| align="center" |{{formatnum:1731007}}
+|-
+| align="center" |'''19'''
+| align="center" |''[[Heart of the Beast]]'' 
+| align="center" |{{USA-d}}
+| align="center" |[[David Ayer]]
+| align="center" |{{formatnum:1710744}}
+|-
+| align="center" |'''20'''
+| align="center" |''[[Les Misérables (film, 2026)|Les Misérables]]'' 
+| align="center" |{{FRA-d}}
+| align="center" |[[Fred Cavayé]]
+| align="center" |{{formatnum:1586971}}
+|-
+| align="center" |'''21'''
+| align="center" |''[[Jumpers]]''
+| align="center" |{{USA-d}}
+| align="center" |[[Daniel Chong]]
+| align="center" |{{formatnum:1528552}}
+|-
+| align="center" style="background-color: #FFD700;" |'''22'''
+| align="center" style="background-color: #FFD700;" |''[[Billie : À la croisée des mondes]]'' 
+| align="center" style="background-color: #FFD700;" |{{USA-d}}
+| align="center" style="background-color: #FFD700;" |{{Lien|langue=en|trad=Fawn Veerasunthorn}} et [[Jason Hand]]
+| align="center" style="background-color: #FFD700;" |{{formatnum:1520559}}
+|-
+| align="center" style="background-color: #FFD700;" |'''23'''
+| align="center" style="background-color: #FFD700;" |''[[Changer l'eau des fleurs (film)|Changer l'eau des fleurs]]'' 
+| align="center" style="background-color: #FFD700;" |{{FRA-d}} {{ITA-d}}
+| align="center" style="background-color: #FFD700;" |[[Jean-Pierre Jeunet]]
+| align="center" style="background-color: #FFD700;" |{{formatnum:1459410}}
+|-
+| align="center" |'''24'''
+| align="center" |''[[Backrooms]]''
+| align="center" |{{USA-d}}
+| align="center" |[[Kane Parsons]]
+| align="center" |{{formatnum:1413625}}
+|-
+| align="center" style="background-color: #FFD700;" |'''25'''
+| align="center" style="background-color: #FFD700;" |''[[Astérix : Le Royaume de Nubie]]'' 
+| align="center" style="background-color: #FFD700;" |{{FRA-d}}
+| align="center" style="background-color: #FFD700;" |[[Alexandre Heboyan]]
+| align="center" style="background-color: #FFD700;" |{{formatnum:1378301}}
+|-
+| align="center" |'''26'''
+| align="center" |''[[Les Enfants de la résistance (film)|Les Enfants de la résistance]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Christophe Barratier]]
+| align="center" |{{formatnum:1366949}}
+|-
+| align="center" |'''27'''
+| align="center" |''[[De la Comédie-Française]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Martin Darondeau]] et [[Bertrand Usclat]]
+| align="center" |{{formatnum:1321421}}
+|-
+| align="center" |'''28'''
+| align="center" |''[[Ducobu et le Fantôme de Saint-Potache]]'' 
+| align="center" |{{FRA-d}} {{BEL-d}}
+| align="center" |[[Élie Semoun]]
+| align="center" |{{formatnum:1316020}}
+|-
+| align="center" style="background-color: #FFD700;" |'''29'''
+| align="center" style="background-color: #FFD700;" |''[[Dune, troisième partie]]'' 
+| align="center" style="background-color: #FFD700;" |{{USA-d}}
+| align="center" style="background-color: #FFD700;" |[[Denis Villeneuve]]
+| align="center" style="background-color: #FFD700;" |{{formatnum:1258815}}
+|-
+| align="center" |'''30'''
+| align="center" |''[[Karma (film, 2026)|Karma]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Guillaume Canet]]
+| align="center" |{{formatnum:1244955}}
+|-
+| align="center" |'''31'''
+| align="center" |''[[Disclosure Day]]''
+| align="center" |{{USA-d}}
+| align="center" |[[Steven Spielberg]]
+| align="center" |{{formatnum:1228512}}
+|-
+| align="center" |'''32'''
+| align="center" |''[[Compostelle (film)|Compostelle]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Yann Samuell]]
+| align="center" |{{formatnum:1226638}}
+|-
+| align="center" |'''33'''
+| align="center" |''[[Projet Dernière Chance (film)|Projet Dernière Chance]]''
+| align="center" |{{USA-d}}
+| align="center" |[[Phil Lord]] et [[Christopher Miller]]
+| align="center" |{{formatnum:1203625}}
+|-
+| align="center" |'''34'''
+| align="center" |''[[L'Affaire Bojarski]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Jean-Paul Salomé]]
+| align="center" |{{formatnum:1166310}}
+|-
+| align="center" |'''35'''
+| align="center" |''[[Resident Evil (film, 2026)|Resident Evil]]'' 
+| align="center" |{{GER-d}} {{USA-d}}
+| align="center" |[[Zach Cregger]]
+| align="center" |{{formatnum:1139404}}
+|-
+| align="center" |'''36'''
+| align="center" |''[[The Mandalorian and Grogu]]''
+| align="center" |{{USA-d}}
+| align="center" |[[Jon Favreau]]
+| align="center" |{{formatnum:1137235}}
+|-
+| align="center" |'''37'''
+| align="center" |''[[Moulin (film)|Moulin]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[László Nemes]]
+| align="center" |{{formatnum:1068575}}
+|-
+| align="center" |'''38'''
+| align="center" |''[[Scream 7]]''
+| align="center" |{{USA-d}}
+| align="center" |[[Kevin Williamson]]
+| align="center" |{{formatnum:1066914}}
+|-
+| align="center" |'''39'''
+| align="center" |''[[Marty Supreme]]''
+| align="center" | {{USA-d}}
+| align="center" |[[Josh Safdie]]
+| align="center" |{{formatnum:1019825}}
+|-
+|}
+
+== Films sortis en 2026 ayant dépassé {{nombre|500000|spectateurs}} ==
+
+{| class="wikitable centre alternance"
+|+Films sortis en 2026 ayant dépassé {{nombre|500000|spectateurs}} en France - arrêté au {{date|22|décembre|2026|au cinéma}}<br/> 
+<small>Sources : [http://www.cbo-boxoffice.com/page000.php3 cbo-boxoffice.com], [http://www.cine-directors.net/Top/top26.html Cine-directors.net], [https://www.jpbox-office.com/v9_charts_total.php?view=2&filtre=datefr&infla=0&variable=2026 jpbox-office.com] et [http://www.mediavision.fr/le-media/#box Mediavision.fr]</small>
+! scope="col" |Class.
+! scope="col" |Titre
+! scope="col" |Pays
+! scope="col" |Réalisateur(s)
+! scope="col" |Box-Office France
+|-
+| align="center" |'''40'''
+| align="center" |''[[La Maison de nos rêves]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Claude Zidi Jr.]]
+| align="center" |{{formatnum:962152}}
+|-
+| align="center" |'''41'''
+| align="center" |''[[LOL 2.0]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Lisa Azuelos]]
+| align="center" |{{formatnum:953857}}
+|-
+| align="center" |'''42'''
+| align="center" |''[[Chers parents (film, 2026)|Chers parents]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Emmanuel Patron]]
+| align="center" |{{formatnum:925559}}
+|-
+| align="center" |'''43'''
+| align="center" |''[[Les Rayons et les Ombres (film)|Les Rayons et les Ombres]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Xavier Giannoli]]
+| align="center" |{{formatnum:908522}}
+|-
+| align="center" |'''44'''
+| align="center" |''[[The Drama]]''
+| align="center" |{{USA-d}}
+| align="center" |[[Kristoffer Borgli]]
+| align="center" |{{formatnum:841358}}
+|-
+| align="center" |'''45'''
+| align="center" |''[[Il faut brûler maman]]'' 
+| align="center" |{{FRA-d}}
+| align="center" |[[Albert Dupontel]]
+| align="center" |{{formatnum:825620}}
+|-
+| align="center" |'''46'''
+| align="center" |''[[Notre salut]]''
+| align="center" |{{FRA-d}} {{BEL-d}}
+| align="center" |[[Emmanuel Marre]]
+| align="center" |{{formatnum:809446}}
+|-
+| align="center" |'''47'''
+| align="center" |''[[Scary Movie (film, 2026)|Scary Movie]]''
+| align="center" |{{USA-d}}
+| align="center" |[[Michael Tiddes]]
+| align="center" |{{formatnum:803898}}
+|-
+| align="center" |'''48'''
+| align="center" |''[[Goat : Rêver plus haut]]''
+| align="center" |{{USA-d}}
+| align="center" |[[Tyree Dillihay]]
+| align="center" |{{formatnum:738373}}
+|-
+| align="center" |'''49'''
+| align="center" |''[[L'Abandon]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Vincent Garenq]]
+| align="center" |{{formatnum:736124}}
+|-
+| align="center" |'''50'''
+| align="center" |''[[Pour le plaisir (film, 2026)|Pour le plaisir]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Reem Kherici]]
+| align="center" |{{formatnum:720764}}
+|-
+| align="center" |'''51'''
+| align="center" |''[[Garance (film)|Garance]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Jeanne Herry]]
+| align="center" |{{formatnum:712879}}
+|-
+| align="center" |'''52'''
+| align="center" |''[[Le Rêve américain (film)|Le Rêve américain]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Anthony Marciano]]
+| align="center" |{{formatnum:702599}}
+|-
+| align="center" |'''53'''
+| align="center" |''[[La Fin d'Oak Street]]''
+| align="center" |{{USA-d}}
+| align="center" |[[David Robert Mitchell]]
+| align="center" |{{formatnum:688252}}
+|-
+| align="center" |'''54'''
+| align="center" |''[[Le Mage du Kremlin (film)|Le Mage du Kremlin]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Olivier Assayas]]
+| align="center" |{{formatnum:688014}}
+|-
+| align="center" |'''55'''
+| align="center" |''[[Cocorico 2]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Julien Hervé]]
+| align="center" |{{formatnum:669110}}
+|-
+| align="center" |'''56'''
+| align="center" |''[[Mochy (film)|Mochy]]'' 
+| align="center" |{{FRA-d}} {{BEL-d}}
+| align="center" |[[Jérémie Degruson]] et [[Yanis Belaid]]
+| align="center" |{{formatnum:663542}}
+|-
+| align="center" |'''57'''
+| align="center" |''[[La Vénus électrique]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Pierre Salvadori]]
+| align="center" |{{formatnum:645005}}
+|-
+| align="center" style="background-color: #FFD700;" |'''58'''
+| align="center" style="background-color: #FFD700;" |''[[Le Corset]]''
+| align="center" style="background-color: #FFD700;" |{{FRA-d}} {{BEL-d}}
+| align="center" style="background-color: #FFD700;" |[[Louis Clichy]]
+| align="center" style="background-color: #FFD700;" |{{formatnum:639133}}
+|-
+| align="center" |'''59'''
+| align="center" |''[[Fjord (film)|Fjord]]'' 
+| align="center" |{{ROU-d}} {{FRA-d}} {{NOR-d}} {{DAN-d}} {{SWE-d}}
+| align="center" |[[Cristian Mungiu]]
+| align="center" |{{formatnum:630130}}
+|-
+| align="center" |'''60'''
+| align="center" |''[[Scrooge (film, 2026)|Scrooge]]''
+| align="center" |{{USA-d}}
+| align="center" |[[Ti West]]
+| align="center" |{{formatnum:625576}}
+|-
+| align="center" style="background-color: #FFD700;" |'''61'''
+| align="center" style="background-color: #FFD700;" |''[[Jupiter (film, 2026)|Jupiter]]''
+| align="center" style="background-color: #FFD700;" |{{FRA-d}}
+| align="center" style="background-color: #FFD700;" |[[Alexandre Smia]]
+| align="center" style="background-color: #FFD700;" |{{formatnum:602870}}
+|-
+| align="center" |'''62'''
+| align="center" |''[[Insidious : L'Invasion du Lointain]]''
+| align="center" |{{USA-d}}
+| align="center" |[[Jacob Chase]]
+| align="center" |{{formatnum:602619}}
+|-
+| align="center" |'''63'''
+| align="center" |''[[Bagarre (film, 2026)|Bagarre]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Julien Royal]]
+| align="center" |{{formatnum:582299}}
+|-
+| align="center" style="background-color: #FFD700;" |'''64'''
+| align="center" style="background-color: #FFD700;" |''[[Camembert (film)|Camembert]]'' 
+| align="center" style="background-color: #FFD700;" |{{FRA-d}}
+| align="center" style="background-color: #FFD700;" |[[Matthieu Rumani]] et [[Nicolas Slomka]]
+| align="center" style="background-color: #FFD700;" |{{formatnum:581362}}
+|-
+| align="center" |'''65'''
+| align="center" |''[[Verity (film)|Verity]]''
+| align="center" |{{USA-d}}
+| align="center" |[[Michael Showalter]]
+| align="center" |{{formatnum:581238}}
+|-
+| align="center" |'''66'''
+| align="center" |''[[Nuremberg (film, 2025)|Nuremberg]]''
+| align="center" |{{USA-d}}
+| align="center" |[[James Vanderbilt]]
+| align="center" |{{formatnum:560525}}
+|-
+| align="center" |'''67'''
+| align="center" |''[[Malfaisante]]''
+| align="center" |{{USA-d}}
+| align="center" |[[Rob Savage]]
+| align="center" |{{formatnum:558326}}
+|-
+| align="center" |'''68'''
+| align="center" |''[[Hurlevent (film, 2026)|Hurlevent]]''
+| align="center" |{{USA-d}} {{GBR-d}}
+| align="center" |[[Emerald Fennell]]
+| align="center" |{{formatnum:554787}}
+|-
+| align="center" |'''69'''
+| align="center" |''[[Hamnet (film)|Hamnet]]''
+| align="center" |{{USA-d}} {{GBR-d}}
+| align="center" |[[Chloé Zhao]]
+| align="center" |{{formatnum:547172}}
+|-
+| align="center" |'''70'''
+| align="center" |''[[L'Affaire Marie-Claire]]'' 
+| align="center" |{{FRA-d}}
+| align="center" |[[Lauriane Escaffre]] et [[Yvo Muller]]
+| align="center" |{{formatnum:546117}}
+|-
+| align="center" |'''71'''
+| align="center" |''[[La Maison des femmes (film)|La Maison des femmes]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Mélisa Godet]]
+| align="center" |{{formatnum:500400}}
+|-
+|}
+
+== Records par semaine ==
+
+{| border="0" align="center" style="border: 1px solid #999; background-color:#FFFFFF"
+! 
+! '''Titre'''
+! '''Pays'''
+! '''Réalisateur'''
+! '''Entrées''' 
+|- 
+|{{1e|semaine}}
+| rowspan="2" align="center" |''[[Spider-Man: Brand New Day]]''
+| rowspan="2" align="center" |{{USA-d}}
+| rowspan="2" align="center" |[[Destin Daniel Cretton]]
+| align="center" |{{formatnum:3237480}}
+|- 
+|{{2e|semaine}}
+| align="center" |{{formatnum:1826148}}
+|- bgcolor="#EFEFEF"
+|{{3e|semaine}}
+| align="center" |''[[Marsupilami (film)|Marsupilami]]''
+| align="center" |{{FRA-d}}
+| align="center" |[[Philippe Lacheau]]
+| align="center" |{{formatnum:1289437}}
+|- 
+|{{4e|semaine}}
+| rowspan="6" align="center" |''[[L'Odyssée (film, 2026)|L'Odyssée]]''
+| rowspan="6" align="center" |{{USA-d}}
+| rowspan="6" align="center" |[[Christopher Nolan]]
+| align="center" |{{formatnum:970656}}
+|- 
+|{{5e|semaine}}
+| align="center" |{{formatnum:731224}}
+|- 
+|{{6e|semaine}}
+| align="center" |{{formatnum:586341}}
+|- 
+|{{7e|semaine}}
+| align="center" |{{formatnum:410304}}
+|-
+|{{8e|semaine}}
+| align="center" |{{formatnum:229496}}
+|-
+|{{9e|semaine}}
+| align="center" |{{formatnum:165976}}
+|- bgcolor="#EFEFEF"
+|{{10e|semaine}}
+| rowspan="9" align="center" |''[[La Bataille de Gaulle : L'Âge de fer]]''
+| rowspan="9" align="center" |{{FRA-d}}
+| rowspan="9" align="center" |[[Antonin Baudry]]
+| align="center" |{{formatnum:135396}}
+|- bgcolor="#EFEFEF"
+|{{11e|semaine}}
+| align="center" |{{formatnum:111757}}
+|- bgcolor="#EFEFEF"
+|{{12e|semaine}}
+| align="center" |{{formatnum:102266}}
+|- bgcolor="#EFEFEF"
+|{{13e|semaine}}
+| align="center" |{{formatnum:89345}}
+|- bgcolor="#EFEFEF"
+|{{14e|semaine}}
+| align="center" |{{formatnum:79476}}
+|- bgcolor="#EFEFEF"
+|{{15e|semaine}}
+| align="center" |{{formatnum:67823}}
+|- bgcolor="#EFEFEF"
+|{{16e|semaine}}
+| align="center" |{{formatnum:55937}}
+|- bgcolor="#EFEFEF"
+|{{17e|semaine}}
+| align="center" |{{formatnum:34753}}
+|- bgcolor="#EFEFEF"
+|{{18e|semaine}}
+| align="center" |{{formatnum:21498}}
+|-
+|{{19e|semaine}}
+| align="center" |''[[Spider-Man: Brand New Day]]''
+| align="center" |{{USA-d}}
+| align="center" |[[Destin Daniel Cretton]]
+| align="center" |{{formatnum:34329}}
+|- 
+|}
+
+== Total des entrées ==
+{| class="wikitable" border="0" align="center" style="border: 1px solid #999; background-color:#FFFFFF"
+|- align="center" bgcolor="#CCCCCC"
+! Mois
+! Entrées
+|- bgcolor="#EFEFEF"
+|Janvier
+|{{unité|15,89|millions}}
+|-
+|Février
+|{{unité|17,93|millions}}
+|- bgcolor="#EFEFEF"
+|Mars
+|{{unité|12,89|millions}}
+|-
+|Avril
+|{{unité|16,03|millions}}
+|- bgcolor="#EFEFEF"
+|Mai
+|{{unité|14,97|millions}}
+|-
+|Juin
+|{{unité|13,04|millions}}
+|- bgcolor="#EFEFEF"
+|Juillet
+|{{unité|17,53|millions}}
+|-
+|Août
+|{{unité|19,94|millions}}
+|- bgcolor="#EFEFEF"
+|Septembre
+|{{unité|8,88|millions}}
+|- 
+|Octobre
+|{{unité|14,66|millions}}
+|- bgcolor="#EFEFEF"
+|Novembre
+|{{unité|13,35|millions}}
+|- 
+|Décembre
+|
+|- bgcolor="#EFEFEF"
+|Total (temporaire)
+|{{unité|165,55|millions}}
+|}
+
+== Box-office par semaine ==
+
+<center>
+{| class="wikitable sortable" style="text-align:center; width:80%;"
+! #
+! Date (à partir du)
+! Film {{n°}}1<ref>[http://www.jpbox-office.com/hebdof.php?year=2025 JP'S Box Office, les entrées hebdomadaires en France] et [http://www.allocine.fr/ AlloCiné]</ref>
+! Pays
+! data-sort-type=number | Entrées
+|-
+|1 
+|{{date|7 janvier 2026|au cinéma}}
+|''[[Avatar : De feu et de cendres]]''
+| rowspan="3" |{{USA-d}}
+|{{formatnum:728931}}
+|-
+|2 
+|{{date|14 janvier 2026|au cinéma}}
+| rowspan="2" |''[[La Femme de ménage (film)|La Femme de ménage]]''
+|{{formatnum:541061}}
+|-
+|3 
+|{{date|21 janvier 2026|au cinéma}}
+|{{formatnum:373410}}
+|-
+|4
+|{{date|28 janvier 2026|au cinéma}}
+|''[[Gourou (film)|Gourou]]''
+| rowspan="5" |{{FRA-d}}
+|{{formatnum:711137}}
+|-
+|5
+|{{date|4 février 2026|au cinéma}}
+| rowspan="4" |''[[Marsupilami (film)|Marsupilami]]''
+|{{formatnum:1400483}}
+|-
+|6
+|{{date|11 février 2026|au cinéma}}
+|{{formatnum:1416672}}
+|-
+|7
+|{{date|18 février 2026|au cinéma}}
+|{{formatnum:1289437}}
+|-
+|8
+|{{date|25 février 2026|au cinéma}}
+|{{formatnum:785314}}
+|-
+|9
+|{{date|4 mars 2026|au cinéma}}
+| rowspan="2" |''[[Jumpers]]''
+| rowspan="19" |{{USA-d}}
+|{{formatnum:412719}}
+|-
+|10
+|{{date|11 mars 2026|au cinéma}}
+|{{formatnum:280465}}
+|-
+|11
+|{{date|18 mars 2026|au cinéma}}
+| rowspan="2" |''[[Projet Dernière Chance (film)|Projet Dernière Chance]]''
+|{{formatnum:413204}}
+|-
+|12
+|{{date|25 mars 2026|au cinéma}}
+|{{formatnum:260472}}
+|-
+|13
+|{{date|1er avril 2026|au cinéma}}
+| rowspan="3" |''[[Super Mario Galaxy, le film]]''
+|{{formatnum:1805319}}
+|-
+|14
+|{{date|8 avril 2026|au cinéma}}
+|{{formatnum:1294618}}
+|-
+|15
+|{{date|15 avril 2026|au cinéma}}
+|{{formatnum:970936}}
+|-
+|16
+|{{date|22 avril 2026|au cinéma}}
+| rowspan="4" |''[[Michael (film, 2026)|Michael]]''
+|{{formatnum:1390446}}
+|-
+|17
+|{{date|29 avril 2026|au cinéma}}
+|{{formatnum:1212662}}
+|-
+|18
+|{{date|6 mai 2026|au cinéma}}
+|{{formatnum:967154}}
+|-
+|19
+|{{date|13 mai 2026|au cinéma}}
+|{{formatnum:956722}}
+|-
+|20
+|{{date|20 mai 2026|au cinéma}}
+| rowspan="2" |''[[The Mandalorian and Grogu]]''
+|{{formatnum:485657}}
+|-
+|21
+|{{date|27 mai 2026|au cinéma}}
+|{{formatnum:220681}}
+|-
+|22
+|{{date|3 juin 2026|au cinéma}}
+|''[[Scary Movie (film, 2026)|Scary Movie]]''
+|{{formatnum:390272}}
+|-
+|23
+|{{date|10 juin 2026|au cinéma}}
+|''[[Disclosure Day]]''
+|{{formatnum:419228}}
+|-
+|24
+|{{date|17 juin 2026|au cinéma}}
+| rowspan="3" |''[[Toy Story 5]]''
+|{{formatnum:1005969}}
+|-
+|25
+|{{date|24 juin 2026|au cinéma}}
+|{{formatnum:1064514}}
+|-
+|26
+|{{date|1er juillet 2026|au cinéma}}
+|{{formatnum:633503}}
+|-
+|27
+|{{date|8 juillet 2026|au cinéma}}
+|''[[Vaiana, la légende du bout du monde (film, 2026)|Vaiana, la légende du bout du monde]]''
+|{{formatnum:741402}}
+|-
+|28
+|{{date|15 juillet 2026|au cinéma}}
+| rowspan="2" |''[[L'Odyssée (film, 2026)|L'Odyssée]]''
+| rowspan="2" |{{USA-d}} {{GBR-d}}
+|{{formatnum:1841065}}
+|-
+|29
+|{{date|22 juillet 2026|au cinéma}}
+|{{formatnum:1618366}}
+|-
+|30
+|{{date|29 juillet 2026|au cinéma}}
+| rowspan="7" |''[[Spider-Man: Brand New Day]]''
+| rowspan="7" |{{USA-d}}
+|{{formatnum:3237480}}
+|-
+|31
+|{{date|5 août 2026|au cinéma}}
+|{{formatnum:1826148}}
+|-
+|32
+|{{date|12 août 2026|au cinéma}}
+|{{formatnum:1189232}}
+|-
+|33
+|{{date|19 août 2026|au cinéma}}
+|{{formatnum:901809}}
+|-
+|34
+|{{date|26 août 2026|au cinéma}}
+|{{formatnum:601091}}
+|-
+|35
+|{{date|2 septembre 2026|au cinéma}}
+|{{formatnum:265622}}
+|-
+|36
+|{{date|9 septembre 2026|au cinéma}}
+|{{formatnum:183694}}
+|-
+|37
+|{{date|16 septembre 2026|au cinéma}}
+|''[[Resident Evil (film, 2026)|Resident Evil]]''
+|{{GER-d}} {{USA-d}}
+|{{formatnum:372816}}
+|-
+|38
+|{{date|23 septembre 2026|au cinéma}}
+| rowspan="2" |''[[Heart of the Beast]]''
+| rowspan="2" |{{USA-d}}
+|{{formatnum:502865}}
+|-
+|39
+|{{date|30 septembre 2026|au cinéma}}
+|{{formatnum:379236}}
+|-
+|40
+|{{date|7 octobre 2026|au cinéma}}
+|''[[La Maison de nos rêves]]''
+| rowspan="2" |{{FRA-d}}
+|{{formatnum:322456}}
+|-
+|41
+|{{date|14 octobre 2026|au cinéma}}
+|''[[Les Misérables (film, 2026)|Les Misérables]]''
+|{{formatnum:480822}}
+|-
+|42
+|{{date|21 octobre 2026|au cinéma}}
+|''[[Ducobu et le Fantôme de Saint-Potache]]''
+|{{FRA-d}} {{BEL-d}}
+|{{formatnum:461518}}
+|-
+|43
+|{{date|28 octobre 2026|au cinéma}}
+| rowspan="2" |''[[Moulin (film)|Moulin]]''
+| rowspan="3" |{{FRA-d}}
+|{{formatnum:346178}}
+|-
+|44
+|{{date|4 novembre 2026|au cinéma}}
+|{{formatnum:229270}}
+|-
+|45
+|{{date|11 novembre 2026|au cinéma}}
+|''[[Il faut brûler maman]]''
+|{{formatnum:387037}}
+|-
+|46
+|{{date|18 novembre 2026|au cinéma}}
+| rowspan="2" |''[[Hunger Games : Lever de soleil sur la moisson (film)|Hunger Games : Lever de soleil sur la moisson]]'' 
+| rowspan="2" |{{USA-d}}
+|{{formatnum:900040}}
+|-
+|47
+|{{date|25 novembre 2026|au cinéma}}
+|{{formatnum:502421}}
+|-
+|48
+|{{date|2 décembre 2026|au cinéma}}
+|''[[Astérix : Le Royaume de Nubie]]''
+|{{FRA-d}}
+|{{formatnum:491357}}
+|-
+|49
+|{{date|9 décembre 2026|au cinéma}}
+|''[[Changer l'eau des fleurs (film)|Changer l'eau des fleurs]]''
+|{{FRA-d}} {{ITA-d}}
+|{{formatnum:862887}}
+|-
+|50
+|{{date|16 décembre 2026|au cinéma}}
+|''[[Avengers: Doomsday]]'' 
+|{{USA-d}}
+|{{formatnum:2537784}}
+|-
+|51
+|{{date|23 décembre 2026|au cinéma}}
+|-
+|52
+|{{date|30 décembre 2026|au cinéma}}
+|-
+|}
+</center>
+
+== Notes et références ==
+{{Références}}
+
+{{Palette|Box-office du cinéma en France|Box-office}}
+{{Portail|cinéma|France|années 2020}}
+
+[[Catégorie:Box-office France par année|2026]]
+[[Catégorie:Film sorti en 2026|*]]
