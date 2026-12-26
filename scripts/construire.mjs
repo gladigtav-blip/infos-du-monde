@@ -1,0 +1,19 @@
+// Assemble les fichiers de src/ en une seule page.
+// node scripts/construire.mjs          : site web (site/index.html)
+// node scripts/construire.mjs claude   : version ouverte dans Claude (claude.html)
+import { readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+const site = process.argv[2] !== "claude", src = new URL("../src/", import.meta.url), lit = f => readFileSync(new URL(f, src), "utf8"), req = createRequire(src);
+const json = x => JSON.stringify(x).replace(/</g, "\\u003c");
+const V = { VOYAGE: lit("voyage.js").trim(), COMPAR: lit("compar.js").trim(), IA: lit("ia.js").trim(), GUIDE: lit("guide.js").trim(), GEO: lit("geo.json").replace(/</g, "\\u003c"), LAND: lit("land.txt"), FR: lit("fr.json"), CAC: json(req("./cac.js")), DATA: json(req("./data.js")), SITE: String(site), SITEJS: site ? lit("site.js").trim() : "" };
+let h = lit("tpl.html").replace(/@@([A-Z]+)@@/g, (m, k) => { if (!(k in V)) throw new Error("Morceau inconnu : " + k); return V[k]; });
+if (site) {
+  const desc = "Les actualités du jour en France et dans le monde, la météo, la bourse, le sport et un guide pour préparer ses voyages.";
+  h = h.replace(/<meta name="claude:search"[^>]*>/, `<meta name="description" content="${desc}">
+<meta property="og:title" content="Infos du monde"><meta property="og:description" content="${desc}"><meta property="og:type" content="website">
+<meta name="theme-color" content="#101216"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-180.png">`)
+    .replace(/<link rel="stylesheet" href="https:\/\/fonts[^>]*>/, `<style>@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2212}@font-face{font-family:Figtree;src:url(figtree-ext.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-2BA,U+1E00-1E9F}#cours[hidden]{display:none}#cours .b2{border-color:var(--line)}#cours{margin-bottom:26px}.tvw{min-height:560px;margin:12px 0}</style>`)
+    .replace(/<script src="https:\/\/cdnjs[^>]*><\/script>\s*/, "");
+}
+writeFileSync(site ? "site/index.html" : "claude.html", h);
+console.log(site ? "site/index.html" : "claude.html", Math.round(h.length / 1024), "Ko");
