@@ -1,52 +1,44 @@
-@FilmsActu 200 UC_i8X3p8oZNaik8X513Zn1Q FilmsActu 27 | OrLFoU8AHHM / DE L'AUTRE CÔTÉ DU MONDE Bande Annonce VF (2027) / 6 heures
-@allocine 200 UCwXc5G-RAKu9oC2yO4cXmuw AlloCiné 30 | CL466p8YI2s / La scène d'Avengers: Endgame qui montre que Marvel nous a menti / 2 semaines
-@Gaumont 200 UCKnyzIyfL5Zj7cHhcC6bTyg Gaumont 30 | pgWRQeYQy5k / EN HAUT DE LA PILE - Bande-annonce [Le 6 janvier 2027 au cinéma] / 1 mois
-@20thCenturyStudiosFR 200 UCmLpWGO9eyDugKPxLSYW3kQ 20th Century Studios FR 30 | Z7V4dSaTDeE / Behemoth! - Reportage : 9 voix authentiques (VOST) | Searchlight Pictures / 3 semaines
-@warnerbrosfr 200 UCZ0o1IeuSSceEixZbSATWtw Warner Bros. France 30 | 6MqI8v4zn54 / Le Seigneur des Anneaux : La Traque de Gollum | Teaser Officiel (VOST) | Andy Serkis, Ian McKellen / 12 jours
-@SonyPicturesFr 200 UC2I1RkNIDzTCAWB8M7BbAQw SonyPicturesFr 30 | JYvzAYmvB1w / The Legend Of Zelda - Bande-annonce officielle VOSTFR / 4 jours
-@ParamountPicturesFrance 200 UCgBl5P2pybImwvroU8fK2Zw Paramount Pictures France 30 | aMmFUBn-9c0 / Sonic 4 - Le Film - Bande-annonce VOST [Au cinéma le 31 mars 2027] / 2 semaines
-@MarvelFR 200 UCWeGmNiIrrqcDYdLh9sjVDg Marvel FR 30 | 4rRmtuhpZpM / Les X-Men font un X-Scape game | Marvel Super Héros : C'est Quoi Ce Bo**** ?! | Marvel / 8 heures
-@DisneyStudiosFR 404 -  0 | 
-@StudiocanalFR 404 -  0 | 
-@WaltDisneyStudiosFrance 404 -  0 | 
-@UniversalFR 200 UCpg68SNgngFLjpqiXDItU0w Universal France  0 | 
-@AdVitamDistribution 200 UCV1bnw3keR-u71KOZh2ak8Q AD VITAM 30 | nC9eiksjss8 / BEN'IMANA | Bande-annonce / 4 jours
-@UniversalPicturesFr 200 UChbOoefuXz17nioY3sgvZxQ Universal Pictures France 30 | ifENldWfR8Q / WERWULF : LA BÊTE MAUDITE | Extrait « La rencontre avec le loup » VF [Au cinéma le 6 janvier 2027] / 2 jours
-@ApolloFilms 200 UCf9ebFD0v4xJNTshVXZOycw Apollo Films 30 | MLzTpm6E_FY / L'adoption - Bande-annonce / 11 jours
-@Pathe 200 UCGVrjz7s7ui-c4BHZ155Ylg Pathe 29 | 46AVfC5NhQE / 1988 : Clint Eastwood | Pathé Journal / 3 jours
-@SNDFilmsOfficiel 404 -  0 | 
-@MetropolitanFilmsFR 404 -  0 | 
-@SND_Films 404 -  0 | 
-@MetropolitanFilmExportOfficiel 404 -  0 | 
-@LePacteDistribution 200 UCAwwZRQ3NEOMyt8sot2A9Rw Le Pacte 30 | aqrWtflHa3Q / LA BOLA NEGRA | Actuellement au cinéma / 10 jours
-@PathéFilms 200 UCp-vGIi66Yya_cHQeWHBIiw PatheFilms out of order. new Channel goo.gl/Wkqtih 30 | eumgS963mBM / MISS SLOANE Teaser officiel (Suisse) - VOST [Jessica Chastain] / 10 ans
-@studiocanal 200 UCCKPoUe4nvn6H-HaoY2UM0g STUDIOCANAL France 30 | 5QibXZYw_eg / LE PÈRE NOËL EST UNE ORDURE | Extrait - L'ascenseur / 1 jour
-@MetropolitanFilms 200 UCl01THIfTUqU2lMVgNG7mBQ Metropolitan Films 30 | 33X5ERQn5-8 / I PLAY ROCKY - Extrait "Entraînement" - Le 23 décembre au cinéma / 4 jours
-@LesFilmsduLosange 404 -  0 | 
-@LePacteFilms 404 -  0 | 
-@HautetCourt 404 -  0 | 
-@WildBunchFrance 404 -  0 | 
-@Jour2Fete 200 UCgPPosVfsgmkrOlzD99XE0Q jour2fete 1 | w96dwohq0TI / Les Enragés / 19 ans
-@PyramideFilms 200 UCm_bNd_lTPpSkd5n32I1YYw pyramidefilms 4 | tTnkyqZFkPo / Made in Italy / 18 ans
-@PyramideDistribution 200 UCzb7xc-KakM0GvpJ1T_hbhg pyramidedistribution 5 | wfwIlegM5J4 / BOY A FA 1000kbits Streaming / 17 ans
-@WildBunchDistribution 200 UCY6zLKMdauZgU8BvqQipKcg Wild Bunch 27 | 3N8dhFTa7jU / GIBIER - AU CINEMA LE 13 JANVIER / 2 semaines
-@PanDistribution 404 -  0 | 
-@TandemFilms 200 UCt7B13Z9CcXpm7BfefeCx_g TandemFilms 2 | Xl81Z_HHU74 / Quick Sync, And Edit Test :) / 16 ans
-@KMBOFilms 200 UC_ZoSSHxF2TeIA4C1-vGgkw kmbofilms 6 | BkCFInSXbTw / LE ROI DU CURLING / 14 ans
-@UGCDistribution 200 UCIMVZBs4uegC9eM-CqGSlfA UGC Distribution 30 | vUXt5ibtTis / Les Profs 3 - Teaser officiel - UGC Distribution / 9 jours
-@Eurozoom 200 UC2bgHTFpnjd6LHGyBtAOYWQ EUROZOOM 30 | mP2yh2Yl0xU / BANDE ANNONCE - DORAEMON ET LE CHÂTEAU SOUS-MARIN - Le 7 octobre au cinéma / 5 mois
-@BacFilms 200 UCZ-TP7kN2zasu9f_ORRXUfw bacfilms 30 | izgTeE_Gx6k / DIE MY LOVE - le 29 avril au cinéma / 7 mois
-@ARPSelection 200 UCT4EwnjIB8Iclg0TbsdD53w ARP Sélection 30 | zKQMGMjk96Q / JOSEPHINE I Bande-annonce (Channing Tatum, Sundance) / 9 jours
-@GebekaFilms 200 UCjT5jwozFGn0UmXfR1jrpxA Gebeka Films 30 | XJ_Qay14BL4 / AZUR & ASMAR | Bande-annonce / 12 jours
-@PixarFR 404 -  0 | 
-@NourFilms 404 -  0 | 
-@UniversalPicturesFR 200 UChbOoefuXz17nioY3sgvZxQ Universal Pictures France 30 | ifENldWfR8Q / WERWULF : LA BÊTE MAUDITE | Extrait « La rencontre avec le loup » VF [Au cinéma le 6 janvier 2027] / 2 jours
-@LOstinFilms 200 UCE1J3gCYA5bURadV-Kfeh7Q lostinfilms 1 | PfGrX2zecbY / We wish you a merry xmas! / 17 ans
-@DulacDistribution 200 UC7Gi9iRBplAbLvAHSBB7dQA Dulac Distribution 30 | QqDGQlSBaBY / UN MONDE ENTRE NOUS de Kohei Kadowaki | Bande-annonce (VF) / 2 semaines
-@TheJokersFilms 200 UCXmtohIiPCcbW0OJsEYYMpg The Jokers 30 | YJEPgWSCDBE / BOURREAU DES COEURS I Le 20 janvier au cinéma / 5 jours
-@CondorDistribution 200 UCLuGnNY8cOokcqJgPQPt1dA Condor Distribution 30 | 1D_yCDMCvTE / LE MIRACLE DE SAINT INCONNU - de Alaa Eddine Aljem - Bande Annonce VOSTF / 7 ans
-@OriginFilms 200 UCX5R-_DaidMIv3Hmp_FY5CQ Origin Films 30 | ZInajclzabw / Home Page Banner Video Loop v1 / 3 mois
-@ZinemaFR 404 -  0 | 
-@AppleTVFrance 404 -  0 | 
-@NewStoryDistribution 404 -  0 | 
-106 films, 54 avec bande-annonce, 75 avec résumé, 336 bandes-annonces
+200 https://www.allocine.fr/seance/film-1000004528/ Séances du film Hunger Games : Lever de soleil sur la moisson - AlloCiné
+200 https://www.allocine.fr/film/fichefilm_gen_cfilm=1000004528.html Hunger Games : Lever de soleil sur la moisson - Film 2026 - AlloCiné
+200 https://www.allocine.fr/salle/ Salles de cinéma en France - AlloCiné
+200 https://www.allocine.fr/film/aucinema/ Quels sont les films actuellement en salle ? - AlloCiné
+200 https://i.ytimg.com/vi/OrLFoU8AHHM/mqdefault.jpg undefined
+Recherche De l'autre côté du monde HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche Ip man : kung fu legend HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche Polterguys HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche The legend of zelda HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche Portrait of delusion HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche L'exorciste : martyrs HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche Le clan des fairbank HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche Pas si seuls HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche KAAMELOTT : DEUXIÈME VOLET - Partie 2 HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche Artificial HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche Fantômas : le nouveau monde HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche Josephine HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche Les profs 3 HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche L'adoption HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche Le seigneur des anneaux : la traque de gollum HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche Closer 3 : l'un sans l'autre HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche Dragons 2 HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche Sonic 4 - Le Film HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche 7h40 ce matin-là HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche River HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche Musk HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche The comeback king HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche Cocomelon : le film HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche Somnambule HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche K-Pop : Les Débuts HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche Le Royaume d'Orïsha HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche En haut de la pile HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche Maudits français HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+Recherche Werwulf : la bête maudite HTTP 429 https://fr.wikipedia.org/w/api.php?format=json&formatversion=2&maxlag=5&action=q
+119 films, 67 avec bande-annonce, 75 avec résumé, 347 bandes-annonces
+3939 ms
+Godzilla Minus Zero 200 GODZILLA MINUS ZERO Official Teaser Trailer 2 (2026) / ONE Media
+Billie : À la croisée des mondes 200 Hexed | Teaser Trailer / Walt Disney Animation Studios
+Paper Tiger 200 PAPER TIGER Trailer Teaser (2026) Scarlett Johansson, Adam Driver / ONE Media Coverage
+Astérix : Le Royaume de Nubie 200 Astérix – Le Royaume de Nubie (2026) - Teaser HD / Digital Ciné
+Violent Night 2 200 Violent Night 2 | Official Trailer / Universal Pictures
+Moonwalk 200 Storm - The Moonwalk Anthem - 8K Official Video | AR Rahman | Prabhudeva | Manoj NS | Moonwalk Movie / Behindwoods TV
+The comeback king 401  / 
+Musk 401  / 
