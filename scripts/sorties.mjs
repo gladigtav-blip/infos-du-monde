@@ -107,14 +107,15 @@ async function paris() {
 if (process.argv[1]?.endsWith("sorties.mjs")) {
   mkdirSync("site/data", { recursive: true });
   let o = null; try { if (process.env.SORTIES) o = await lit(process.env.SORTIES, 1); } catch (e) { console.log("Pas de version précédente :", e.message); }
-  if (o?.jour === J && o.complet) console.log("Déjà relevé aujourd'hui.");
+  // Version des sources : à augmenter quand on en ajoute une, pour refaire le relevé le jour même.
+  const VERS = 2; if (o?.jour === J && o.complet && o.v === VERS) console.log("Déjà relevé aujourd'hui.");
   else {
     const noms = Object.keys(LOCAUX), T = await Promise.allSettled([paris(), openagenda(), datatourisme(), ...Object.values(LOCAUX).map(f => f())]), R = T.slice(0, 3), Z = T.slice(3);
     for (const x of R) if (x.status === "rejected") console.log("Échec :", x.reason.message);
     Z.forEach((x, i) => console.log("Agenda local", noms[i], x.status === "fulfilled" ? x.value.length : "indisponible : " + x.reason.message));
     const E = T.flatMap(x => x.status === "fulfilled" ? x.value : []), bon = R.every(x => x.status === "fulfilled"), n = o?.jour === J ? (o.n || 1) + 1 : 1;
     // Si une source nationale manque, on garde la liste précédente et on réessaie au passage suivant ; pour un agenda local, trois essais par jour suffisent.
-    if (E.length && (!o?.e || bon)) o = { jour: J, lu: new Date().toISOString(), complet: bon && (Z.every(x => x.status === "fulfilled") || n > 2), n, e: range(E, JSON.parse(readFileSync("src/villes-france.json", "utf8")), J) };
+    if (E.length && (!o?.e || bon)) o = { v: VERS, jour: J, lu: new Date().toISOString(), complet: bon && (Z.every(x => x.status === "fulfilled") || n > 2), n, e: range(E, JSON.parse(readFileSync("src/villes-france.json", "utf8")), J) };
     for (const [n, L] of Object.entries(o?.e || {})) console.log(n, ["ex", "fe", "sp"].map(g => g + " " + L.filter(x => x.g === g).length).join(", "));
   }
   if (!o?.e) process.exit(1);
