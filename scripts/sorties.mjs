@@ -17,9 +17,12 @@ const SALLE = /mus[ée]e|mus[ée]um|galerie|fondation|archives|centre d.art|\bfr
 export function genre(x) {
   const t = x.t + " " + x.k, duree = ecart(x.a, x.b);
   if (HORS.test(t) || HORSL.test(x.l) || !x.t || !x.a || !x.b || x.b < x.a) return "";
-  if (x.cat) return x.cat === "ex" ? duree <= 550 ? "ex" : "" : duree <= 130 ? x.cat : "";
+  // Les grandes expositions de musée durent parfois deux ans ; une année civile entière signale plutôt un parcours permanent.
+  const max = SALLE.test(x.l) && !(x.a.endsWith("-01-01") && x.b.endsWith("-12-31")) ? 1000 : 550;
+  if (x.cat && (x.cat === "ex" || EXPO.test(x.t) && !SPEC.test(x.t))) return duree <= max ? "ex" : "";
+  if (x.cat && (duree <= 130 || !SALLE.test(x.l))) return duree <= 130 ? x.cat : "";
   if (FETE.test(x.t) && !EXPO.test(x.t) && duree <= 130) return "fe";
-  if ((EXPO.test(t) || /\bexposition\b/i.test(x.d) && duree >= 5 || (SALLE.test(x.l) || /biblioth|m[ée]diath/i.test(x.l) && /photo|collection|peint|dessin|gravure|artiste/i.test(t + x.d)) && duree >= 14 && !SPEC.test(t)) && duree <= 550) return "ex";
+  if ((EXPO.test(t) || /\bexposition\b/i.test(x.d) && duree >= 5 || (SALLE.test(x.l) || /biblioth|m[ée]diath/i.test(x.l) && /photo|collection|peint|dessin|gravure|artiste/i.test(t + x.d)) && duree >= 14 && !SPEC.test(t)) && duree <= max) return "ex";
   if (x.bil || SPEC.test(t)) return duree <= 130 ? "sp" : "";
   return "";
 }
