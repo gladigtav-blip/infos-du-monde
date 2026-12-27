@@ -7,7 +7,9 @@ const js=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15e3
 async function lisSport(){const r=await js("data/sports.json?"+Math.floor(Date.now()/6e4));if(!r?.s)throw new Error("format");for(const z in LIEU){const o=live[z+"-agenda"]||{};for(const k in r.s)if(Object.hasOwn(SPORTS,k)){const d=r.s[k],P=x=>(Array.isArray(x)?x:[]).filter(e=>e?.z?.includes(z[0])&&url(e.u));o[k]={fait:String(d.fait).slice(0,10),ev:P(d.ev).filter(e=>DATE.test(e.d)&&e.nom),cl:P(d.cl).filter(c=>c.l?.length&&c.col),couv:d.couv||[]}}live[z+"-agenda"]=o}}
 // Offres et lieux à visiter : de petits fichiers lus à l'ouverture de la page qui en a besoin.
 let offT=0;lisOffres=async()=>{if(Date.now()-offT<18e5)return;offT=Date.now();try{const r=await js("data/offres.json?"+Math.floor(offT/6e4));if(Array.isArray(r?.o)){offres=r;majO();if(acQ)majA()}}catch{offT=Date.now()-174e4}};
-let agH=0;lisSorties=async()=>{if(agF&&agF.jour===auj()||Date.now()-agH<6e5&&agF)return;const x=await js("data/sorties.json?"+Math.floor(Date.now()/6e5));if(!x?.e||!DATE.test(x.jour))throw new Error("format");agF=x;agH=Date.now()};
+let agH=0;const agC=async(u,ok)=>{const x=await js(u+"?"+Math.floor(Date.now()/6e5));if(!ok(x))throw new Error("format");return x};
+lisSorties=async()=>{if(agF&&(agF.jour===auj()||Date.now()-agH<6e5))return;const x=await agC("data/sorties.json",x=>x?.n&&DATE.test(x.jour));agF={...x,e:agF?.jour===x.jour?agF.e:{}};agH=Date.now()};
+lisListe=async n=>{if(agF.e[n]||!agF.n[n])return;const e=agF.e;e[n]=await agC(`data/sorties/${nrm(n).replace(/ /g,"-")}.json`,Array.isArray)};
 lisLieux=k=>js(`data/lieux/${k}.json`);
 const sansErr=p=>p.catch(()=>{});
 async function lisInfos(){const r=await js("data/infos.json?"+Math.floor(Date.now()/6e4));if(!r?.live||!r.maj)throw new Error("format");for(const s in LIEU)for(const t of["tout",...Object.keys(NOM)])if(t!=="meteo")live[s+"-"+t]={at:r.maj,items:(r.live[s+"-"+t]?.items||[]).filter(x=>x&&x.titre&&url(x.url)).map(x=>({...x,resume:x.resume||""})),idx:[]}}

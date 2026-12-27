@@ -13,7 +13,7 @@ const mapsA=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURICompo
 function blocAct(){const v=villeL();if(!v||!avecLieux())return"";const D=acD[paysL()],h=`<h2>À visiter à ${esc(v[0])}</h2>`;
  if(!D){const k=paysL();lisLieux(k).then(d=>acD[k]=d||{},()=>acD[k]={}).then(()=>{if(paysL()===k)majAct()});return h+'<p class="note">Chargement des lieux…</p>'}
  const T=D[v[1]]||[];if(!T.length)return`${h}<p>Nous n'avons pas encore de lieux pour cette ville.</p><div class="ba"><a class="b2" href="${esc(mapsA("lieux touristiques"))}" target="_blank" rel="noopener noreferrer">Chercher sur Google Maps</a></div>`;
- return`${h}<div class="sg s2" role="group" aria-label="Affichage des lieux">${[["liste","Liste"],["carte","Carte"]].map(([k,n])=>`<button data-acm="${k}" aria-pressed="${k===acM}">${n}</button>`).join("")}</div>${acM==="carte"?vueCarte(T):vueListe(T)}<p class="note cr">Lieux et descriptions : ${lien("https://www.wikidata.org/","Wikidata")}. Vérifiez les horaires avant d'y aller.</p>`}
+ return`${h}<div class="sg s2" role="group" aria-label="Affichage des lieux" ${frO?'style="display:none"':""}>${[["liste","Liste"],["carte","Carte"]].map(([k,n])=>`<button data-acm="${k}" aria-pressed="${k===acM}">${n}</button>`).join("")}</div>${acM==="carte"?vueCarte(T):vueListe(T)}<p class="note cr">Lieux et descriptions : ${lien("https://www.wikidata.org/","Wikidata")}. Vérifiez les horaires avant d'y aller.</p>`}
 const actionsA=x=>{const f=favs().includes(x[0]);return`<div class="ba"><button class="${f?"":"b1"}" data-acfav="${esc(x[0])}">${f?"Retirer de mes choix":"Ajouter à mes choix"}</button>${acM==="liste"?`<button data-acvoir="${esc(x[0])}">Voir sur la carte</button>`:""}<a class="b2" href="${esc(mapsA(x[0]))}" target="_blank" rel="noopener noreferrer">Itinéraire</a></div>`},descA=x=>x[4]?`<p>${esc(x[4][0].toUpperCase()+x[4].slice(1))}.</p>`:"";
 function vueListe(T){const F=T.filter(x=>favs().includes(x[0])),
  rang=x=>{const o=x[0]===acS;return`<div class="acl"><button data-acl="${esc(x[0])}" aria-expanded="${o}"><span><b>${esc(x[0])}</b><small>À ${distA(x)} du centre</small></span><i aria-hidden="true"></i></button>${o?descA(x)+actionsA(x):""}</div>`},
@@ -45,6 +45,7 @@ const choixA=n=>{acS=n;const x=lieuxA().find(x=>x[0]===n),m=$("am");if(x&&acV&&m
 function clicAct(d){const foc=q=>$("act").querySelector(q)?.focus({preventScroll:true}),e=v=>CSS.escape(v);
  if(d.acf!==undefined){acF=d.acf;acS="";const s=document.querySelector("#act .sp")?.scrollLeft||0;majAct();const n=document.querySelector("#act .sp");if(n)n.scrollLeft=s;foc(`[data-acf="${d.acf}"]`)}
  else if(d.acm){acM=d.acm;acF="";acS="";acV=null;majAct();foc(`[data-acm="${d.acm}"]`)}
+ else if(d.acvoir&&frO)surPlan("vi",d.acvoir);
  else if(d.acvoir){acM="carte";acF="";acV=null;acS=d.acvoir;majAct();choixA(acS);foc('[data-acm="carte"]');const y=$("act").getBoundingClientRect().top;if(y<100)scrollBy(0,y-120)}
  else if(d.acplus){acT[d.acplus]=1;majAct()}
  else if(d.acprog)vaT("ia");
