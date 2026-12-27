@@ -1,0 +1,4 @@
+import { writeFileSync } from "node:fs";
+const g = async u => (await fetch(u, { headers: { "user-agent": "InfosDuMonde/1.0" } })).json();
+for (const id of ["5b598be088ee387c0c353714", "agenda-doccitanie-musees"]) { const d = await g("https://www.data.gouv.fr/api/1/datasets/" + id + "/"); console.log("##", d.title, d.license, d.frequency, d.last_update); for (const r of d.resources || []) console.log("  ", r.title, r.format, r.filesize, r.last_modified, r.url);
+  const f = (d.resources || []).find(r => /fma|f[êe]te|manifest|event/i.test(r.title + r.url) && /csv/i.test(r.format + r.url)); if (f) { const t = await (await fetch(f.url)).text(); console.log("taille", t.length); const L = t.split("\n"); console.log(L.length, L.slice(0, 4).join("\n").slice(0, 3000)); console.log("expos", L.filter(l => /exposition/i.test(l)).length); console.log(L.filter(l => /exposition/i.test(l)).slice(0, 5).join("\n").slice(0, 3500)); } }

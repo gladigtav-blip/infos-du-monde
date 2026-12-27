@@ -1,13 +1,17 @@
-name: Essai site en ligne
-on: { push: { branches: [essai2], paths: [".github/workflows/essai.yml"] } }
+name: Essai sources et plans
+on: { push: { branches: [essai2], paths: [".github/workflows/essai.yml", "scripts/**"] } }
 permissions: { contents: read }
 jobs:
-  site:
+  tour:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 4
     steps:
-      - run: |
-          curl -s -o /tmp/t.png -w "tuile %{http_code} %{content_type} %{size_download}\n" -A "Mozilla/5.0" -e "https://gladigtav-blip.github.io/" https://tile.openstreetmap.org/13/4149/2818.png
-          curl -s https://gladigtav-blip.github.io/infos-du-monde/ | grep -c "Sorties en France"
-          curl -s https://gladigtav-blip.github.io/infos-du-monde/data/sorties.json | head -c 120
-          curl -s -o /dev/null -w "\nlieux %{http_code}\n" https://gladigtav-blip.github.io/infos-du-monde/data/lieux/FR.json
+      - uses: actions/checkout@v4
+      - run: node scripts/tour.mjs
+  plans:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy: { matrix: { part: [0, 1, 2, 3] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/plans-villes.mjs ${{ matrix.part }} 4
