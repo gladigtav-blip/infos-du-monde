@@ -1,11 +1,10 @@
-name: Essai photos et lieux
+name: Essai agenda
 on: { push: { branches: [essai2], paths: [".github/workflows/essai.yml", "scripts/**"] } }
 permissions: { contents: read }
 jobs:
-  lieux:
+  agenda:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
-    strategy: { matrix: { part: [0, 1, 2, 3, 4] } }
+    timeout-minutes: 4
     steps:
       - uses: actions/checkout@v4
-      - run: node scripts/lieux.mjs ${{ matrix.part }} 5
+      - run: node scripts/agenda-essai.mjs
