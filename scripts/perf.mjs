@@ -9,18 +9,43 @@ const PLUS = ["URTH", "ACWI", "FEZ", "EEM", "EEMA", "IEUR", "IXN", "IXJ", "EUFN"
 const page = JSON.parse(readFileSync("src/etf-page.json", "utf8")).map(x => x[0]).filter(c => !/^(EURONEXT|XETR):/.test(c)).map(c => c.split(":")[1]);
 const veut = new Set([...page, ...PLUS]), H = { "User-Agent": "infos-app data client" }, dir = mkdtempSync("/tmp/rr-");
 const lignes = async (f, fn) => { let t; for await (const l of createInterface({ input: createReadStream(f) })) { const c = l.split("\t"); if (!t) { t = Object.fromEntries(c.map((n, i) => [n, i])); continue; } fn(k => c[t[k]] || ""); } };
-const P = {};
-for (const q of ["q1", "q2", "q3", "q4"]) {
-  const r = await fetch(`https://www.sec.gov/files/dera/data/mutual-fund-prospectus-risk/return-summary-data-sets/${FIN + 1}${q}_rr1.zip`, { headers: H }); if (!r.ok) { console.log(q, r.status); continue; }
-  const d = `${dir}/${q}`; writeFileSync(d + ".zip", Buffer.from(await r.arrayBuffer())); execFileSync("unzip", ["-oq", d + ".zip", "sub.tsv", "scn.tsv", "num.tsv", "-d", d]);
-  const dep = {}, cl = {}; await lignes(d + "/sub.tsv", g => { dep[g("adsh")] = g("filed"); });
-  await lignes(d + "/scn.tsv", g => { const t = g("ticker").trim().toUpperCase(); if (veut.has(t)) cl[g("adsh") + g("classid")] = [t, g("seriesname")]; });
-  await lignes(d + "/num.tsv", g => {
-    const c = cl[g("adsh") + g("class")], tag = g("tag"); if (!c || !["AnnlRtrPct", "AvgAnnlRtrPct", "ExpensesOverAssets", "NetExpensesOverAssets"].includes(tag) || g("measure")) return;
-    const o = P[c[0]] ??= { n: c[1], a: {}, moy: {}, f: {}, d: {} }, k = tag + g("ddate") + g("qtrs"), j = dep[g("adsh")] || "0", v = +g("value"); if ((o.d[k] || "") > j || g("value") === "") return; o.d[k] = j;
-    if (tag === "AnnlRtrPct") o.a[g("ddate").slice(0, 4)] = v; else if (tag === "AvgAnnlRtrPct") o.moy[g("qtrs")] = v; else if (j >= (o.fd || "")) { if (j > (o.fd || "")) o.f = {}; o.fd = j; o.f[tag] = v; }
-  });
+const P = {}, dors = ms => new Promise(r => setTimeout(r, ms)), TAGS = ["AnnlRtrPct", "AvgAnnlRtrPct", "ExpensesOverAssets", "NetExpensesOverAssets"];
+// Garde la valeur du dépôt le plus récent ; « comble » ne remplit que les années absentes.
+function pose(t, n, tag, fin, q, v, j, comble) {
+  const m = /^AnnualReturn(\d{4})$/.exec(tag); if (m) { fin = m[1] + "1231"; tag = "AnnlRtrPct"; }
+  if (!TAGS.includes(tag) || !Number.isFinite(v)) return;
+  const o = P[t] ??= { n, a: {}, moy: {}, f: {}, d: {} }, k = tag + fin + q;
+  if (tag === "AnnlRtrPct") { const a = fin.slice(0, 4); if (comble ? a in o.a && !o.vieux?.[a] : (o.d[k] || "") > j) return; if (comble) (o.vieux ??= {})[a] = 1; o.a[a] = v; o.d[k] = j; return; }
+  if (comble || (o.d[k] || "") > j) return; o.d[k] = j;
+  if (tag === "AvgAnnlRtrPct") { if (+fin.slice(0, 4) === FIN) o.moy[q] = v; } else if (j >= (o.fd || "")) { if (j > (o.fd || "")) o.f = {}; o.fd = j; o.f[tag] = v; }
 }
+// Le site de la SEC publie des relevés par trimestre. Ceux des années précédentes complètent les fonds qui n'y étiquettent pas dix ans.
+async function trimestre(a, q, comble) {
+  const r = await fetch(`https://www.sec.gov/files/dera/data/mutual-fund-prospectus-risk/return-summary-data-sets/${a}${q}_rr1.zip`, { headers: H }); if (!r.ok) return console.log(a, q, r.status);
+  const d = `${dir}/${a}${q}`; writeFileSync(d + ".zip", Buffer.from(await r.arrayBuffer())); execFileSync("unzip", ["-oq", d + ".zip", "sub.tsv", "scn.tsv", "num.tsv", "-d", d]);
+  const dep = {}, cl = {}; await lignes(d + "/sub.tsv", g => { dep[g("adsh")] = g("filed"); });
+  await lignes(d + "/scn.tsv", g => { const t = CL[g("classid")] || g("ticker").trim().toUpperCase(); if (veut.has(t)) cl[g("adsh") + g("classid")] = [t, g("seriesname")]; });
+  await lignes(d + "/num.tsv", g => { const c = cl[g("adsh") + g("class")]; if (c && !g("measure") && g("value") !== "") pose(...c, g("tag"), g("ddate"), g("qtrs"), +g("value"), dep[g("adsh")] || "0", comble); });
+}
+// Prospectus tout récents, pas encore dans les relevés : lus un par un dans leur version balisée.
+async function recents(cik) {
+  const j = await (await fetch(`https://data.sec.gov/submissions/CIK${String(cik).padStart(10, "0")}.json`, { headers: H })).json(), f = j.filings.recent;
+  for (let i = 0; i < f.form.length; i++) {
+    if (f.form[i] !== "485BPOS" || !f.isInlineXBRL[i] || f.filingDate[i] < `${FIN + 1}-10-01`) continue; await dors(250);
+    const r = await fetch(`https://www.sec.gov/Archives/edgar/data/${cik}/${f.accessionNumber[i].replace(/-/g, "")}/${f.primaryDocument[i].replace(/\.htm$/, "_htm.xml")}`, { headers: H }); if (!r.ok) { console.log(cik, f.primaryDocument[i], r.status); continue; }
+    const x = await r.text(), C = {}, da = f.filingDate[i].replace(/-/g, "");
+    for (const m of x.matchAll(/<(?:xbrli:)?context id="([^"]+)">([\s\S]*?)<\/(?:xbrli:)?context>/g)) {
+      const c = /<xbrldi:\w+ dimension="[^"]*ClassAxis"[^>]*>[^<]*?(C\d{9})\w*</.exec(m[2])?.[1], t = CL[c]; if (!veut.has(t) || /PerformanceMeasureAxis/.test(m[2])) continue;
+      const e = /endDate>([\d-]+)</.exec(m[2])?.[1] || /instant>([\d-]+)</.exec(m[2])?.[1], b = /startDate>([\d-]+)</.exec(m[2])?.[1]; if (e) C[m[1]] = [t, e.replace(/-/g, ""), b ? String(Math.round((new Date(e) - new Date(b)) / 91.31 / 864e5)) : "0"];
+    }
+    let n = 0; for (const m of x.matchAll(/<oef:(\w+)([^>]*)>([^<]+)</g)) { const c = C[/contextRef="([^"]+)"/.exec(m[2])?.[1]]; if (c) { pose(c[0], "", m[1], c[1], c[2], +m[3], da); n++; } }
+    console.log(j.name, f.filingDate[i], n);
+  }
+}
+const mf = await (await fetch("https://www.sec.gov/files/company_tickers_mf.json", { headers: H })).json(), CL = Object.fromEntries(mf.data.filter(x => veut.has(x[3])).map(x => [x[2], x[3]])), CIK = [...new Set(mf.data.filter(x => veut.has(x[3])).map(x => x[0]))];
+for (const q of ["q1", "q2", "q3", "q4"]) await trimestre(FIN + 1, q);
+for (const c of CIK) await recents(c);
+for (const a of [FIN, FIN - 1]) for (const q of ["q1", "q2"]) await trimestre(a, q, true);
 const an = Array.from({ length: 10 }, (_, i) => DEB + i), T = {}, F = {}, r4 = x => Math.round(x * 1e4) / 1e4;
 for (const t of veut) {
   const o = P[t]; if (!o) { console.log("absent", t); continue; }
