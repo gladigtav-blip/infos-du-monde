@@ -4,8 +4,8 @@ permissions: { contents: read }
 jobs:
   sonde:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
-      - run: ESSAI=1 node scripts/sorties.mjs
+      - run: node scripts/etf.mjs
       - run: node scripts/sonde.mjs
