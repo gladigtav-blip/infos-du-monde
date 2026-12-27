@@ -23,6 +23,7 @@ export function genre(x) {
   if (x.cat && (duree <= 130 || !SALLE.test(x.l))) return duree <= 130 ? x.cat : "";
   if (FETE.test(x.t) && !EXPO.test(x.t) && duree <= 130) return "fe";
   if ((EXPO.test(t) || /\bexposition\b/i.test(x.d) && duree >= 5 || (SALLE.test(x.l) || /biblioth|m[ée]diath/i.test(x.l) && /photo|collection|peint|dessin|gravure|artiste/i.test(t + x.d)) && duree >= 14 && !SPEC.test(t)) && duree <= max) return "ex";
+  if (!x.bil && duree >= 14 && duree <= max && !SPEC.test(t + " " + x.l) && /photograph|peintre|peintures?\b|sculpt|dessins?\b|gravure|artoth|plasticien|œuvres/i.test(t + " " + x.d) && !/concours|appel|adh[ée]sion|r[ée]sidence/i.test(t)) return "ex";
   if (x.bil || SPEC.test(t)) return duree <= 130 ? "sp" : "";
   return "";
 }
@@ -68,13 +69,40 @@ async function datatourisme() {
   }
   console.log("DATAtourisme", n, "actuels", o.length); return o;
 }
+const CHOA = "title_fr,description_fr,keywords_fr,conditions_fr,firstdate_begin,lastdate_end,location_coordinates,location_name,location_city,canonicalurl,status,attendancemode";
+const lisOA = l => l.filter(x => x.location_coordinates && x.firstdate_begin && x.lastdate_end && !/annul|report|complet|cancel/i.test(JSON.stringify(x.status) || "") && !/^\W*(online|en ligne)/i.test(JSON.stringify(x.attendancemode) || "")).map(x => ({ t: net(x.title_fr), d: net(x.description_fr), k: mots(x.keywords_fr), a: jourParis(new Date(x.firstdate_begin)), b: jourParis(new Date(x.lastdate_end)), la: x.location_coordinates.lat, lo: x.location_coordinates.lon, l: net(x.location_name), v: ville(x.location_city), u: lien(x.canonicalurl), bil: /fnac|see ?ticket|ticketmaster/i.test(x.originagenda_title || ""), gr: /gratuit|entr[ée]e libre/i.test(net(x.conditions_fr)) }));
+const DATES = `lastdate_end >= date'${J}' and firstdate_begin <= date'${plus(J, 31)}' and firstdate_begin >= date'${plus(J, -900)}'`;
 async function openagenda() {
-  const f = "title_fr,description_fr,keywords_fr,conditions_fr,firstdate_begin,lastdate_end,location_coordinates,location_name,location_city,canonicalurl,originagenda_title,status,attendancemode";
-  const w = `lastdate_end >= date'${J}' and firstdate_begin <= date'${plus(J, 31)}' and firstdate_begin >= date'${plus(J, -550)}' and location_countrycode = "FR"`;
-  const l = await lit("https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/evenements-publics-openagenda/exports/json?" + new URLSearchParams({ select: f, where: w }));
-  const n = {}; for (const x of l) n[x.status + "/" + x.attendancemode] = (n[x.status + "/" + x.attendancemode] || 0) + 1; console.log("OpenAgenda", l.length, JSON.stringify(n));
-  return l.filter(x => x.location_coordinates && !/annul|report|complet|cancel/i.test(JSON.stringify(x.status) || "") && !/^\W*(online|en ligne)/i.test(JSON.stringify(x.attendancemode) || "")).map(x => ({ t: net(x.title_fr), d: net(x.description_fr), k: mots(x.keywords_fr), a: jourParis(new Date(x.firstdate_begin)), b: jourParis(new Date(x.lastdate_end)), la: x.location_coordinates.lat, lo: x.location_coordinates.lon, l: net(x.location_name), v: ville(x.location_city), u: lien(x.canonicalurl), bil: /fnac|see ?ticket|ticketmaster/i.test(x.originagenda_title || ""), gr: /gratuit|entr[ée]e libre/i.test(net(x.conditions_fr)) }));
+  const l = await lit("https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/evenements-publics-openagenda/exports/json?" + new URLSearchParams({ select: CHOA + ",originagenda_title", where: DATES + ' and location_countrycode = "FR"' }));
+  console.log("OpenAgenda", l.length); return lisOA(l);
 }
+// Agendas locaux ouverts, pour les villes que les agendas nationaux couvrent mal.
+const odsOA = (d, i, c = CHOA) => async () => lisOA(await lit(`https://${d}/api/explore/v2.1/catalog/datasets/${i}/exports/json?` + new URLSearchParams({ select: c, where: DATES })));
+// Fiches Apidae : une exposition ou une fête par fiche, avec ses périodes d'ouverture.
+const apidae = l => l.flatMap(x => {
+  const i = x.informationsFeteEtManifestation || {}, L = x.localisation || {}, g = L.geolocalisation?.geoJson?.coordinates, C = [i.categories, i.typesManifestation, i.themes].flat().map(c => c?.libelleFr || "").join(" ");
+  const P = (x.ouverture?.periodesOuvertures || []).filter(p => p.dateDebut && p.dateFin && p.dateFin >= J && p.dateDebut <= plus(J, 31)); if (!g || !P.length) return [];
+  return [{ t: net(x.nom?.libelleFr), d: net(x.presentation?.descriptifCourt?.libelleFr), k: C, cat: /exposition/i.test(C) ? "ex" : "", a: P.map(p => p.dateDebut).sort()[0], b: P.map(p => p.dateFin).sort().at(-1), la: g[1], lo: g[0], l: net(L.adresse?.nomDuLieu || L.adresse?.adresse1 || L.adresse?.commune?.nom), v: ville(L.adresse?.commune?.nom), u: lien((x.informations?.moyensCommunication || []).find(m => m.type?.id === 205)?.coordonnees?.fr), gr: !!x.descriptionTarif?.gratuit }];
+});
+async function nice() {
+  const r = (await lit("https://opendata.nicecotedazur.org/data/api/3/action/package_show?id=fbabc5e8-834e-4b8a-a7b7-04d7a5fb9b3b")).result.resources.find(r => /json$/i.test(r.url)); if (!r) throw new Error("adresse absente");
+  return apidae((await lit(r.url.replace(/^http:/, "https:"))).objetsTouristiques);
+}
+async function clermont() {
+  const l = await lit("https://opendata.clermontmetropole.eu/api/explore/v2.1/catalog/datasets/agenda-vcf/exports/json?" + new URLSearchParams({ where: `ouverture_datefin >= date'${J}' and ouverture_datedebut <= date'${plus(J, 31)}'` }));
+  return l.map(x => { const g = x.localisation_geolocalisation_geojson?.geometry?.coordinates || [], k = [x.informationsfeteetmanifestation_categories_item_libellefr, x.informationsfeteetmanifestation_typesmanifestation_item_libellefr, x.informationsfeteetmanifestation_themes_item_libellefr].map(mots).join(" "); return { t: net(x.nom), d: net(x.presentation), k, cat: /exposition/i.test(k) ? "ex" : "", a: String(x.ouverture_datedebut).slice(0, 10), b: String(x.ouverture_datefin).slice(0, 10), la: g[1], lo: g[0], l: net(x.localisation_adresse_nomdulieu || x.localisation_adresse_adresse1), v: ville(x.localisation_adresse_commune_nom), u: lien(x.informations_moyenscommunication_siteweb), gr: /gratuit|acc[èe]s libre/i.test(net(x.descriptiontarif_tarifsenclair_libellefr)) }; }).filter(x => x.la && x.lo);
+}
+// Nantes donne une ligne par jour : on les réunit par manifestation.
+async function nantes() {
+  const l = await lit("https://data.nantesmetropole.fr/api/explore/v2.1/catalog/datasets/244400404_agenda-evenements-nantes-metropole_v3/exports/json?" + new URLSearchParams({ select: "id_manif,nom,description_evt,types_libelles,themes_libelles,lieu,ville,latitude,longitude,date,gratuit,annule,lien_agenda", where: `date >= date'${J}'` })), M = new Map();
+  for (const x of l) { if (!x.latitude || !x.date || /oui/i.test(x.annule || "")) continue; const d = String(x.date).slice(0, 10), k = x.id_manif + "|" + x.lieu, o = M.get(k); if (o) { if (d < o.a) o.a = d; if (d > o.b) o.b = d; } else { const g = mots(x.types_libelles) + " " + mots(x.themes_libelles); M.set(k, { t: net(x.nom), d: net(x.description_evt), k: g, cat: /exposition/i.test(g) ? "ex" : "", a: d, b: d, la: +x.latitude, lo: +x.longitude, l: net(x.lieu), v: ville(x.ville), u: lien(x.lien_agenda), gr: /oui/i.test(x.gratuit || "") }); } }
+  return [...M.values()];
+}
+async function lyon() {
+  const o = await lit("https://data.grandlyon.com/geoserver/onlylyon-tourisme-et-congres/ows?" + new URLSearchParams({ SERVICE: "WFS", VERSION: "2.0.0", request: "GetFeature", typename: "onlylyon-tourisme-et-congres:apd_apidae.apdevenement", outputFormat: "application/json", SRSNAME: "EPSG:4326" }));
+  if (process.env.ESSAI) console.log("LYON", o.features.length, JSON.stringify(o.features[0]).slice(0, 5000)); return [];
+}
+const LOCAUX = { Nice: nice, Lyon: lyon, Nantes: nantes, Clermont: clermont, Bordeaux: odsOA("opendata.bordeaux-metropole.fr", "met_agenda", CHOA.replace("canonicalurl,", "")), "Orléans": odsOA("data.orleans-metropole.fr", "om-culture-openagenda-museesorleans") };
 async function paris() {
   const l = await lit("https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/que-faire-a-paris-/exports/json?" + new URLSearchParams({ select: "title,lead_text,qfap_tags,date_start,date_end,lat_lon,address_name,address_city,price_type,url", where: `date_end >= date'${J}' and date_start <= date'${plus(J, 31)}'` }));
   console.log("Paris", l.length);
@@ -85,10 +113,12 @@ if (process.argv[1]?.endsWith("sorties.mjs")) {
   let o = null; try { if (process.env.SORTIES) o = await lit(process.env.SORTIES, 1); } catch (e) { console.log("Pas de version précédente :", e.message); }
   if (o?.jour === J && o.complet) console.log("Déjà relevé aujourd'hui.");
   else {
-    const r = await Promise.allSettled([paris(), openagenda(), datatourisme()]); for (const x of r) if (x.status === "rejected") console.log("Échec :", x.reason.message);
-    const E = r.flatMap(x => x.status === "fulfilled" ? x.value : []);
-    // Si une source manque, on garde la liste précédente et on réessaie au passage suivant.
-    if (E.length && (!o?.e || r.every(x => x.status === "fulfilled"))) o = { jour: J, lu: new Date().toISOString(), complet: r.every(x => x.status === "fulfilled"), e: range(E, JSON.parse(readFileSync("src/villes-france.json", "utf8")), J) };
+    const noms = Object.keys(LOCAUX), T = await Promise.allSettled([paris(), openagenda(), datatourisme(), ...Object.values(LOCAUX).map(f => f())]), R = T.slice(0, 3), Z = T.slice(3);
+    for (const x of R) if (x.status === "rejected") console.log("Échec :", x.reason.message);
+    Z.forEach((x, i) => console.log("Agenda local", noms[i], x.status === "fulfilled" ? x.value.length : "indisponible : " + x.reason.message));
+    const E = T.flatMap(x => x.status === "fulfilled" ? x.value : []), bon = R.every(x => x.status === "fulfilled"), n = o?.jour === J ? (o.n || 1) + 1 : 1;
+    // Si une source nationale manque, on garde la liste précédente et on réessaie au passage suivant ; pour un agenda local, trois essais par jour suffisent.
+    if (E.length && (!o?.e || bon)) o = { jour: J, lu: new Date().toISOString(), complet: bon && (Z.every(x => x.status === "fulfilled") || n > 2), n, e: range(E, JSON.parse(readFileSync("src/villes-france.json", "utf8")), J) };
     for (const [n, L] of Object.entries(o?.e || {})) console.log(n, ["ex", "fe", "sp"].map(g => g + " " + L.filter(x => x.g === g).length).join(", "));
   }
   if (!o?.e) process.exit(1);
