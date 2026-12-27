@@ -36,7 +36,7 @@ const sens = t => new Set(cle(t).split(" ").filter(w => w.length > 1 && !VIDES.h
 const pareil = (p, q) => { if (p.g !== q.g || p.b < q.a || q.b < p.a || km(p.la, p.lo, q.la, q.lo) > 1.5) return false; let c = 0; for (const w of p.m) if (q.m.has(w)) c++; const n = Math.min(p.m.size, q.m.size); return n ? c / n >= .75 && (n > 1 || p.m.size === q.m.size) : cle(p.t) === cle(q.t); };
 export function range(E, villes, J) {
   const R = {}, bons = [];
-  for (const x of E) { x.g = genre(x); if (!x.g || x.b < J || x.a > plus(J, 30)) continue; x.t = titre(x.t, x.l); x.m = sens(x.t); bons.push(x); }
+  for (const x of E) { x.g = genre(x); if (x.g === "ex" && !EXPO.test(x.t) && (x.a === x.b || /^(nocturne|visite|t[êe]te-|atelier|cycle|stage|pr[ée]sentation|march[ée]|mus[ée]e gratuit)|jeux? de soci/i.test(x.t))) x.g = x.a === x.b ? "sp" : ""; if (!x.g || x.b < J || x.a > plus(J, 30)) continue; x.t = titre(x.t, x.l); x.m = sens(x.t); bons.push(x); }
   for (const [n, la, lo] of villes) {
     const L = []; for (const x of bons) { if (Math.abs(x.la - la) > .3 || Math.abs(x.lo - lo) > .45) continue; const d = km(la, lo, x.la, x.lo); if (d > 30) continue; const s0 = L.find(o => o.x.g === x.g && x.g !== "ex" && cle(o.x.t) === cle(x.t) && km(o.x.la, o.x.lo, x.la, x.lo) < 1.5); if (s0) { const [p, q] = s0.x.a <= x.a ? [s0.x, x] : [x, s0.x]; if (p.a !== q.a || p.b !== q.b) s0.x = { ...p, pl: p.b < q.a ? 1 : p.pl || q.pl, b: p.b < q.a ? p.b : p.b > q.b ? p.b : q.b, d: p.d || q.d, u: p.u || q.u }; continue; }
       const o = L.find(o => pareil(o.x, x)); if (!o) L.push({ x: { ...x }, km: d }); else { if (x.b > o.x.b) o.x.b = x.b; if (x.a < o.x.a) o.x.a = x.a; o.x.u ||= x.u; o.x.d ||= x.d; o.x.gr ||= x.gr; } }
@@ -98,11 +98,7 @@ async function nantes() {
   for (const x of l) { if (!x.latitude || !x.date || /oui/i.test(x.annule || "")) continue; const d = String(x.date).slice(0, 10), k = x.id_manif + "|" + x.lieu, o = M.get(k); if (o) { if (d < o.a) o.a = d; if (d > o.b) o.b = d; } else { const g = mots(x.types_libelles) + " " + mots(x.themes_libelles); M.set(k, { t: net(x.nom), d: net(x.description_evt), k: g, cat: /exposition/i.test(g) ? "ex" : "", a: d, b: d, la: +x.latitude, lo: +x.longitude, l: net(x.lieu), v: ville(x.ville), u: lien(x.lien_agenda), gr: /oui/i.test(x.gratuit || "") }); } }
   return [...M.values()];
 }
-async function lyon() {
-  const o = await lit("https://data.grandlyon.com/geoserver/onlylyon-tourisme-et-congres/ows?" + new URLSearchParams({ SERVICE: "WFS", VERSION: "2.0.0", request: "GetFeature", typename: "onlylyon-tourisme-et-congres:apd_apidae.apdevenement", outputFormat: "application/json", SRSNAME: "EPSG:4326" }));
-  if (process.env.ESSAI) console.log("LYON", o.features.length, JSON.stringify(o.features[0]).slice(0, 5000)); return [];
-}
-const LOCAUX = { Nice: nice, Lyon: lyon, Nantes: nantes, Clermont: clermont, Bordeaux: odsOA("opendata.bordeaux-metropole.fr", "met_agenda", CHOA.replace("canonicalurl,", "")), "Orléans": odsOA("data.orleans-metropole.fr", "om-culture-openagenda-museesorleans") };
+const LOCAUX = { Nice: nice, Nantes: nantes, Clermont: clermont, Bordeaux: odsOA("opendata.bordeaux-metropole.fr", "met_agenda", CHOA.replace("canonicalurl,", "")), "Orléans": odsOA("data.orleans-metropole.fr", "om-culture-openagenda-museesorleans") };
 async function paris() {
   const l = await lit("https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/que-faire-a-paris-/exports/json?" + new URLSearchParams({ select: "title,lead_text,qfap_tags,date_start,date_end,lat_lon,address_name,address_city,price_type,url", where: `date_end >= date'${J}' and date_start <= date'${plus(J, 31)}'` }));
   console.log("Paris", l.length);
