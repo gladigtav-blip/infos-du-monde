@@ -24,13 +24,15 @@ for (const f of F) {
   console.log(f.file_name, E.size);
 }
 const paris = e => e.m.has("XPAR"), xetra = e => ["XETA", "XETB", "XETR", "XETU"].some(m => e.m.has(m));
-const L = [...E].filter(([i, e]) => paris(e) || xetra(e) || i.startsWith("US")), T = L.map(([i, e]) => [i, xetra(e) ? "GY" : paris(e) ? "FP" : "US"]);
-console.log("à coder", L.length, "Paris", L.filter(x => paris(x[1])).length, "Xetra", L.filter(x => xetra(x[1])).length, "US", L.filter(x => x[0].startsWith("US")).length);
-if (process.env.ESSAI) { T.length = Math.min(T.length, 30); console.log(L.slice(0, 12).map(([i, e]) => i + " " + e.n + " " + [...e.m]).join("\n")); }
-const code = {}; for (let i = 0; i < T.length; i += 10) {
-  const lot = T.slice(i, i + 10); let r; for (let n = 0; n < 6; n++) { r = await fetch("https://api.openfigi.com/v3/mapping", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(lot.map(([v, x]) => ({ idType: "ID_ISIN", idValue: v, exchCode: x }))) }); if (r.ok) break; await dors(+(r.headers.get("ratelimit-reset") || 10) * 1000 + 1000); }
-  if (!r.ok) throw new Error("OpenFIGI " + r.status); (await r.json()).forEach((x, k) => { const d = x.data?.[0]; if (d?.ticker) code[lot[k][0]] = [lot[k][1], d.ticker, d.name]; }); await dors(2500);
+// Paris ou Francfort ; les fonds américains déjà proposés par la page sont repris de sa liste.
+const L = [...E].filter(([, e]) => paris(e) || xetra(e)); if (process.env.ESSAI) L.length = 30;
+console.log("à coder", L.length);
+// Une seule demande par fonds : OpenFIGI répond avec toutes ses cotations, on garde Francfort, dont les codes sont sans ambiguïté, sinon Paris.
+const code = {}; for (let i = 0; i < L.length; i += 10) {
+  const lot = L.slice(i, i + 10); let r; for (let n = 0; n < 6; n++) { r = await fetch("https://api.openfigi.com/v3/mapping", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(lot.map(([v]) => ({ idType: "ID_ISIN", idValue: v }))), signal: AbortSignal.timeout(30000) }).catch(e => ({ status: e.message })); if (r.ok) break; await dors((+r.headers?.get("ratelimit-reset") || 10) * 1000 + 1000); }
+  if (!r.ok) throw new Error("OpenFIGI " + r.status);
+  (await r.json()).forEach((x, k) => { const D = x.data || [], [v, e] = lot[k], t = c => D.find(d => d.exchCode === c)?.ticker; if (i + k < 3) console.log(v, D.map(d => d.exchCode + ":" + d.ticker).join(" ").slice(0, 300)); const g = xetra(e) && (t("GY") || t("GR")), f = paris(e) && t("FP"); if (g) code[v] = "XETR:" + g; else if (f) code[v] = "EURONEXT:" + f; }); await dors(2450);
 }
-const B = { GY: "XETR", FP: "EURONEXT", US: "AMEX" }, S = L.filter(([i]) => code[i]).map(([i, e]) => [`${B[code[i][0]]}:${code[i][1].replace("/", ".")}`, e.n.replace(/\s+/g, " ").trim().slice(0, 90), i]).sort((a, b) => a[1].localeCompare(b[1]));
+const S = L.filter(([i]) => code[i]).map(([i, e]) => [code[i].replace("/", "."), e.n.replace(/\s+(ETFS|CMN\s+CLASS ETF|Act\.? ?(au )?(Nom|Port)\..*)$/i, "").replace(/\s+/g, " ").trim().slice(0, 90), i]).sort((a, b) => a[1].localeCompare(b[1]));
 if (!process.env.ESSAI && S.length < 1000) { console.error("Relevé trop court :", S.length); process.exit(1); }
 writeFileSync("src/etf.json", JSON.stringify(S)); console.log(S.length, "ETF codés");
