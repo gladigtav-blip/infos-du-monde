@@ -92,7 +92,7 @@ function ville(c){cv=c;delete iaL[pays];const T=trips[pays];if(T){T.ville=c;if(!
 const majTout=()=>{if(pays){majR();majT();majC();majH();majI();majP()}CT.maj()};
 function retire(k){if(!trips[k])return;ote=[k,trips[k]];delete trips[k];garde();majTout();document.querySelector('[data-act="remet"]')?.focus({preventScroll:true})}
 function clicVoyage(d,b){
- if(clicAct(d)||clicG(d)||clicC(d)||clicIA(d))return true;copie="";
+ if(clicSorties(d)||clicAct(d)||clicG(d)||clicC(d)||clicIA(d))return true;copie="";
  if(d.pays)go(sc,"voyage-"+d.pays);
  else if(d.z)CT.va(CT.zoom(+d.z));
  else if(d.vi)ville(d.vi);
@@ -103,7 +103,7 @@ function clicVoyage(d,b){
  else if(d.act==="remet"){if(ote){const[k,T]=ote;ote=null;trips[k]=T;garde();majTout()}}
  else return false;return true}
 $("out").addEventListener("input",e=>{const t=e.target,T=trips[pays];if(tab!=="voyage"||!T)return;if(t.dataset.b){T.b[t.dataset.b]=Math.max(0,+t.value||0);$("tot").innerHTML=total(T);garde()}else if(t.dataset.j){T.j[t.dataset.j]=t.value.slice(0,1000);garde()}});
-$("out").addEventListener("change",e=>{const t=e.target,T=voy();if(tab!=="voyage")return;
+$("out").addEventListener("change",e=>{const t=e.target,T=voy();if(tab!=="voyage"||frO)return;
  if(t.id==="lp"&&t.value)return go(sc,"voyage-"+t.value);
  if(t.dataset.l){T[t.dataset.q][+t.dataset.l][1]=t.checked?1:0;return garde()}
  if(!/^v-/.test(t.id))return;const k=t.id.slice(2);if(k==="ville")return ville(t.value);if(k==="nb")T.nb=+t.value;else if(k==="enf")T.ages=Array.from({length:+t.value},(_,i)=>ag(T)[i]??8);else if(/^age/.test(k)){T.ages=[...ag(T)];T.ages[+k.slice(3)]=+t.value}else if(k==="dep")T.dep=t.value;
