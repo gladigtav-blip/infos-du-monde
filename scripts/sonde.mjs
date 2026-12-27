@@ -1,3 +1,5 @@
-import { FLUX, lire } from "./actualites.mjs";
-const O="https://gladigtav-blip.github.io";
-await Promise.all(FLUX.map(async f=>{const d=Date.now();try{const r=await fetch(f.u,{headers:{origin:O,"user-agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/140 Safari/537.36"},signal:AbortSignal.timeout(20000)});const t=await r.text(),L=lire(t);const a=r.headers.get("access-control-allow-origin");console.log("FL",a?"OUI":"non",a,r.status,f.s,f.t,L.length,"cache:"+r.headers.get("cache-control"),"age:"+r.headers.get("age"),Date.now()-d+"ms",Math.round((Date.now()-Math.max(...L.map(x=>x.t)))/6e4)+"min")}catch(e){console.log("FL ERR",f.s,f.t,e.message)}}));
+import { createRequire } from "node:module";import { FLUX } from "./actualites.mjs";
+const { chromium } = createRequire("/tmp/pw/")("playwright-core");
+const b=await chromium.launch({channel:"chrome"}),p=await b.newPage();await p.goto("https://gladigtav-blip.github.io/infos-du-monde/");
+const r=await p.evaluate(U=>Promise.all(U.map(async u=>{const d=Date.now();try{const r=await fetch(u,{cache:"no-cache",credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(9000)});const t=await r.text();return`${r.status} ${(t.match(/<item|<entry/g)||[]).length} titres ${Date.now()-d}ms ${r.redirected?"redirigé "+r.url:""}`}catch(e){return"ECHEC "+e.message}})),FLUX.filter(f=>f.d).map(f=>f.u));
+FLUX.filter(f=>f.d).forEach((f,i)=>console.log("FL",f.s,f.t,f.u,r[i]));await b.close();

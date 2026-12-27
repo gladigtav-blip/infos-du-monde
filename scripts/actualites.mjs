@@ -1,11 +1,12 @@
 // Lit les flux RSS des médias et écrit site/data/infos.json (titres, liens et heures du jour, heure de Paris).
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
-// Adresse | nom du média | thème | côté : f (France), m (Monde), a (selon les lieux cités dans le titre).
+// Adresse | nom du média | thème | côté : f (France), m (Monde), a (selon les lieux cités dans le titre)
+// | d si le média autorise la lecture directe depuis un navigateur : le bouton Actualiser du site l'interroge au moment du clic.
 export const FLUX = `
-https://www.francetvinfo.fr/france.rss|franceinfo|actualite|f
-https://www.francetvinfo.fr/titres.rss|franceinfo|actualite|a
-https://www.francetvinfo.fr/monde.rss|franceinfo|actualite|m
+https://www.francetvinfo.fr/france.rss|franceinfo|actualite|f|d
+https://www.francetvinfo.fr/titres.rss|franceinfo|actualite|a|d
+https://www.francetvinfo.fr/monde.rss|franceinfo|actualite|m|d
 https://www.lemonde.fr/societe/rss_full.xml|Le Monde|actualite|f
 https://www.lemonde.fr/international/rss_full.xml|Le Monde|actualite|m
 https://www.20minutes.fr/feeds/rss-une.xml|20 Minutes|actualite|a
@@ -18,10 +19,10 @@ https://www.rfi.fr/fr/rss|RFI|actualite|a
 https://fr.euronews.com/rss|Euronews|actualite|a
 https://www.courrierinternational.com/feed/all/rss.xml|Courrier international|actualite|m
 https://www.rts.ch/info/monde/?format=rss/news|RTS|actualite|m
-https://ici.radio-canada.ca/rss/96|Radio-Canada|actualite|m
+https://ici.radio-canada.ca/rss/96|Radio-Canada|actualite|m|d
 https://fr.investing.com/rss/news_25.rss|Investing.com|bourse|a
 https://fr.investing.com/rss/news.rss|Investing.com|bourse|a
-https://www.francetvinfo.fr/economie.rss|franceinfo|economie|a
+https://www.francetvinfo.fr/economie.rss|franceinfo|economie|a|d
 https://www.lemonde.fr/economie/rss_full.xml|Le Monde|economie|a
 https://www.lefigaro.fr/rss/figaro_economie.xml|Le Figaro|economie|a
 https://www.bfmtv.com/rss/economie/|BFM Business|economie|a
@@ -32,39 +33,39 @@ https://www.rts.ch/info/economie/?format=rss/news|RTS|economie|m
 https://www.numerama.com/feed/|Numerama|informatique|a
 https://www.01net.com/feed/|01net|informatique|a
 https://www.clubic.com/feed/news.rss|Clubic|informatique|a
-https://www.zdnet.fr/feeds/rss/actualites/|ZDNet|informatique|a
+https://www.zdnet.fr/feeds/rss/actualites/|ZDNet|informatique|a|d
 https://www.lemondeinformatique.fr/flux-rss/thematique/toutes-les-actualites/rss.xml|Le Monde informatique|informatique|a
 https://www.lemonde.fr/pixels/rss_full.xml|Le Monde|informatique|a
-https://www.francetvinfo.fr/internet.rss|franceinfo|informatique|a
-https://www.francetvinfo.fr/sciences.rss|franceinfo|sciences|a
+https://www.francetvinfo.fr/internet.rss|franceinfo|informatique|a|d
+https://www.francetvinfo.fr/sciences.rss|franceinfo|sciences|a|d
 https://www.lemonde.fr/sciences/rss_full.xml|Le Monde|sciences|a
 https://www.sciencesetavenir.fr/rss.xml|Sciences et Avenir|sciences|a
 https://www.futura-sciences.com/rss/actualites.xml|Futura|sciences|a
 https://www.futura-sciences.com/rss/espace/actualites.xml|Futura|sciences|a
-https://lejournal.cnrs.fr/rss|CNRS Le journal|sciences|f
+https://lejournal.cnrs.fr/rss|CNRS Le journal|sciences|f|d
 https://theconversation.com/fr/articles.atom|The Conversation|sciences|a
 https://www.rfi.fr/fr/science/rss|RFI|sciences|m
 https://www.rts.ch/info/sciences-tech/?format=rss/news|RTS|sciences|m
-https://ici.radio-canada.ca/rss/4165|Radio-Canada|sciences|m
-https://www.francetvinfo.fr/sante.rss|franceinfo|sante|a
+https://ici.radio-canada.ca/rss/4165|Radio-Canada|sciences|m|d
+https://www.francetvinfo.fr/sante.rss|franceinfo|sante|a|d
 https://www.lemonde.fr/sante/rss_full.xml|Le Monde|sante|a
 https://www.20minutes.fr/feeds/rss-sante.xml|20 Minutes|sante|a
 https://www.sciencesetavenir.fr/sante/rss.xml|Sciences et Avenir|sante|a
 https://www.futura-sciences.com/rss/sante/actualites.xml|Futura|sante|a
 https://presse.inserm.fr/feed/|Inserm|sante|f
 https://news.un.org/feed/subscribe/fr/news/topic/health/feed/rss.xml|ONU Info|sante|m
-https://dwh.lequipe.fr/api/edito/rss?path=/|L'Équipe|sport|a
+https://dwh.lequipe.fr/api/edito/rss?path=/|L'Équipe|sport|a|d
 https://rmcsport.bfmtv.com/rss/fil-sport/|RMC Sport|sport|a
-https://www.francetvinfo.fr/sports.rss|franceinfo|sport|a
+https://www.francetvinfo.fr/sports.rss|franceinfo|sport|a|d
 https://www.lemonde.fr/sport/rss_full.xml|Le Monde|sport|a
 https://www.lefigaro.fr/rss/figaro_sport.xml|Le Figaro|sport|a
 https://www.ouest-france.fr/rss/sport|Ouest-France|sport|a
 https://www.rts.ch/sport/?format=rss/news|RTS|sport|m
 https://www.team-aaa.com/rss/full.xml|Team aAa|esport|a
-https://dwh.lequipe.fr/api/edito/rss?path=/Esport/|L'Équipe|esport|a
+https://dwh.lequipe.fr/api/edito/rss?path=/Esport/|L'Équipe|esport|a|d
 https://www.lemonde.fr/e-sport/rss_full.xml|Le Monde|esport|a
 https://www.franceinfo.fr/sports/esport.rss|franceinfo|esport|a
-https://www.francetvinfo.fr/environnement.rss|franceinfo|climat|a
+https://www.francetvinfo.fr/environnement.rss|franceinfo|climat|a|d
 https://www.lemonde.fr/climat/rss_full.xml|Le Monde|climat|a
 https://www.20minutes.fr/feeds/rss-planete.xml|20 Minutes|climat|a
 https://vert.eco/feed|Vert|climat|a
@@ -74,16 +75,16 @@ https://www.20minutes.fr/feeds/rss-cinema.xml|20 Minutes|cinema|f
 https://www.lemonde.fr/cinema/rss_full.xml|Le Monde|cinema|f
 https://www.lefigaro.fr/rss/figaro_cinema.xml|Le Figaro|cinema|f
 https://www.telerama.fr/rss/cinema.xml|Télérama|cinema|f
-https://www.francetvinfo.fr/culture/cinema.rss|franceinfo|cinema|f
+https://www.francetvinfo.fr/culture/cinema.rss|franceinfo|cinema|f|d
 https://www.ecranlarge.com/feed|Écran Large|cinema|f
 https://www.cineserie.com/feed/|CinéSérie|cinema|f
 https://www.journaldugeek.com/category/pop-culture/cinema/feed/|Journal du Geek|cinema|f
-https://www.francetvinfo.fr/culture.rss|franceinfo|culture|a
+https://www.francetvinfo.fr/culture.rss|franceinfo|culture|a|d
 https://www.lemonde.fr/culture/rss_full.xml|Le Monde|culture|a
 https://www.telerama.fr/rss/une.xml|Télérama|culture|a
 https://www.france24.com/fr/culture/rss|France 24|culture|m
 https://www.rfi.fr/fr/culture/rss|RFI|culture|m
-`.trim().split("\n").map(l => { const [u, s, t, z] = l.split("|"); return { u, s, t, z }; });
+`.trim().split("\n").map(l => { const [u, s, t, z, d] = l.split("|"); return { u, s, t, z, d: d === "d" }; });
 
 const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", laquo: "«", raquo: "»", hellip: "…", ndash: "–", mdash: "—", eacute: "é", egrave: "è", agrave: "à", ccedil: "ç", ecirc: "ê", euro: "€" };
 const decode = s => s.replace(/&(#x[\da-f]+|#\d+|\w+);/gi, (m, e) => e[0] === "#" ? String.fromCodePoint(Math.min(0x10ffff, e[1].toLowerCase() === "x" ? parseInt(e.slice(2), 16) : +e.slice(1))) : ENT[e] ?? m);
@@ -130,8 +131,8 @@ export function situe(titre, L) {
   return { fr, mo, F: T.find(x => x.z === "f"), M: T.find(x => x.z === "m") };
 }
 // Deux titres qui partagent l'essentiel de leurs mots racontent la même information.
-const mots = t => new Set(norm(t).split(" ").filter(m => m.length > 3));
-const proche = (a, b) => { let n = 0; for (const m of a) if (b.has(m)) n++; return n >= 4 && n / Math.min(a.size, b.size) > .6; };
+export const mots = t => new Set(norm(t).split(" ").filter(m => m.length > 3));
+export const proche = (a, b) => { let n = 0; for (const m of a) if (b.has(m)) n++; return n >= 4 && n / Math.min(a.size, b.size) > .6; };
 const PUB = /\b(bon plan|bons plans|code promo|promo|soldes|horoscope|mots croises|sudoku|quiz|publi|en direct sur quelle chaine|loto|euromillions|investingpro|coin master|boutique fortnite|tours gratuits)\b/;
 const MAX = 24, MINI = 8, VEILLE = 3; // Après minuit, les titres des trois jours précédents complètent un thème jusqu'à MINI.
 
