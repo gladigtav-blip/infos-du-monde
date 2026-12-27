@@ -2,7 +2,7 @@
 const MAXS=8;let suivis=load("suivis",[]);suivis=(Array.isArray(suivis)?suivis:[]).filter(x=>x&&Object.hasOwn(SPORTS,x.s)&&typeof x.n==="string").slice(0,MAXS);
 let acQ="",sqQ="",sqO=false,RX=[],ordA=load("accueilOrdre",[]),apres=null;if(!Array.isArray(ordA))ordA=[];
 let choisitEnt=()=>{},blocInstall=()=>"";
-const BLA={meteo:"Ma météo",equipes:"Mes équipes",cinema:"Mon cinéma",titres:"Les derniers titres",dates:"À retenir"};
+const BLA={meteo:"Ma météo",equipes:"Mes équipes",favoris:"Mes favoris",cinema:"Mon cinéma",titres:"Les derniers titres",dates:"À retenir"};
 const blocsA=()=>{const K=Object.keys(BLA),O=ordA.filter((k,i)=>K.includes(k)&&ordA.indexOf(k)===i);return[...O,...K.filter(k=>!O.includes(k))]};
 const RGH={t:"Ranger mon accueil",s:"",L:blocsA,n:k=>BLA[k],p:L=>{ordA=L;save("accueilOrdre",L)},o:()=>ordA.length};
 // Tous les rendez-vous et classements connus, France et Monde réunis.
@@ -26,6 +26,7 @@ function carteS(x,E){const k=ck(x.n),ev=E.find(e=>e.s===x.s&&!joue(e)&&(x.c?ck(c
  for(const c of C){if(x.c){if(ck(c.nom)===k&&c.l[0]&&!r)r=`${c.fini?"Vainqueur":"En tête"} : ${esc(nomE(c.l[0][0]))}, au ${dl(c.date,{day:"numeric",month:"long"})}`}else{const i=c.l.findIndex(l=>ck(nomE(l[0]))===k);if(i>=0&&!r)r=`${i+1}${i?"e":"er"} : ${esc(c.nom)}${c.titre?", "+esc(c.titre):""}, au ${dl(c.date,{day:"numeric",month:"long"})}`}}
  return`<div class="sq"><button data-vs2="${esc(x.s+"|"+(x.c||0)+"|"+x.n)}"><b>${esc(x.n)}</b><small>${SPORTS[x.s][0]}${r?". "+r:""}</small>${ev?`<span><strong>${quand(ev)}</strong> ${esc(ev.nom)}</span>${tvHtml(ev)}`:`<span>Pas de rendez-vous connu pour l'instant.</span>`}</button>${sqO?`<button class="sup" data-sv2="${esc(x.s+"|"+(x.c||0)+"|"+x.n)}" aria-label="Ne plus suivre ${esc(x.n)}">Retirer</button>`:""}</div>`}
 const BA={
+ favoris:blocFav,
  meteo(){const N=Object.keys(VILLE).sort((a,b)=>a.localeCompare(b,"fr")),v=VILLE[vsem]?vsem:"Paris",c=meteo()?.cartes.find(x=>x[0]===v)?.[1],W=semaine()?.villes.find(x=>x[0]===v)?.[1]||[],a=W.find(x=>x[0]===auj()),w=W.find(x=>x[0]===jPlus(1)),mo=moment0();
   return`<select class="vs" id="acv" aria-label="Ma ville">${N.map(n=>`<option ${n===v?"selected":""}>${n}</option>`).join("")}</select>${c?`<div class="m3">${MOM.map((m,i)=>`<div class="${i===mo?"ici":""}"><small>${m}</small>${c[i]?`<span title="${CIEL[c[i][1]][0]}">${ico(c[i][1],i===2)}</span><b>${c[i][0]}°</b><small>${CIEL[c[i][1]][0]}</small>`:"<b>–</b>"}</div>`).join("")}</div>`:a?`<p class="aj">${ico(a[3])}<span><b>${a[1]} à ${a[2]}°</b> ${CIEL[a[3]][0]} aujourd'hui</span></p>`:`<p class="note">${busy?"Les prévisions arrivent.":"Pas encore de prévisions du jour pour cette ville."}</p>`}${w?`<p class="dm">Demain : ${CIEL[w[3]][0].toLowerCase()}, de ${w[1]} à ${w[2]} °C.</p>`:""}<button class="more" data-ac="france-meteo">Voir les 7 prochains jours</button>`},
  equipes(){const E=suivis.length?evTous():[];return(suivis.length?`<div class="sqs">${suivis.map(x=>carteS(x,E)).join("")}</div>`:`<p class="note">Suivez vos équipes, vos joueurs et vos compétitions : leur prochain rendez-vous et leur classement s'affichent ici.</p>`)
@@ -67,6 +68,7 @@ function clicAccueil(d){
  if(d.rx)RX[+d.rx]?.();
  else if(d.ac){if(d.ac==="seances"){apres=()=>{rubC="seances"};go(sc,"cinema")}else if(/^(cinema|plans|voyage)/.test(d.ac))go(sc,d.ac);else{const[s,t]=d.ac.split("-");go(s,t||"tout")}}
  else if(d.fichea)fiche(cine.films[+d.fichea]);
+ else if(clicFavA(d));
  else if(d.rga)ouvreR(RGH);
  else if(d.sqo){sqO=!sqO;sqQ="";majA();$(sqO?"sqq":"acc")?.focus?.({preventScroll:true})}
  else if(d.vs2){const[s,c,...n]=d.vs2.split("|");ouSuivi({s,c:+c,n:n.join("|")})}

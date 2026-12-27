@@ -1,0 +1,25 @@
+// --- Mes ETF : parts et prix d'achat notés par la personne, gardés sur son appareil ---
+// Aucun cours n'est relevé automatiquement : la personne recopie celui de sa banque ou du graphique.
+const MAXE=40;let mesE=load("mesEtf",[]);mesE=(Array.isArray(mesE)?mesE:[]).filter(x=>x&&typeof x.c==="string"&&CODEE.test(x.c)&&typeof x.n==="string").slice(0,MAXE);
+const garE=()=>save("mesEtf",mesE),devE=c=>/^(EURONEXT|XETR):/.test(c)?"EUR":"USD",NBR=/^\d{1,9}([.,]\d{1,6})?$/;
+const lisN=s=>{const v=String(s??"").replace(/[\s\u00a0\u202f€$]/g,"");return NBR.test(v)?+v.replace(",","."):null};
+const sou=(n,d)=>n.toLocaleString("fr-FR",{style:"currency",currency:d}),ecri=n=>n==null?"":n.toLocaleString("fr-FR",{maximumFractionDigits:6,useGrouping:false});
+const signe=(g,d,b)=>`${g>0?"+":g<0?"−":""}${sou(Math.abs(g),d)}${b>0?` (${g>0?"+":g<0?"−":""}${Math.abs(g/b*100).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1})} %)`:""}`;
+const mot=g=>g>0?"Gain":g<0?"Perte":"Ni gain ni perte";
+const resE=x=>{const d=devE(x.c);if(!(x.q>0)||x.a==null)return"Notez le nombre de parts et le prix d'achat.";const inv=x.q*x.a;if(x.p==null)return`Investi : ${sou(inv,d)}. Notez le cours actuel pour voir votre gain ou votre perte.`;const v=x.q*x.p,g=v-inv;return`<b>${mot(g)} : ${signe(g,d,inv)}</b><br>Valeur : ${sou(v,d)}, investi : ${sou(inv,d)}. Cours noté ${x.j===auj()?"aujourd'hui":"le "+day(x.j)}.`};
+function totE(){const T={};let sans=0;for(const x of mesE){if(!(x.q>0)||x.a==null||x.p==null){sans++;continue}const d=devE(x.c),t=T[d]??=[0,0];t[0]+=x.q*x.a;t[1]+=x.q*x.p}
+ const L=Object.entries(T);if(!L.length)return"";return`<div class="met">${L.map(([d,[i,v]])=>`<p><small>Total${L.length>1?d==="EUR"?" en euros":" en dollars":""}</small><b>${sou(v,d)}</b><span>${mot(v-i)} : ${signe(v-i,d,i)}</span></p>`).join("")}</div>${sans?`<p class="note">${sans>1?sans+" ETF incomplets ne sont pas comptés":"1 ETF incomplet n'est pas compté"} dans ce total.</p>`:""}`}
+const chE=(x,i,k,t)=>`<label>${t}<input data-mek="${k}" data-mei="${i}" inputmode="decimal" autocomplete="off" maxlength="16" value="${ecri(x[k])}"></label>`;
+function blocME(){if(!mesE.length)return'<p class="note">Choisissez un ETF, puis touchez « Ajouter à mes ETF » pour suivre votre gain ou votre perte.</p>';
+ return`<div id="metot">${totE()}</div><div class="mes">${mesE.map((x,i)=>`<section class="me"><h3>${esc(x.n)} <small class="cod">${esc(codeE([0,x.c]))}</small></h3><div class="mei">${chE(x,i,"q","Parts")}${chE(x,i,"a",`Prix d'achat (${devE(x.c)==="EUR"?"€":"$"})`)}${chE(x,i,"p",`Cours actuel (${devE(x.c)==="EUR"?"€":"$"})`)}</div><p class="mer" id="mer${i}" role="status">${resE(x)}</p><div class="ba"><button data-mev="${esc(x.c)}">Voir ${SITE?"le graphique":"la fiche"}</button><button data-mex="${i}">Retirer</button></div></section>`).join("")}</div><p class="note">Le prix d'achat est le prix moyen d'une part, frais compris si vous voulez. Recopiez le cours actuel depuis votre banque${SITE?" ou le graphique":""} : il n'existe pas de source gratuite et autorisée pour le relever ici. Ces montants restent sur cet appareil.</p>`}
+const pageME=()=>`<section id="me" class="mesw"><h2>Mes ETF</h2><div id="mel">${blocME()}</div></section>`;
+const btnE=e=>`<button class="${mesE.some(x=>x.c===e[1])?"":"b1"}" data-mea="${esc(e[1])}">${mesE.some(x=>x.c===e[1])?"Déjà dans mes ETF":"Ajouter à mes ETF"}</button>`;
+const majME=()=>{if($("mel"))$("mel").innerHTML=blocME();const b=document.querySelector("[data-mea]"),e=choixE(sc);if(b)b.outerHTML=btnE(e)};
+function clicME(d){
+ if(d.mea){const e=choixE(sc);if(!mesE.some(x=>x.c===e[1])){if(mesE.length>=MAXE)return true;mesE=[...mesE,{c:e[1],n:e[0],q:null,a:null,p:null}];garE();majME()}const i=mesE.findIndex(x=>x.c===e[1]),n=document.querySelector(`[data-mei="${i}"][data-mek="q"]`);n?.closest(".me").scrollIntoView({block:"center"});n?.focus({preventScroll:true})}
+ else if(d.mex!==undefined){const b=document.querySelector(`[data-mex="${d.mex}"]`);if(b.dataset.sur){mesE=mesE.filter((_,i)=>i!==+d.mex);garE();majME()}else{b.dataset.sur=1;b.textContent="Confirmer le retrait"}}
+ else if(d.mev){const x=mesE.find(x=>x.c===d.mev),z=Object.keys(ETF).find(z=>Object.values(ETF[z]).flat().some(e=>e[1]===x?.c));if(!x)return true;if(z&&z!==sc){etfC[z]=x.c;save("etf",etfC);if(z==="france")bf="etf";else bm="etf";go(z,"bourse");setTimeout(()=>$("etfn")?.scrollIntoView({block:"start"}),80);return true}
+  if(!z){etfX[sc]=[x.n,x.c,"",null];save("etfx",etfX)}etfC[sc]=x.c;save("etf",etfC);draw();$("etfn")?.scrollIntoView({block:"start"})}
+ else return false;return true}
+document.addEventListener("input",e=>{const t=e.target,k=t.dataset?.mek;if(!k)return;const x=mesE[+t.dataset.mei],v=lisN(t.value);if(!x)return;const vide=!t.value.trim();t.toggleAttribute("aria-invalid",!vide&&v==null);if(!vide&&v==null){$("mer"+t.dataset.mei).textContent="Écrivez un nombre, par exemple 12,50.";return}
+ x[k]=vide?null:v;if(k==="p")x.j=auj();garE();$("mer"+t.dataset.mei).innerHTML=resE(x);$("metot").innerHTML=totE()});
