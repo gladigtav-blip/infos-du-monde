@@ -7,5 +7,4 @@ jobs:
     timeout-minutes: 4
     steps:
       - uses: actions/checkout@v4
-      - run: node scripts/sorties.mjs
-      - run: echo "JSON $(cat site/data/sorties.json)"
+      - run: node scripts/dbg.mjs

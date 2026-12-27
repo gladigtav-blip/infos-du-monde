@@ -42,7 +42,7 @@ export function range(E, villes, J) {
 const lit = async u => { const r = await fetch(u, { headers: { "user-agent": "InfosDuMonde/1.0 (agenda des sorties)" }, signal: AbortSignal.timeout(90000) }); if (!r.ok) throw new Error("HTTP " + r.status + " " + (await r.text()).slice(0, 200)); return r.json(); };
 const ville = v => net(v).toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
 const J = jourParis(), lien = u => /^https:\/\/[^\s"<>]+$/.test(u || "") ? u : "";
-async function openagenda() {
+export async function openagenda() {
   const f = "title_fr,description_fr,keywords_fr,conditions_fr,firstdate_begin,lastdate_end,location_coordinates,location_name,location_city,canonicalurl,originagenda_title,status,attendancemode";
   const w = `lastdate_end >= date'${J}' and firstdate_begin <= date'${plus(J, 31)}' and firstdate_begin >= date'${plus(J, -550)}' and location_countrycode = "FR"`;
   const l = await lit("https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/evenements-publics-openagenda/exports/json?" + new URLSearchParams({ select: f, where: w }));
