@@ -1,26 +1,36 @@
-// Relève les ETF cotés à Paris, à Francfort et aux États-Unis avec leur code ISIN, et écrit src/etf.json.
-// À relancer de temps en temps pour ajouter les nouveaux fonds : node scripts/etf.mjs
-// Chaque ligne : [code TradingView, nom, ISIN, frais annuels en % ou null].
-import { writeFileSync } from "node:fs";
-const COL = ["name", "description", "isin", "expense_ratio", "currency", "aum"];
-async function page(marche, filtre, de) {
-  const r = await fetch(`https://scanner.tradingview.com/${marche}/scan`, { method: "POST", headers: { "content-type": "application/json", "user-agent": "InfosDuMonde/1.0" }, body: JSON.stringify({ columns: COL, filter: [{ left: "typespecs", operation: "has", right: ["etf"] }, ...filtre], range: [de, de + 500], sort: { sortBy: "aum", sortOrder: "desc" } }), signal: AbortSignal.timeout(30000) });
-  if (!r.ok) throw new Error(`${marche} : HTTP ${r.status}`);
-  return (await r.json()).data || [];
-}
-async function tout(marche, bourses, max) {
-  const L = []; for (let i = 0; i < max; i += 500) { const p = await page(marche, [{ left: "exchange", operation: "in_range", right: bourses }], i); L.push(...p); if (p.length < 500) break; }
-  console.log(marche, L.length); return L;
-}
-const net = s => String(s || "").replace(/\s*(-\s*)?(Capitalisation|Distribution|Accum\.? ?(Shs|Ptg)?|FCP (Parts|Units)|Parts|Shs)\b/gi, " ").replace(/\s+/g, " ").replace(/[\s-]+$/, "").trim();
-const vus = new Map();
-// Une seule cotation par fonds : Paris d'abord, puis Francfort, en euros de préférence.
-for (const [L, eur] of [[await tout("france", ["EURONEXT"], 4000), true], [await tout("germany", ["XETR"], 4000), true], [await tout("america", ["AMEX", "NASDAQ", "NYSE", "CBOE"], 2500), false]])
-  for (const pref of [true, false]) for (const { s, d } of L) {
-    const [, nom, isin, frais, dev] = d; if (!/^[A-Z]{2}[A-Z0-9]{9}\d$/.test(isin || "") || vus.has(isin) || !nom) continue;
-    if (eur && pref && dev !== "EUR") continue;
-    vus.set(isin, [s, net(nom).slice(0, 90), isin, typeof frais === "number" ? Math.round(frais * 100) / 100 : null]);
+// Dresse la liste des ETF retrouvables par leur code ISIN et écrit src/etf.json : node scripts/etf.mjs
+// Sources ouvertes : registre FIRDS de l'ESMA (codes ISIN et noms officiels) et OpenFIGI (codes de Bourse).
+// Chaque ligne : [code affiché par le graphique, nom, ISIN]. Sans clé OpenFIGI, compter une quinzaine de minutes.
+import { execFileSync, spawn } from "node:child_process";
+import { createWriteStream, writeFileSync, mkdtempSync } from "node:fs";
+import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
+const dors = ms => new Promise(r => setTimeout(r, ms)), jour = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+const q = `https://registers.esma.europa.eu/solr/esma_registers_firds_files/select?q=*&fq=publication_date:%5B${jour(10)}T00:00:00Z%20TO%20${jour(0)}T23:59:59Z%5D&wt=json&rows=1000`;
+const docs = (await (await fetch(q, { signal: AbortSignal.timeout(30000) })).json()).response.docs.filter(d => /^FULINS_C_/.test(d.file_name));
+const der = docs.map(d => d.file_name.slice(9, 17)).sort().pop(), F = docs.filter(d => d.file_name.includes(der)); if (!F.length) throw new Error("Aucun fichier FIRDS récent");
+const E = new Map(), dir = mkdtempSync("/tmp/firds-"), dec = s => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&apos;/g, "'").replace(/&quot;/g, '"');
+for (const f of F) {
+  const z = `${dir}/${f.file_name}`; await pipeline(Readable.fromWeb((await fetch(f.download_link)).body), createWriteStream(z)); execFileSync("unzip", ["-tqq", z]);
+  const p = spawn("unzip", ["-p", z]); p.stdout.setEncoding("utf8"); let b = "";
+  for await (const c of p.stdout) {
+    b += c; let i; while ((i = b.indexOf("</RefData>")) >= 0) {
+      const x = b.slice(0, i); b = b.slice(i + 10); const v = k => (x.match(new RegExp(`<${k}>([^<]*)<`)) || [])[1] || "";
+      if (!v("ClssfctnTp").startsWith("CE")) continue;
+      const isin = v("Id"), mic = (x.match(/<TradgVnRltdAttrbts>\s*<Id>([^<]*)</) || [])[1], fin = v("TermntnDt"); if (fin && fin.slice(0, 10) < jour(0)) continue;
+      const e = E.get(isin) || { n: dec(v("FullNm")), m: new Set() }; e.m.add(mic); E.set(isin, e);
+    }
   }
-if (vus.size < 1500) { console.error("Relevé trop court :", vus.size); process.exit(1); }
-writeFileSync("src/etf.json", JSON.stringify([...vus.values()]));
-console.log(vus.size, "ETF");
+  console.log(f.file_name, E.size);
+}
+const paris = e => e.m.has("XPAR"), xetra = e => ["XETA", "XETB", "XETR", "XETU"].some(m => e.m.has(m));
+const L = [...E].filter(([i, e]) => paris(e) || xetra(e) || i.startsWith("US")), T = L.map(([i, e]) => [i, xetra(e) ? "GY" : paris(e) ? "FP" : "US"]);
+console.log("à coder", L.length, "Paris", L.filter(x => paris(x[1])).length, "Xetra", L.filter(x => xetra(x[1])).length, "US", L.filter(x => x[0].startsWith("US")).length);
+if (process.env.ESSAI) { T.length = Math.min(T.length, 30); console.log(L.slice(0, 12).map(([i, e]) => i + " " + e.n + " " + [...e.m]).join("\n")); }
+const code = {}; for (let i = 0; i < T.length; i += 10) {
+  const lot = T.slice(i, i + 10); let r; for (let n = 0; n < 6; n++) { r = await fetch("https://api.openfigi.com/v3/mapping", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(lot.map(([v, x]) => ({ idType: "ID_ISIN", idValue: v, exchCode: x }))) }); if (r.ok) break; await dors(+(r.headers.get("ratelimit-reset") || 10) * 1000 + 1000); }
+  if (!r.ok) throw new Error("OpenFIGI " + r.status); (await r.json()).forEach((x, k) => { const d = x.data?.[0]; if (d?.ticker) code[lot[k][0]] = [lot[k][1], d.ticker, d.name]; }); await dors(2500);
+}
+const B = { GY: "XETR", FP: "EURONEXT", US: "AMEX" }, S = L.filter(([i]) => code[i]).map(([i, e]) => [`${B[code[i][0]]}:${code[i][1].replace("/", ".")}`, e.n.replace(/\s+/g, " ").trim().slice(0, 90), i]).sort((a, b) => a[1].localeCompare(b[1]));
+if (!process.env.ESSAI && S.length < 1000) { console.error("Relevé trop court :", S.length); process.exit(1); }
+writeFileSync("src/etf.json", JSON.stringify(S)); console.log(S.length, "ETF codés");
