@@ -1,17 +1,12 @@
-name: Essai sources et plans
+name: Essai agenda
 on: { push: { branches: [essai2], paths: [".github/workflows/essai.yml", "scripts/**"] } }
 permissions: { contents: read }
 jobs:
-  tour:
+  agenda:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: node scripts/tour.mjs
-  plans:
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
-    strategy: { matrix: { part: [0, 1, 2, 3] } }
-    steps:
-      - uses: actions/checkout@v4
-      - run: node scripts/plans-villes.mjs ${{ matrix.part }} 4
+      - run: time node scripts/sorties.mjs
+      - uses: actions/upload-artifact@v4
+        with: { name: sorties, path: site/data }
