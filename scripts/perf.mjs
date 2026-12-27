@@ -5,7 +5,7 @@ import { createReadStream, readFileSync, writeFileSync, mkdtempSync } from "node
 import { createInterface } from "node:readline";
 const FIN = +(process.argv[2] || new Date().getFullYear() - 1), DEB = FIN - 9;
 // Fonds suivis en plus de ceux de la page : ils servent d'équivalent aux ETF européens qui suivent le même indice.
-const PLUS = ["URTH", "ACWI", "FEZ", "EEM", "EEMA", "IEUR", "IXN", "IXJ", "EUFN", "QQQM", "VOO", "IVV"];
+const PLUS = ["URTH", "ACWI", "FEZ", "EEM", "EEMA", "IEUR", "IXN", "IXJ", "EUFN", "USNQX", "VOO", "IVV"];
 const page = JSON.parse(readFileSync("src/etf-page.json", "utf8")).map(x => x[0]).filter(c => !/^(EURONEXT|XETR):/.test(c)).map(c => c.split(":")[1]);
 const veut = new Set([...page, ...PLUS]), H = { "User-Agent": "infos-app data client" }, dir = mkdtempSync("/tmp/rr-");
 const lignes = async (f, fn) => { let t; for await (const l of createInterface({ input: createReadStream(f) })) { const c = l.split("\t"); if (!t) { t = Object.fromEntries(c.map((n, i) => [n, i])); continue; } fn(k => c[t[k]] || ""); } };
@@ -32,10 +32,14 @@ const CL = {};
 await trimestre(FIN, "q4", true);
 for (const q of ["q1", "q2", "q3", "q4"]) await trimestre(FIN + 1, q);
 for (const a of [FIN, FIN - 1]) for (const q of ["q1", "q2"]) await trimestre(a, q, true);
+// Ces fonds publient leur prospectus en décembre : l'année 2025 est recopiée de la page officielle du fonds (rendement de l'actif net),
+// après avoir vérifié que ses années 2021 à 2024 sont identiques à celles du prospectus.
+const COMPL = { URTH: { 2025: .2128 }, EZU: { 2025: .3966 }, EWQ: { 2025: .2836 }, EEM: { 2025: .3334 }, INDA: { 2025: .0247 }, MCHI: { 2025: .3107 }, EWG: { 2025: .3515 }, EWJ: { 2025: .2592 }, EWY: { 2025: .9757 }, EWU: { 2025: .3445 }, EWT: { 2025: .2781 }, EWZ: { 2025: .4819 }, EUFN: { 2025: .6523 } };
 const an = Array.from({ length: 10 }, (_, i) => DEB + i), T = {}, F = {}, r4 = x => Math.round(x * 1e4) / 1e4;
 for (const t of veut) {
   const o = P[t]; if (!o) { console.log("absent", t); continue; }
   const f = o.f.NetExpensesOverAssets ?? o.f.ExpensesOverAssets; if (f > 0 && f < .03) F[t] = Math.round(f * 1e6) / 1e4;
+  for (const [a, v] of Object.entries(COMPL[t] || {})) o.a[a] ??= v;
   const L = an.map(a => o.a[a] ?? null); if (L.at(-1) == null) { console.log("sans " + FIN, t, JSON.stringify(o.a), Object.keys(F).includes(t)); continue; }
   // Contrôle : le produit des années doit retrouver la moyenne à 5 et 10 ans donnée par le même document.
   let ok = true; for (const [n, q] of [[5, "20"], [10, "40"]]) { const m = o.moy[q], s = L.slice(10 - n); if (m == null || s.includes(null)) continue; const c = s.reduce((p, x) => p * (1 + x), 1) ** (1 / n) - 1; if (Math.abs(c - m) > .002) { console.log("écart", t, n, r4(c), m); ok = false; } }
