@@ -9,3 +9,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: time node scripts/sorties.mjs
       - run: node -e 'const o=JSON.parse(require("fs").readFileSync("site/data/sorties/tout.json"));console.log("JOUR "+o.jour+" "+o.lu);for(const n in o.e)console.log("VILLE "+JSON.stringify([n,o.e[n]]))'
+  plans:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy: { matrix: { part: [0, 1, 2, 3, 4] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/plans-villes.mjs ${{ matrix.part }} 5
