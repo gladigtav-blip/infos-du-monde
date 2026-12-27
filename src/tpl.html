@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Infos du monde</title>
-<meta name="claude:search" content="Application d'informations mondiales pensée pour le téléphone. Un accueil personnel (météo, équipes suivies, cinéma, titres du jour) avec une recherche dans toute l'application, puis six catégories : Informations, Sport, Esport, Cinéma, Voyage et Bons plans (dates des soldes, offres du moment et calcul des réductions). Cinéma montre les films en salle et à venir, leurs bandes-annonces et l'actualité du cinéma. Informations contient deux onglets, France et Monde, avec chacun les mêmes thèmes (la météo est réservée à la France) : bourse, actualité, informatique, économie, sciences, santé, sport, climat et culture, avec une carte colorée et, pour la bourse, une carte des grandes bourses et des graphiques en 3D, avec la source et la date de chaque information. Les informations du jour passent en premier ; elles se renouvellent par une recherche automatique et une catégorie Voyage propose une carte du monde interactive, une recherche de destination, un comparateur de vols et d'hôtels, des infos pratiques, un planificateur et un mode IA qui crée le programme du voyage. Aussi appelée agrégateur d'actualités.">
+<meta name="claude:search" content="Application d'informations mondiales pensée pour le téléphone. Un accueil personnel (météo, équipes suivies, cinéma, titres du jour) avec une recherche dans toute l'application, puis six catégories : Informations, Sport, Esport, Cinéma, Voyage et Bons plans (dates des soldes, offres du moment et calcul des réductions). Cinéma montre les films en salle et à venir, leurs bandes-annonces et l'actualité du cinéma. Informations contient deux onglets, France et Monde, avec chacun les mêmes thèmes (la météo est réservée à la France) : bourse, actualité, politique, informatique, économie, sciences, santé, sport, climat et culture, avec une carte colorée et, pour la bourse, une carte des grandes bourses et des graphiques en 3D, avec la source et la date de chaque information. Les informations du jour passent en premier ; elles se renouvellent par une recherche automatique et une catégorie Voyage propose une carte du monde interactive, une recherche de destination, un comparateur de vols et d'hôtels, des infos pratiques, un planificateur et un mode IA qui crée le programme du voyage. Aussi appelée agrégateur d'actualités.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
 <style>
@@ -154,9 +154,9 @@ const SITE=@@SITE@@;
 const BASE="2026-12-26T16:31:00Z",PAUSE=30*60e3;
 const REG=["Europe","Amériques","Asie","Afrique","Moyen-Orient","Océanie","Monde"];
 const COL={autre:"#0a4bd6"};
-const NOM={meteo:"Météo",bourse:"Bourse",actualite:"Actualité",informatique:"Informatique",economie:"Économie",sciences:"Sciences",sante:"Santé",sport:"Sport",esport:"Esport",climat:"Climat",culture:"Culture",cinema:"Cinéma"},LIEU={france:"France",monde:"Monde"};
+const NOM={meteo:"Météo",bourse:"Bourse",actualite:"Actualité",politique:"Politique",informatique:"Informatique",economie:"Économie",sciences:"Sciences",sante:"Santé",sport:"Sport",esport:"Esport",climat:"Climat",culture:"Culture",cinema:"Cinéma"},LIEU={france:"France",monde:"Monde"};
 // Sélection de départ : chaque fait a été lu à la source indiquée.
-const DATA=@@DATA@@;
+const DATA=@@DATA@@;if(SITE)for(const z in LIEU)DATA[z].politique={items:[]};
 const CAC=@@CAC@@;
 // Heures habituelles des séances, à l'heure locale de chaque place (jours fériés non pris en compte).
 const PLACE={"S&P 500":[40.7,-74,"America/New_York",570,960],"Dow Jones":[36,-79,"America/New_York",570,960],"Nasdaq":[45.5,-70,"America/New_York",570,960],"Ibovespa":[-23.5,-46.6,"America/Sao_Paulo",600,1020],"CAC 40":[48.9,2.3,"Europe/Paris",540,1050],"SBF 120":[48.9,2.3,"Europe/Paris",540,1050],"DAX":[50.1,8.7,"Europe/Berlin",540,1050],"Nikkei 225":[35.7,139.7,"Asia/Tokyo",540,930],"Shanghai":[31.2,121.5,"Asia/Shanghai",570,900],"Hang Seng":[22.3,114.2,"Asia/Hong_Kong",570,960],"Sensex":[19,72.8,"Asia/Kolkata",555,930]};
@@ -197,7 +197,7 @@ const url=u=>/^https:\/\//.test(u||"")?u:"";
 const match=o=>(sc==="france"||!reg||o.region===reg)&&(!q||norm(Object.values(o).join(" ")).includes(norm(q)));
 // Ordre des thèmes choisi par la personne, gardé sur son appareil et commun à France et Monde.
 let ordre=load("ordre",[]);if(!Array.isArray(ordre))ordre=[];
-const rangs=()=>{const L=["tout",...all("france").filter(t=>!aPart(t))],O=ordre.filter((t,i)=>L.includes(t)&&ordre.indexOf(t)===i);return[...O,...L.filter(t=>!O.includes(t))]},nomR=t=>t==="tout"?"Tout":name(t);
+const rangs=()=>{const L=["tout",...all("france").filter(t=>!aPart(t))],O=ordre.filter((t,i)=>L.includes(t)&&ordre.indexOf(t)===i);for(const t of L)if(!O.includes(t))O.splice(O.indexOf(L[L.indexOf(t)-1])+1,0,t);return O},nomR=t=>t==="tout"?"Tout":name(t);
 const IRG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4"/></svg>',FLE=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 // Un même écran range les thèmes, les rubriques du Cinéma et les cinémas choisis.
 const RGT={t:"Ranger les thèmes",s:"",L:rangs,n:nomR,p:L=>{ordre=L;save("ordre",ordre);moved=true},o:()=>ordre.length};let rgA=RGT;
