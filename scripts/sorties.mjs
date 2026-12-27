@@ -8,9 +8,9 @@ const net = s => String(s ?? "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " "
 const court = (s, n) => s.length > n ? s.slice(0, n).replace(/\s+\S*$/, "") + "…" : s;
 const cle = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const mots = k => net(Array.isArray(k) ? k.join(" ") : k).replace(/[;,]/g, " ");
-const HORS = /don du sang|collecte de sang|c[ée]libataires|rando-resto|speed.?dating|recrutement|job dating|portes? ouvertes?|conseil municipal|r[ée]union publique|permanence|webinaire|formation|saison 20\d\d.?\/|handball|basket|\bligue\b|championnat|r[ée]seau professionnel|^cours |^stage|conf[ée]rence|^visite|^ateliers?\b|ateliers? (en famille|cr[ée]atif|de)|vacances de/i, HORSL = /ehpad|mdph|h[ôo]pital|clinique|[ée]cole (primaire|maternelle|[ée]l[ée]mentaire)|coll[èe]ge |lyc[ée]e /i;
+const HORS = /don du sang|collecte de sang|c[ée]libataires|rando-resto|speed.?dating|recrutement|job dating|portes? ouvertes?|conseil municipal|r[ée]union publique|permanence|webinaire|formation|saison 20\d\d.?\/|handball|basket|\bligue\b|championnat|r[ée]seau professionnel|^cours |^stage|conf[ée]rence|^visite|^ateliers?\b|ateliers? (en famille|cr[ée]atif|de)|vacances de|visites? (cont|guid|flash|en famille)|1er dimanche/i, HORSL = /ehpad|mdph|h[ôo]pital|clinique|[ée]cole (primaire|maternelle|[ée]l[ée]mentaire)|coll[èe]ge |lyc[ée]e /i;
 const EXPO = /\bexpos?\b|\bexpositions?\b|r[ée]trospective|vernissage/i;
-const FETE = /march[ée]s? (de no[ëe]l|nocturne|artisanal|gourmand|des cr[ée]ateurs)|\bfestival|\bfoire\b|\bsalon d|brocante|vide.?grenier|carnaval|f[êe]te foraine|\bf[êe]tes? d|patinoire|illuminations|parade|feux? d.artifice|village de no[ëe]l|[ée]ph[ée]m[èe]re|pop.?up store|grande roue|c[ée]l[ée]brations? du nouvel an/i;
+const FETE = /march[ée]s? (de no[ëe]l|nocturne|artisanal|gourmand|des cr[ée]ateurs)|\bfestival|\bfoire\b|\bsalon d|brocante|vide.?grenier|carnaval\b|f[êe]te foraine|\bf[êe]tes? d|patinoire|illuminations|parade|feux? d.artifice|village de no[ëe]l|[ée]ph[ée]m[èe]re|pop.?up store|grande roue|c[ée]l[ée]brations? du nouvel an/i;
 const SPEC = /concert|spectacle|th[ée][âa]tre|op[ée]ra|ballet|danse|cirque|humour|com[ée]die|musique|one.?man|magie|stand.?up|orchestre|r[ée]cital/i;
 const SALLE = /mus[ée]e|mus[ée]um|galerie|fondation|biblioth[èe]que|m[ée]diath[èe]que|archives|centre d.art|\bfrac\b|\bcapc\b|artoth[èe]que|sucri[èe]re|centre d.interpr[ée]tation|beaux.arts/i, PHARE = /mus[ée]e|mus[ée]um|palais|fondation|bourse de commerce|pompidou|\bcapc\b|\bfrac\b|sucri[èe]re|atelier des lumi[èe]res|bassins (des|de) lumi|carri[èe]res|halle|cit[ée] d|ch[âa]teau|abbaye|grande galerie|triennale|jeu de paume/i;
 // Une exposition se reconnaît à son titre, à ses mots-clés ou au début de sa présentation ; le reste doit être court pour être éphémère.
@@ -40,7 +40,8 @@ export function range(E, villes, J) {
   }
   return R;
 }
-const lit = async u => { const r = await fetch(u, { headers: { "user-agent": "InfosDuMonde/1.0 (agenda des sorties)" }, signal: AbortSignal.timeout(90000) }); if (!r.ok) throw new Error("HTTP " + r.status + " " + (await r.text()).slice(0, 200)); return r.json(); };
+const lit = async (u, n = 3) => { try { return await lit1(u); } catch (e) { if (n <= 1) throw e; await new Promise(z => setTimeout(z, 4000)); return lit(u, n - 1); } };
+const lit1 = async u => { const r = await fetch(u, { headers: { "user-agent": "InfosDuMonde/1.0 (agenda des sorties)" }, signal: AbortSignal.timeout(50000) }); if (!r.ok) throw new Error("HTTP " + r.status + " " + (await r.text()).slice(0, 200)); return r.json(); };
 const ville = v => net(v).toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
 const J = jourParis(), lien = u => /^https:\/\/[^\s"<>]+$/.test(u || "") ? u : "";
 async function openagenda() {
@@ -57,7 +58,7 @@ async function paris() {
 }
 if (process.argv[1]?.endsWith("sorties.mjs")) {
   mkdirSync("site/data", { recursive: true });
-  let o = null; try { if (process.env.SORTIES) o = await lit(process.env.SORTIES); } catch (e) { console.log("Pas de version précédente :", e.message); }
+  let o = null; try { if (process.env.SORTIES) o = await lit(process.env.SORTIES, 1); } catch (e) { console.log("Pas de version précédente :", e.message); }
   if (o?.jour === J && o.complet) console.log("Déjà relevé aujourd'hui.");
   else {
     const r = await Promise.allSettled([openagenda(), paris()]); for (const x of r) if (x.status === "rejected") console.log("Échec :", x.reason.message);
