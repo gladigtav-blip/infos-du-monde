@@ -10,6 +10,7 @@ let offT=0;lisOffres=async()=>{if(Date.now()-offT<18e5)return;offT=Date.now();tr
 let agH=0;const agC=async(u,ok)=>{const x=await js(u+"?"+Math.floor(Date.now()/6e5));if(!ok(x))throw new Error("format");return x};
 lisSorties=async()=>{if(agF&&(agF.jour===auj()||Date.now()-agH<6e5))return;const x=await agC("data/sorties.json",x=>x?.n&&DATE.test(x.jour));agF={...x,e:agF?.jour===x.jour?agF.e:{}};agH=Date.now()};
 lisListe=async n=>{if(agF.e[n]||!agF.n[n])return;const e=agF.e;e[n]=await agC(`data/sorties/${nrm(n).replace(/ /g,"-")}.json`,Array.isArray)};
+lisEtf=async()=>{const x=await js("data/etf.json");if(!Array.isArray(x)||!x.length)throw new Error("format");etfL=x};
 lisLieux=k=>js(`data/lieux/${k}.json`);
 const sansErr=p=>p.catch(()=>{});
 // Actualiser : les médias qui l'autorisent sont lus au moment du clic, puis leurs titres s'ajoutent au dernier relevé.
@@ -56,7 +57,7 @@ const liensB=L=>`<div class="ba">${L.map(([n,u])=>`<a class="b2" href="${u}" tar
 let ent="LVMH";choisitEnt=n=>{ent=n;zcF=""};const code=n=>"EURONEXT:"+Object.values(SECT).find(e=>e[n])[n];
 // ESE et ETZ : les premiers cours, avant la division des parts, faussent la courbe complète. On ouvre donc sur 5 ans.
 const courbe=(el,s,n,h)=>widget(el,"symbol-overview",{lineColor:"#2f6bff",topColor:"rgba(47,107,255,.3)",bottomColor:"rgba(47,107,255,0)",symbols:[[n,s+(/:(ESE|ETZ)$/.test(s)?"|60M":"|ALL")]],height:h,chartOnly:false,scalePosition:"right",scaleMode:"Normal",dateRanges:["1d|5","1w|30","1m|60","3m|1D","12m|1D","60m|1W","all|1M"]});
-const courbeE=w=>courbe(w,etfC[sc],Object.values(ETF[sc]).flat().find(x=>x[1]===etfC[sc])[0],380);
+const courbeE=w=>courbe(w,etfC[sc],choixE(sc)[0],380);
 function coursFr(on){const cadre=on?`<div id="zcw"></div>${MERCI}`:ACCORD;
  zc.innerHTML=ongletsB()+(bf==="ent"?`<h2 id="entn">${esc(ent)}</h2>${cadre}${liensB([["Hausses et baisses du jour sur Boursorama","https://www.boursorama.com/bourse/actions/palmares/france/"]])}<h2>Choisir une entreprise</h2><div class="sec">${Object.entries(SECT).map(([s,e])=>`<div><h3>${s}</h3><div class="chips">${Object.keys(e).map(n=>`<button data-ent="${esc(n)}" aria-pressed="${n===ent}">${esc(n)}</button>`).join("")}</div></div>`).join("")}</div>`:bf==="etf"?pageETF(cadre):"");
  if(!on||bf==="act")return;const w=$("zcw");if(bf==="etf")return courbeE(w);courbe(w,code(ent),ent,380)}
