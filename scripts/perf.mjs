@@ -15,7 +15,7 @@ function pose(t, n, tag, fin, q, v, j, comble) {
   const m = /^AnnualReturn(\d{4})$/.exec(tag); if (m) { fin = m[1] + "1231"; tag = "AnnlRtrPct"; }
   if (!TAGS.includes(tag) || !Number.isFinite(v)) return;
   const o = P[t] ??= { n, a: {}, moy: {}, f: {}, d: {} }, k = tag + fin + q;
-  if (tag === "AnnlRtrPct") { const a = fin.slice(0, 4); if (comble ? a in o.a && !o.vieux?.[a] : (o.d[k] || "") > j) return; if (comble) (o.vieux ??= {})[a] = 1; o.a[a] = v; o.d[k] = j; return; }
+  if (tag === "AnnlRtrPct") { const a = fin.slice(0, 4); if (comble ? a in o.a && (!o.vieux?.[a] || (o.d[k] || "") > j) : (o.d[k] || "") > j && !o.vieux?.[a]) return; if (comble) (o.vieux ??= {})[a] = 1; else if (o.vieux) delete o.vieux[a]; o.a[a] = v; o.d[k] = j; return; }
   if (comble || (o.d[k] || "") > j) return; o.d[k] = j;
   if (tag === "AvgAnnlRtrPct") { if (+fin.slice(0, 4) === FIN) o.moy[q] = v; } else if (j >= (o.fd || "")) { if (j > (o.fd || "")) o.f = {}; o.fd = j; o.f[tag] = v; }
 }
@@ -23,8 +23,8 @@ function pose(t, n, tag, fin, q, v, j, comble) {
 async function trimestre(a, q, comble) {
   const r = await fetch(`https://www.sec.gov/files/dera/data/mutual-fund-prospectus-risk/return-summary-data-sets/${a}${q}_rr1.zip`, { headers: H }); if (!r.ok) return console.log(a, q, r.status);
   const d = `${dir}/${a}${q}`; writeFileSync(d + ".zip", Buffer.from(await r.arrayBuffer())); execFileSync("unzip", ["-oq", d + ".zip", "sub.tsv", "scn.tsv", "num.tsv", "-d", d]);
-  const dep = {}, cl = {}; await lignes(d + "/sub.tsv", g => { dep[g("adsh")] = g("filed"); });
-  await lignes(d + "/scn.tsv", g => { const t = CL[g("classid")] || g("ticker").trim().toUpperCase(); if (veut.has(t)) cl[g("adsh") + g("classid")] = [t, g("seriesname")]; });
+  const dep = {}, cl = {}, cikD = {}; await lignes(d + "/sub.tsv", g => { dep[g("adsh")] = g("filed"); cikD[g("adsh")] = g("cik"); });
+  await lignes(d + "/scn.tsv", g => { const t = CL[g("classid")] || g("ticker").trim().toUpperCase(); if (!veut.has(t)) return; cl[g("adsh") + g("classid")] = [t, g("seriesname")]; CL[g("classid")] = t; CIK.add(+cikD[g("adsh")]); });
   await lignes(d + "/num.tsv", g => { const c = cl[g("adsh") + g("class")]; if (c && !g("measure") && g("value") !== "") pose(...c, g("tag"), g("ddate"), g("qtrs"), +g("value"), dep[g("adsh")] || "0", comble); });
 }
 // Prospectus tout récents, pas encore dans les relevés : lus un par un dans leur version balisée.
@@ -42,7 +42,9 @@ async function recents(cik) {
     console.log(j.name, f.filingDate[i], n);
   }
 }
-const mf = await (await fetch("https://www.sec.gov/files/company_tickers_mf.json", { headers: H })).json(), CL = Object.fromEntries(mf.data.filter(x => veut.has(x[3])).map(x => [x[2], x[3]])), CIK = [...new Set(mf.data.filter(x => veut.has(x[3])).map(x => x[0]))];
+const CL = {}, CIK = new Set();
+// Le quatrième trimestre de l'année précédente donne les codes des fonds dont le prospectus paraît en fin d'année.
+await trimestre(FIN, "q4", true);
 for (const q of ["q1", "q2", "q3", "q4"]) await trimestre(FIN + 1, q);
 for (const c of CIK) await recents(c);
 for (const a of [FIN, FIN - 1]) for (const q of ["q1", "q2"]) await trimestre(a, q, true);
