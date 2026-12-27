@@ -1,1 +1,6 @@
-import{readFileSync}from"node:fs";console.log("PERF "+readFileSync("src/perf.json","utf8"))
+import{execSync as x}from"node:child_process";import{writeFileSync as w}from"node:fs";
+const H={"User-Agent":"infos-app data client"};
+for(const[c,n]of[[930667,"iShares Inc"],[1100663,"iShares Trust"],[1454889,"Schwab"],[1579982,"ARK"],[1378872,"Invesco II"],[1067839,"QQQ"]]){const r=await fetch(`https://data.sec.gov/submissions/CIK${String(c).padStart(10,"0")}.json`,{headers:H});console.log("##",n,r.status);if(!r.ok)continue;const j=await r.json(),f=j.filings.recent,m={};f.form.forEach((k,i)=>{if(/^(485BPOS|497|497K)$/.test(k)&&f.filingDate[i]>="2026-10-01")(m[k+" "+f.filingDate[i]+" xbrl"+f.isInlineXBRL[i]]??=[]).push(f.accessionNumber[i]+"/"+f.primaryDocument[i])});console.log(j.name,f.filingDate.at(-1),Object.entries(m).slice(0,14).map(([k,v])=>k+" x"+v.length+" "+v[0]).join("\n"));await new Promise(r=>setTimeout(r,300))}
+const u="https://www.sec.gov/files/dera/data/mutual-fund-prospectus-risk/return-summary-data-sets/2026q2_rr1.zip";w("/tmp/a.zip",Buffer.from(await(await fetch(u,{headers:H})).arrayBuffer()));
+console.log(x(`cd /tmp; unzip -oq a.zip scn.tsv num.tsv; C=$(grep -P "\\tVTI$" scn.tsv | head -1 | cut -f4); echo $C; grep $C num.tsv | grep AnnlRtr | cut -f1-13 | head -40`,{shell:"/bin/bash"}).toString());
+for(const m of["2026_10","2026_11","2026_12"]){const u=`https://www.sec.gov/files/dera/data/mutual-fund-prospectus-risk/return-summary-data-sets/${m}_rr1.zip`;console.log(u,(await fetch(u,{headers:H,method:"HEAD"})).status)}
