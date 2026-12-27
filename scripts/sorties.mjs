@@ -1,23 +1,24 @@
 // Expositions, fêtes et spectacles du moment autour des villes de « Sorties en France », relevés une fois par jour.
 // Sources : OpenAgenda (Licence Ouverte) et Que faire à Paris (Ville de Paris, ODbL). Aucun compte n'est nécessaire.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-const MAX = { ex: 14, fe: 10, sp: 12 }, KM = 12;
+const MAX = { ex: 18, fe: 10, sp: 12 }, KM = 12;
 export const jourParis = (d = new Date()) => d.toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
 const plus = (j, n) => new Date(Date.parse(j) + n * 864e5).toISOString().slice(0, 10), ecart = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5;
 const net = s => String(s ?? "").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&(#39|rsquo|apos);/g, "'").replace(/&(quot|laquo|raquo);/g, '"').replace(/\s+/g, " ").trim();
 const court = (s, n) => s.length > n ? s.slice(0, n).replace(/\s+\S*$/, "") + "…" : s;
 const cle = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const mots = k => net(Array.isArray(k) ? k.join(" ") : k).replace(/[;,]/g, " ");
-const HORS = /don du sang|collecte de sang|c[ée]libataires|rando-resto|speed.?dating|recrutement|job dating|portes? ouvertes?|conseil municipal|r[ée]union publique|permanence|webinaire|formation/i;
+const HORS = /don du sang|collecte de sang|c[ée]libataires|rando-resto|speed.?dating|recrutement|job dating|portes? ouvertes?|conseil municipal|r[ée]union publique|permanence|webinaire|formation|saison 20\d\d.?\/|handball|basket|\bligue\b|championnat|r[ée]seau professionnel|^cours |^stage|conf[ée]rence|^visite|^ateliers?\b|ateliers? (en famille|cr[ée]atif|de)|vacances de/i, HORSL = /ehpad|mdph|h[ôo]pital|clinique|[ée]cole (primaire|maternelle|[ée]l[ée]mentaire)|coll[èe]ge |lyc[ée]e /i;
 const EXPO = /\bexpos?\b|\bexpositions?\b|r[ée]trospective|vernissage/i;
-const FETE = /march[ée]s? (de no[ëe]l|nocturne|artisanal|gourmand|des cr[ée]ateurs)|\bfestival|\bfoire\b|\bsalon d|brocante|vide.?grenier|carnaval|f[êe]te foraine|\bf[êe]tes? d|patinoire|illuminations|parade|feux? d.artifice|village de no[ëe]l|[ée]ph[ée]m[èe]re|pop.?up|grande roue|c[ée]l[ée]brations? du nouvel an/i;
+const FETE = /march[ée]s? (de no[ëe]l|nocturne|artisanal|gourmand|des cr[ée]ateurs)|\bfestival|\bfoire\b|\bsalon d|brocante|vide.?grenier|carnaval|f[êe]te foraine|\bf[êe]tes? d|patinoire|illuminations|parade|feux? d.artifice|village de no[ëe]l|[ée]ph[ée]m[èe]re|pop.?up store|grande roue|c[ée]l[ée]brations? du nouvel an/i;
 const SPEC = /concert|spectacle|th[ée][âa]tre|op[ée]ra|ballet|danse|cirque|humour|com[ée]die|musique|one.?man|magie|stand.?up|orchestre|r[ée]cital/i;
+const SALLE = /mus[ée]e|mus[ée]um|galerie|fondation|biblioth[èe]que|m[ée]diath[èe]que|archives|centre d.art|\bfrac\b|\bcapc\b|artoth[èe]que|sucri[èe]re|centre d.interpr[ée]tation|beaux.arts/i, PHARE = /mus[ée]e|mus[ée]um|palais|fondation|bourse de commerce|pompidou|\bcapc\b|\bfrac\b|sucri[èe]re|atelier des lumi[èe]res|bassins (des|de) lumi|carri[èe]res|halle|cit[ée] d|ch[âa]teau|abbaye|grande galerie|triennale|jeu de paume/i;
 // Une exposition se reconnaît à son titre, à ses mots-clés ou au début de sa présentation ; le reste doit être court pour être éphémère.
 export function genre(x) {
   const t = x.t + " " + x.k, duree = ecart(x.a, x.b);
-  if (HORS.test(t) || !x.t || !x.a || !x.b || x.b < x.a) return "";
-  if (FETE.test(t) && duree <= 130) return "fe";
-  if ((EXPO.test(t) || /^(l'|cette |une |dans cette )?expo/i.test(x.d)) && duree <= 550 && !/^(visite|atelier|conf[ée]rence)/i.test(x.t)) return "ex";
+  if (HORS.test(t) || HORSL.test(x.l) || !x.t || !x.a || !x.b || x.b < x.a) return "";
+  if (FETE.test(x.t) && duree <= 130) return "fe";
+  if ((EXPO.test(t) || /\bexposition\b/i.test(x.d) && duree >= 5 || SALLE.test(x.l) && duree >= 14 && !SPEC.test(t)) && duree <= 550) return "ex";
   if (x.bil || SPEC.test(t)) return duree <= 130 ? "sp" : "";
   return "";
 }
@@ -28,11 +29,11 @@ export function range(E, villes, J) {
   const R = {}, vues = new Map();
   for (const x of E) { x.g = genre(x); if (!x.g || x.b < J || x.a > plus(J, 30)) continue; x.t = titre(x.t, x.l); const k = cle(x.t).slice(0, 40) + "|" + cle(x.v), o = vues.get(k); if (o) { if (x.a < o.a) o.a = x.a; if (x.b > o.b) o.b = x.b; if (!o.d) o.d = x.d; } else vues.set(k, x); }
   for (const [n, la, lo] of villes) {
-    const L = [...vues.values()].map(x => ({ x, km: km(la, lo, x.la, x.lo) })).filter(o => o.km <= KM), S = [];
+    const L = [...vues.values()].map(x => ({ x, km: km(la, lo, x.la, x.lo) })).filter(o => o.km <= 30), S = [];
     for (const g of ["ex", "fe", "sp"]) {
-      const lieux = {}, M = L.filter(o => o.x.g === g).map(o => ({ ...o, dans: cle(o.x.v).startsWith(cle(n)) ? 0 : 1 }))
+      const lieux = {}, P = L.filter(o => o.x.g === g && o.km <= KM), M = (P.length > 3 ? P : L.filter(o => o.x.g === g)).map(o => ({ ...o, dans: cle(o.x.v).startsWith(cle(n)) ? 0 : 1 }))
         // D'abord ce qui est dans la ville et déjà ouvert ou proche ; les expositions qui ferment bientôt passent devant.
-        .sort((p, q) => p.dans - q.dans || (g === "ex" ? (p.x.a > J) - (q.x.a > J) || p.x.b.localeCompare(q.x.b) : (p.x.a > J ? p.x.a : J).localeCompare(q.x.a > J ? q.x.a : J) || p.x.b.localeCompare(q.x.b)));
+        .sort((p, q) => p.dans - q.dans || (P.length > 3 ? 0 : p.km - q.km) || (g === "ex" ? PHARE.test(q.x.l) - PHARE.test(p.x.l) || (p.x.a > J) - (q.x.a > J) || p.x.b.localeCompare(q.x.b) : (p.x.a > J ? p.x.a : J).localeCompare(q.x.a > J ? q.x.a : J) || p.x.b.localeCompare(q.x.b)));
       let c = 0; for (const { x } of M) { const l = cle(x.l); if (c >= MAX[g] || (lieux[l] = (lieux[l] || 0) + 1) > 2) continue; c++; S.push({ g, t: court(x.t, 90), a: x.a, b: x.b, l: court(x.l, 60), v: x.v, d: court(x.d, 170), u: x.u, ...(x.gr ? { gr: 1 } : {}) }); }
     }
     if (S.length) R[n] = S;
@@ -42,7 +43,7 @@ export function range(E, villes, J) {
 const lit = async u => { const r = await fetch(u, { headers: { "user-agent": "InfosDuMonde/1.0 (agenda des sorties)" }, signal: AbortSignal.timeout(90000) }); if (!r.ok) throw new Error("HTTP " + r.status + " " + (await r.text()).slice(0, 200)); return r.json(); };
 const ville = v => net(v).toLowerCase().replace(/(^|[\s'’-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
 const J = jourParis(), lien = u => /^https:\/\/[^\s"<>]+$/.test(u || "") ? u : "";
-export async function openagenda() {
+async function openagenda() {
   const f = "title_fr,description_fr,keywords_fr,conditions_fr,firstdate_begin,lastdate_end,location_coordinates,location_name,location_city,canonicalurl,originagenda_title,status,attendancemode";
   const w = `lastdate_end >= date'${J}' and firstdate_begin <= date'${plus(J, 31)}' and firstdate_begin >= date'${plus(J, -550)}' and location_countrycode = "FR"`;
   const l = await lit("https://public.opendatasoft.com/api/explore/v2.1/catalog/datasets/evenements-publics-openagenda/exports/json?" + new URLSearchParams({ select: f, where: w }));
