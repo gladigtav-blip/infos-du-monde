@@ -125,6 +125,8 @@ const ALIAS = { US: ["Etats Unis", "Trump", "Washington", "Maison Blanche", "Wal
 const MOTSFR = /\b(france|francais|francaise|francaises|macron|elysee|matignon|assemblee nationale|senat|sncf|ratp|edf|insee|hexagone|bercy|top 14|ligue 1|ligue 2|xv de france|bleus|cac 40|bourse de paris|premier ministre francais|securite sociale|livret a|smic|medef|cgt|cfdt|rassemblement national|insoumis|prefet|prefecture|gendarmes?|melenchon|bardella|le pen|carrefour|leclerc|renault|peugeot|stellantis|airbus|totalenergies|bouygues|psg|om|ol)\b/;
 // Les médias n'ont pas de flux de politique étrangère : on y garde les titres qui parlent de pouvoir, de vote ou de diplomatie.
 const POLM = /\b(politiques?|geopolitique|president|presidente|presidentielles?|presidence|premier ministre|premiere ministre|ministres?|ministere|gouvernements?|parlement|senat|senateurs?|congres|deputes?|chancelier|chanceliere|maison blanche|kremlin|downing street|elections?|electoral|electorale|electeurs?|legislatives|scrutin|vote|votes|referendum|candidate?s?|candidature|campagne presidentielle|opposition|coalition|democrates?|republicains?|travaillistes?|conservateurs?|extreme droite|extreme gauche|dictature|coup d etat|putsch|destitution|constitution|diplomatie|diplomatiques?|ambassade|ambassadeurs?|sommet|traite|otan|onu|union europeenne|ue|commission europeenne|bruxelles|sanctions|cessez le feu|negociations|pourparlers|accord de paix|souverainete|trump|poutine|zelensky|netanyahou|xi jinping|starmer|erdogan|von der leyen|carney)\b/;
+// Figures de la politique française : un titre qui les cite reste côté France, même s'il parle d'un autre pays.
+const POLF = /\b(presidentielle 2027|glucksmann|lisnard|retailleau|edouard philippe|attal|lecornu|villepin|bayrou|darmanin|wauquiez|ruffin|tondelier|faure|hollande|zemmour|marechal|ciotti|riner|quai d orsay|palais bourbon|lfi|rn)\b/;
 // Clubs, joueurs et ligues qui rangent une information d'esport du côté France.
 const CLUBSFR = /\b(karmine|kc|kcorp|vitality|gentle mates|solary|mandatory|ldlc|zyb|galions|joblife|lfl|zywoo|kameto|zerator|gamers assembly)\b/;
 const AMBIGU = new Set(["nice", "tours", "maurice", "dominique", "man", "sal", "split", "gan", "grenade", "jersey", "tete"]);
@@ -160,6 +162,8 @@ export function range(lus, geo, now = Date.now()) {
   for (const { f, items } of lus) for (const a of items) {
     if (a.t > now + 6e5 || jourP(a.t) < jourP(now - VEILLE * 864e5) || PUB.test(norm(a.titre))) continue;
     const g = situe(a.titre, L); if (f.t === "esport" && CLUBSFR.test(norm(a.titre))) g.fr = true;
+    if (f.t === "politique" && norm(a.titre).split(" ").length < 4) continue; // « Prénom Nom » seul : une vidéo sans titre
+    if (f.t === "politique" && POLF.test(norm(a.titre))) { if (f.z === "m") continue; g.fr = true; }
     if (f.t === "politique" && f.z === "m" && (!POLM.test(norm(a.titre)) || g.fr && !g.mo)) continue;
     const z = f.t === "politique" && f.z === "f" && g.mo && !g.fr ? "m" : f.t === "esport" && g.fr ? "fm" : f.z === "f" ? "f" : f.z === "m" ? "m" : g.fr && !g.mo ? "f" : g.mo && !g.fr ? "m" : g.fr ? "f" : f.t === "actualite" ? "f" : "fm";
     if (f.t === "actualite" && f.z === "a" && !g.fr && !g.mo) continue;
