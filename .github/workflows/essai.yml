@@ -7,5 +7,4 @@ jobs:
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p /tmp/pw && cd /tmp/pw && npm i --silent playwright-core
       - run: node scripts/sonde.mjs

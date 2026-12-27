@@ -1,6 +1,4 @@
-import { createRequire } from "node:module";import { FLUX } from "./actualites.mjs";
-const { chromium } = createRequire("/tmp/pw/")("playwright-core");
-const b=await chromium.launch({channel:"chrome"}),p=await b.newPage();await p.goto("https://gladigtav-blip.github.io/infos-du-monde/");
-const r=await p.evaluate(U=>Promise.all(U.map(async u=>{const d=Date.now();try{const r=await fetch(u,{cache:"no-cache",credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(9000)});const t=await r.text();return`${r.status} ${(t.match(/<item|<entry/g)||[]).length} titres ${Date.now()-d}ms ${r.redirected?"redirigé "+r.url:""}`}catch(e){return"ECHEC "+e.message}})),FLUX.filter(f=>f.d).map(f=>f.u));
-FLUX.filter(f=>f.d).forEach((f,i)=>console.log("FL",f.s,f.t,f.u,r[i]));await b.close();
-console.log("fin");
+const q=async(m,filter,n,sym)=>{const cols=["name","description","expense_ratio","aum","currency","isin","exchange","country","typespecs"];const r=await fetch(`https://scanner.tradingview.com/${m}/scan`,{method:"POST",headers:{"content-type":"application/json","user-agent":"Mozilla/5.0"},body:JSON.stringify({columns:cols,filter,range:[0,n],sort:{sortBy:"aum",sortOrder:"desc"},...(sym?{symbols:{tickers:sym}}:{})})});const t=await r.text();let o;try{o=JSON.parse(t)}catch{return console.log("TV",m,r.status,t.slice(0,300))}console.log("TV",m,r.status,o.totalCount,o.error||"");for(const x of o.data||[])console.log("TV",x.s,JSON.stringify(x.d))};
+await q("global",[{left:"exchange",operation:"equal",right:"EURONEXT"},{left:"type",operation:"equal",right:"fund"},{left:"country",operation:"in_range",right:["France"]}],5);
+await q("france",[{left:"type",operation:"equal",right:"fund"}],700);
+await q("america",[{left:"type",operation:"equal",right:"fund"},{left:"typespecs",operation:"has",right:["etf"]}],90);
